@@ -88,6 +88,9 @@ image: "/static/images/posts/2026-08-gangneung-boat-rod-braid.jpg"
 
 그렇다면 무늬오징어 채비는 정말 비상용으로만 가져갈 것인지, 아니면 아예 차에 두고 문어 낚시에 집중할 것인지 아직 고민 중이다.
 
+
+![도마 위에 올린 피문어 다리 — 이번 출조의 주 대상어](/static/images/posts/2026-08-gangneung-octopus-board.jpg)
+
 ## 이번 출조에서 확인하고 싶은 것
 
 이번 강릉 피문어 낚시에서 가장 궁금한 것은 단순한 조황이 아니다.

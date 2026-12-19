@@ -70,6 +70,9 @@ PHOTOS: list[tuple[str, str]] = [
     ("IMG_0430-bce234adda8443e19a1d4624a8edec9b.jpg", "2026-08-gangneung-boat-rod-braid.jpg"),
     ("IMG_0420-58f4e509ad384556954ac2ef1007a2cf.jpg", "2026-08-gangneung-harbor-boats.jpg"),
     ("IMG_0983-5dfd09b3e50841019e05e525e18cb540.jpg", "2026-08-pi-octopus-sukhoe.jpg"),
+    ("IMG_0200-134e02792fd94bc99ae201d5ee3e6184.jpg", "2026-08-gangneung-octopus-rail.jpg"),
+    ("IMG_0201-5765aef987d84af79cd2c9d0cbc25555.jpg", "2026-08-gangneung-octopus-icebox.jpg"),
+    ("IMG_0205-8c858d74e0c1492fb8fe9f531162a5ea.jpg", "2026-08-gangneung-octopus-board.jpg"),
 ]
 
 

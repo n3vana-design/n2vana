@@ -27,6 +27,12 @@ image: "/static/images/posts/2026-08-pi-octopus-sukhoe.jpg"
 
 정확한 마릿수는 이번에는 따로 카운팅하지 않았다. 40호 봉돌로 2~3 마리 정도를 잡았던 기억이 있고, 50호로도 몇 마리를 추가하면서 전체적으로는 대략 10마리 정도 건져낸 것으로 보인다. 정확한 숫자라기보다는 출조 후 기억을 기준으로 한 대략적인 마릿수다.
 
+
+![배 난간에 매단 대왕 피문어](/static/images/posts/2026-08-gangneung-octopus-rail.jpg)
+
+
+![아이스박스에 담긴 피문어](/static/images/posts/2026-08-gangneung-octopus-icebox.jpg)
+
 ### 조류가 약할수록 봉돌 선택이 중요했다
 
 이번 출조에서 다시 한번 확인한 것은 피문어 낚시에서 봉돌 호수는 단순히 깊이에 맞춰 정하는 것이 아니라는 점이다.
@@ -92,6 +98,9 @@ image: "/static/images/posts/2026-08-pi-octopus-sukhoe.jpg"
 
 라인 역시 마찬가지다. 깊은 수심에서 굵은 라인은 안정성과 강도라는 장점이 있지만, 조류의 영향을 더 받을 수 있다. 그래서 다음에는 금콩릴 1.5~2호, 딥스풀 3호 정도를 준비해 현장에서 상황에 맞춰 선택해볼 생각이다.
 
+
+
+![도마 위에 올린 피문어 다리](/static/images/posts/2026-08-gangneung-octopus-board.jpg)
 
 ![피문어 숙회와 단호박](/static/images/posts/2026-08-pi-octopus-sukhoe.jpg)
 

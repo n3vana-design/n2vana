@@ -106,6 +106,9 @@ image: "/static/images/posts/2026-08-gangneung-harbor-boats.jpg"
 
 이번에는 그 경험을 그대로 반영해서 장비를 구성했다.
 
+
+![도마 위에 올린 피문어 다리 — 이번 출조의 주 대상어](/static/images/posts/2026-08-gangneung-octopus-board.jpg)
+
 **오전에는 강릉 피문어, 오후에는 무늬오징어 캐스팅.**
 
 하루에 두 장르를 모두 노려보는 출조다.

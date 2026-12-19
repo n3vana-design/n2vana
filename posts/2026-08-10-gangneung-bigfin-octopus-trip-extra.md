@@ -97,6 +97,12 @@ image: "/static/images/posts/2026-08-gangneung-boat-sunset-rod.jpg"
 
 피문어도 잡았고, 이제 무늬오징어만 잡으면 휴가 때 세웠던 목표를 거의 다 채우는 셈이었다.
 
+
+![배 난간에 매단 대왕 피문어](/static/images/posts/2026-08-gangneung-octopus-rail.jpg)
+
+
+![아이스박스에 담긴 피문어](/static/images/posts/2026-08-gangneung-octopus-icebox.jpg)
+
 ## 주문진에서 오신 고수님
 
 이야기를 더 나누다 보니 주문진에서 오신 분이라는 것도 알게 됐다.
