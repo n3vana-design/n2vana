@@ -1958,6 +1958,57 @@ def build_rss(posts: list[dict]) -> str:
 
 
 # ---------------------------------------------------------------------------
+# 옛 블로그스팟 주소 리다이렉트
+#   backup/conversion-report.json 의 old_url(옛 Blogger 경로) → 새 글(/posts/{slug}.html).
+#   옛 경로(/2026/10/2026-316.html 등)에 정적 HTML 을 두어 새 글로 즉시 이동시킨다.
+# ---------------------------------------------------------------------------
+LEGACY_REPORT = ROOT / "backup" / "conversion-report.json"
+
+
+def load_legacy_redirects() -> list[tuple[str, str]]:
+    """(옛 경로, 새 사이트 기준 글 경로) 목록. 예: ("2026/10/2026-316.html", "posts/....html")."""
+    if not LEGACY_REPORT.exists():
+        return []
+    with open(LEGACY_REPORT, encoding="utf-8") as f:
+        report = json.load(f)
+    redirects: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for item in report.get("posts", []):
+        old_path = urlparse(item.get("old_url", "")).path.lstrip("/")
+        slug = str(item.get("slug", "")).strip()
+        if not old_path.endswith(".html") or not slug:
+            continue
+        if old_path in seen:
+            continue
+        seen.add(old_path)
+        redirects.append((old_path, f"posts/{slug}.html"))
+    return redirects
+
+
+def build_redirect(old_path: str, target: str) -> str:
+    """옛 주소에서 새 글 주소로 이동하는 정적 HTML 리다이렉트 페이지."""
+    target_url = url_for(target)
+    target_attr = esc(target_url)
+    target_js = json.dumps(target_url, ensure_ascii=False).replace("</", "<\\/")
+    return (
+        "<!DOCTYPE html>\n"
+        '<html lang="ko">\n'
+        "<head>\n"
+        '<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f"<title>주소가 바뀌었습니다 | {esc(CONFIG['name'])}</title>\n"
+        f'<link rel="canonical" href="{target_attr}">\n'
+        f'<meta http-equiv="refresh" content="0; url={target_attr}">\n'
+        f"<script>window.location.replace({target_js});</script>\n"
+        "</head>\n"
+        "<body>\n"
+        f'<p>이 글은 새 주소로 옮겼습니다. <a href="{target_attr}">여기를 누르면 바로 이동합니다.</a></p>\n'
+        "</body>\n"
+        "</html>\n"
+    )
+
+
+# ---------------------------------------------------------------------------
 # 검사
 # ---------------------------------------------------------------------------
 def verify_output() -> tuple[int, list[str]]:
@@ -2015,13 +2066,29 @@ def verify_output() -> tuple[int, list[str]]:
         robots_text = robots_path.read_text(encoding="utf-8")
         if f"Sitemap: {BASE_URL}/sitemap.xml" not in robots_text:
             problems.append("robots.txt: Sitemap 줄 누락")
+    for old_path, target in load_legacy_redirects():
+        redirect_path = OUT / old_path
+        if not redirect_path.exists():
+            problems.append(f"옛 주소 리다이렉트 누락: {old_path}")
+            continue
+        redirect_text = redirect_path.read_text(encoding="utf-8")
+        target_url = url_for(target)
+        target_js = json.dumps(target_url, ensure_ascii=False).replace("</", "<\\/")
+        if (
+            f'<meta http-equiv="refresh" content="0; url={target_url}">' not in redirect_text
+            or f'<link rel="canonical" href="{target_url}">' not in redirect_text
+            or f"window.location.replace({target_js})" not in redirect_text
+        ):
+            problems.append(f"옛 주소 리다이렉트 내용 오류: {old_path} → {target_url}")
+        if not (OUT / target).exists():
+            problems.append(f"옛 주소 리다이렉트 대상 글 없음: {old_path} → {target}")
     return checked, problems
 
 
 # ---------------------------------------------------------------------------
 # 실행
 # ---------------------------------------------------------------------------
-def build() -> tuple[int, int, int]:
+def build() -> tuple[int, int, int, int]:
     posts = load_posts()
     pages = load_pages()
     for name in ("about", "privacy", "contact"):
@@ -2049,6 +2116,11 @@ def build() -> tuple[int, int, int]:
         )
     for post in posts:
         (OUT / "posts" / f"{post['slug']}.html").write_text(build_post(post, posts), encoding="utf-8")
+    redirects = load_legacy_redirects()
+    for old_path, target in redirects:
+        dest = OUT / old_path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(build_redirect(old_path, target), encoding="utf-8")
     for slug, page in pages.items():
         (OUT / f"{slug}.html").write_text(build_page(page, f"{slug}.html"), encoding="utf-8")
     (OUT / "404.html").write_text(build_404(), encoding="utf-8")
@@ -2064,7 +2136,7 @@ def build() -> tuple[int, int, int]:
     cname = str(CONFIG.get("cname", "")).strip()
     if cname:
         (OUT / "CNAME").write_text(cname + "\n", encoding="utf-8")
-    return len(posts), len(pages), len(CATEGORIES)
+    return len(posts), len(pages), len(CATEGORIES), len(redirects)
 
 
 def main() -> None:
@@ -2072,9 +2144,12 @@ def main() -> None:
     parser.add_argument("--serve", action="store_true", help="빌드 후 로컬 미리보기 서버 실행")
     args = parser.parse_args()
 
-    post_count, page_count, cat_count = build()
+    post_count, page_count, cat_count, redirect_count = build()
     checked, problems = verify_output()
-    print(f"빌드 완료: 글 {post_count}편, 페이지 {page_count}개, 카테고리 {cat_count}개 → {OUT}")
+    print(
+        f"빌드 완료: 글 {post_count}편, 페이지 {page_count}개, 카테고리 {cat_count}개, "
+        f"옛 주소 리다이렉트 {redirect_count}개 → {OUT}"
+    )
     print(f"내부 링크 {checked}개 검사")
     if problems:
         print("문제 발견:")
