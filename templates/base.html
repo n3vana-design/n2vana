@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  <meta name="robots" content="{{ROBOTS}}">
+  <link rel="canonical" href="{{CANONICAL}}">
+
+  <meta property="og:type" content="{{OG_TYPE}}">
+  <meta property="og:site_name" content="{{SITE_NAME}}">
+  <meta property="og:title" content="{{OG_TITLE}}">
+  <meta property="og:description" content="{{OG_DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:locale" content="{{OG_LOCALE}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="{{OG_IMAGE_TYPE}}">
+  <meta property="og:image:alt" content="{{OG_IMAGE_ALT}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{OG_TITLE}}">
+  <meta name="twitter:description" content="{{OG_DESCRIPTION}}">
+  <meta name="twitter:image" content="{{OG_IMAGE}}">
+  <meta name="theme-color" content="#0b1f2a">
+
+  <link rel="icon" href="{{ROOT_REL}}favicon.ico" sizes="any">
+  <link rel="icon" href="{{ROOT_REL}}static/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{ROOT_REL}}static/icon-512.png" sizes="512x512" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ROOT_REL}}static/apple-touch-icon.png">
+  <link rel="stylesheet" href="{{ROOT_REL}}static/style.css?v=1">
+  <link rel="alternate" type="application/atom+xml" title="{{RSS_TITLE}}" href="{{FEED_HREF}}">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  {{HEAD_EXTRA}}
+  <script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body class="lang-{{LANG}}">
+  <a class="skip-link" href="#main">{{SKIP}}</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{REL}}index.html" aria-label="{{BRAND_HOME}}">
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#0B1F2A"/>
+          <circle cx="256" cy="256" r="188" fill="none" stroke="#2FB5A8" stroke-width="16"/>
+          <path d="M88 330c36-30 66-30 102 0s66 30 102 0 66-30 102 0" fill="none" stroke="#2FB5A8" stroke-width="18" stroke-linecap="round"/>
+          <text x="256" y="268" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="190" font-weight="800" fill="#FFFFFF">뭐</text>
+        </svg>
+        <span class="brand-text">
+          <strong>{{SITE_NAME}}</strong>
+          <small>{{SITE_TAGLINE}}</small>
+        </span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="{{NAV_LABEL}}">
+          {{NAV}}
+      </nav>
+      <div class="header-tools">
+        {{HEADER_TOOLS}}
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{{NAV_TOGGLE_LABEL}}">
+          <i aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+{{BODY}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-text">
+            <strong>{{SITE_NAME}}</strong>
+            <small>{{SITE_TAGLINE}}</small>
+          </span>
+          <p class="footer-desc">{{SITE_DESC}}</p>
+        </div>
+{{FOOTER_COLS}}
+      </div>
+      <div class="footer-legal">
+        <p>{{FOOTER_NOTE}}</p>
+        <p>{{BUILD_NOTICE}} · © {{YEAR}} {{SITE_NAME}}. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    // 모바일 메뉴
+    var navToggle = document.querySelector('.nav-toggle');
+    var siteNav = document.getElementById('site-nav');
+    if (navToggle && siteNav) {
+      navToggle.addEventListener('click', function () {
+        var open = siteNav.classList.toggle('is-open');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      siteNav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) {
+          siteNav.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          siteNav.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (!siteNav.classList.contains('is-open')) { return; }
+        if (e.target.closest('#site-nav') || e.target.closest('.nav-toggle')) { return; }
+        siteNav.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    // 3줄 요약 복사
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = btn.closest('section');
+        if (!box) { return; }
+        var text = Array.prototype.map.call(box.querySelectorAll('li'), function (li) {
+          return '· ' + li.textContent.trim();
+        }).join('\n');
+        var done = function () {
+          var old = btn.textContent;
+          btn.textContent = '복사됨';
+          setTimeout(function () { btn.textContent = old; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        }
+      });
+    });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
+  })();
+  </script>
+</body>
+</html>
