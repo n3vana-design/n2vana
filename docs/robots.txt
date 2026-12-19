@@ -42,6 +42,6 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 # 검색엔진에 알려 줄 사이트맵
-Sitemap: https://n3vana-design.github.io/n2vana/sitemap.xml
+Sitemap: https://www.n2vana.com/sitemap.xml
 # AI 검색용 사이트 요약
-# llms.txt: https://n3vana-design.github.io/n2vana/llms.txt
+# llms.txt: https://www.n2vana.com/llms.txt

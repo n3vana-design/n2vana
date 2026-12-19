@@ -3,7 +3,7 @@
   "tagline": "두족류 낚시 실전 노트",
   "subtitle": "무늬오징어·문어·갑오징어·주꾸미 조행기와 장비 이야기",
   "description": "무늬오징어·문어·갑오징어·주꾸미 조행기와 장비 이야기. 직접 다녀온 조행기, 채비·노하우, 장비 리뷰, 바다·날씨, 어종별 노트를 정리합니다.",
-  "base_url": "https://n3vana-design.github.io/n2vana",
+  "base_url": "https://www.n2vana.com",
   "language": "ko",
   "locale": "ko_KR",
   "author": "뭐라도 편집부",
@@ -18,6 +18,6 @@
       "url": "https://www.threads.net/@brokn914987"
     }
   ],
-  "cname": "",
+  "cname": "www.n2vana.com",
   "build_notice": "글마다 발행일과 수정일을 표시합니다."
 }
