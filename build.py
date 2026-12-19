@@ -91,15 +91,27 @@ for _cat in CATEGORIES:
     for _key in (_cat["name"], _cat["slug"]):
         CAT_BY_ANY[_key] = _cat
 
-# 카테고리별 색 (홈 카드 그리드의 고스트 카드·띠에 쓴다)
+# 카테고리별 색 (홈 카드 그리드의 고스트 카드·띠에 쓴다) — 다크 에디토리얼용 짙은 심해 톤
 CAT_COLORS = {
-    "trips": ("#0e5c88", "#3f93c4"),
-    "tackle": ("#0e6e61", "#2e9f8c"),
-    "gear": ("#9a5b16", "#cf9147"),
-    "sea": ("#2c4a9a", "#5e7fd0"),
-    "species": ("#a33f2d", "#d3705a"),
+    "trips": ("#0a1e30", "#143a57"),
+    "tackle": ("#0a241f", "#133c33"),
+    "gear": ("#251b0c", "#403015"),
+    "sea": ("#0d1731", "#1a2b55"),
+    "species": ("#29130f", "#45201a"),
 }
 PORTAL_ORDER = ["trips", "tackle", "gear", "sea", "species"]
+
+# 카테고리 영문 표기 (대문자 라벨·메뉴 악센트)
+CAT_EN = {
+    "trips": "Trips",
+    "tackle": "Tackle",
+    "gear": "Gear",
+    "sea": "Sea",
+    "species": "Species",
+}
+
+# 홈 히어로 배경으로 쓰는 대표 조행기 사진 (posts 의 image 경로를 그대로 사용)
+HOME_HERO_SLUG = "2026-07-26-gangneung-bigfin-octopus-5-plus-tips"
 
 # 홈 '먼저 읽을 가이드' — 실제 발행된 글 슬러그와 (목록에 보일 이름, 한 줄 안내)
 HOME_TOP_GUIDES = [
@@ -661,6 +673,10 @@ def load_posts() -> list[dict]:
             }
         )
     posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
+    # 아카이브 번호: 가장 오래된 글이 01, 최신 글이 전체 편수 (카드 골드 넘버링용)
+    total = len(posts)
+    for i, post in enumerate(posts):
+        post["no"] = total - i
     return posts
 
 
@@ -764,17 +780,27 @@ def faq_html(post: dict) -> str:
       </section>"""
 
 
-def thumb_html(post: dict, root: str, extra: str = "", cat: dict | None = None) -> str:
-    """카드 썸네일. 대표 사진이 없으면 카테고리 색 타이포 카드로 대신한다."""
+def thumb_html(
+    post: dict,
+    root: str,
+    extra: str = "",
+    cat: dict | None = None,
+    no: int | None = None,
+    label: bool = True,
+) -> str:
+    """카드 썸네일. 대표 사진이 없으면 심해 다크+골드 넘버링의 럭셔리 에디션 카드로 대신한다."""
     image = str(post.get("image", "")).strip()
+    cat = cat or CAT_BY_NAME[post["categories"][0]]
+    number = no if no is not None else post.get("no")
+    label_html = f'<span class="cat-label">{esc(cat["name"])}</span>' if label else ""
+    no_html = f'<span class="card-no">NO. {int(number):02d}</span>' if number else ""
     if image:
         diagram = "-diagram" in image.rsplit("/", 1)[-1]
         thumb_cls = "thumb is-diagram" if diagram else "thumb"
         return (
             f'<div class="{thumb_cls}"><img src="{esc(root + image.lstrip("/"))}" alt="" '
-            f'width="640" height="640" loading="lazy" decoding="async">{extra}</div>'
+            f'width="640" height="640" loading="lazy" decoding="async">{label_html}{no_html}{extra}</div>'
         )
-    cat = cat or CAT_BY_NAME[post["categories"][0]]
     c1, c2 = CAT_COLORS[cat["slug"]]
     if post.get("stat"):
         value, note = post["stat"], post.get("stat_label", "")
@@ -785,28 +811,41 @@ def thumb_html(post: dict, root: str, extra: str = "", cat: dict | None = None) 
     val_cls = "g-val is-long" if len(value) >= 6 else "g-val"
     return (
         f'<div class="thumb is-ghost" style="--c1:{c1};--c2:{c2}">'
-        f'<span class="g-cat">{esc(cat["name"])}</span>'
+        f'{label_html}{no_html}'
         f'<b class="{val_cls}">{esc(value)}</b>'
-        f'<span class="g-note">{esc(note)}</span>{extra}</div>'
+        f'<span class="g-note">{esc(note)}</span>'
+        f'<span class="g-brand" aria-hidden="true">MWORADO · FIELD NOTE</span>{extra}</div>'
     )
 
 
 def card_badge_html(post: dict) -> str:
     if (today_kst() - dt.date.fromisoformat(post["date"])).days == 0:
-        return '<span class="badge">새 글</span>'
+        return '<span class="badge">NEW</span>'
     return ""
 
 
-def home_card_html(post: dict, rel: str, root: str, cat: dict | None = None) -> str:
+def home_card_html(
+    post: dict,
+    rel: str,
+    root: str,
+    cat: dict | None = None,
+    featured: bool = False,
+) -> str:
     cat = cat or CAT_BY_NAME[post["categories"][0]]
     href = f"{rel}posts/{post['slug']}.html"
     d = dt.date.fromisoformat(post["updated"])
     checked = f"{d.month}월 {d.day}일 수정"
     read_text = f"{post['minutes']}분"
-    return f"""        <a class="hcard" href="{href}">
-          {thumb_html(post, root, card_badge_html(post), cat)}
-          <h3>{esc(post['title'])}</h3>
-          <div class="meta"><span class="where">{esc(cat['name'])} · {checked}</span><span class="time">{read_text}</span></div>
+    cls = "hcard is-feature" if featured else "hcard"
+    extra = card_badge_html(post)
+    if featured:
+        extra += '<span class="badge badge-feature">Featured</span>'
+    return f"""        <a class="{cls}" href="{href}">
+          {thumb_html(post, root, extra, cat)}
+          <div class="hcard-body">
+            <h3>{esc(post['title'])}</h3>
+            <div class="meta"><span class="where">{esc(cat['name'])} · {checked}</span><span class="time">{read_text}</span></div>
+          </div>
         </a>"""
 
 
@@ -814,7 +853,7 @@ def post_card(post: dict, rel: str, root: str | None = None) -> str:
     href = f"{rel}posts/{post['slug']}.html"
     thumb_root = root if root is not None else rel
     return f"""        <article class="hcard is-list">
-          <a class="thumb-link" href="{href}" tabindex="-1" aria-hidden="true">{thumb_html(post, thumb_root)}</a>
+          <a class="thumb-link" href="{href}" tabindex="-1" aria-hidden="true">{thumb_html(post, thumb_root, label=False)}</a>
           <div class="hcard-body">
             <div class="cats">{post_categories(post, rel, True)}</div>
             <h3><a href="{href}">{esc(post['title'])}</a></h3>
@@ -825,13 +864,14 @@ def post_card(post: dict, rel: str, root: str | None = None) -> str:
 
 
 def nav_html(rel: str, active: str) -> str:
-    links = [("index.html", "홈", "home")] + [
-        (f'category/{c["slug"]}.html', c["name"], c["slug"]) for c in CATEGORIES
-    ]
     items = []
-    for href, label, key in links:
-        current = ' aria-current="page"' if key == active else ""
-        items.append(f'<a href="{rel}{href}"{current}>{label}</a>')
+    for c in CATEGORIES:
+        href = f'category/{c["slug"]}.html'
+        current = ' aria-current="page"' if c["slug"] == active else ""
+        items.append(
+            f'<a href="{rel}{href}"{current}><em>{esc(CAT_EN[c["slug"]])}</em>'
+            f'<span>{esc(c["name"])}</span></a>'
+        )
     return "\n          ".join(items)
 
 
@@ -1131,20 +1171,58 @@ def page_shell(
 # ---------------------------------------------------------------------------
 # 홈
 # ---------------------------------------------------------------------------
-def home_search_pill_html(rel: str) -> str:
-    return f"""      <form class="search-pill" action="{rel}search.html" method="get" role="search">
-        <div class="seg seg-main">
-          <label class="lab" for="q-home">무엇을 찾으세요?</label>
-          <input type="search" id="q-home" name="q" placeholder="무늬오징어, 피문어, 드랙…" autocomplete="off">
-        </div>
-        <div class="seg seg-area" aria-hidden="true">
-          <span class="lab">분야</span>
-          <span class="val">두족류 · 조행기·장비</span>
-        </div>
-        <button class="orb" type="submit" aria-label="검색">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 21 21"/></svg>
-        </button>
-      </form>"""
+HOME_HERO_OVERLINE = "CEPHALOPOD FIELD ARCHIVE · EST. 2026"
+
+
+def home_hero_html(posts: list[dict]) -> str:
+    hero_post = next((p for p in posts if p["slug"] == HOME_HERO_SLUG and p.get("image")), None)
+    media = ""
+    if hero_post:
+        img = hero_post["image"].lstrip("/")
+        media = (
+            '    <div class="hero-media" aria-hidden="true">\n'
+            f'      <img src="{esc(img)}" alt="" width="966" height="688" fetchpriority="high" decoding="async">\n'
+            '    </div>\n'
+        )
+    return f"""  <section class="home-hero">
+{media}    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="hero-eyebrow">{HOME_HERO_OVERLINE}</p>
+      <h1 class="hero-title">{esc(CONFIG['name'])}</h1>
+      <p class="hero-sub">{esc(CONFIG['subtitle'])}</p>
+      <div class="hero-actions">
+        <a class="btn-gold" href="#latest">최신 조행기 보기</a>
+        <a class="btn-gold is-line" href="category/gear.html">장비 아카이브</a>
+      </div>
+    </div>
+    <p class="hero-side" aria-hidden="true">Vol. 01 — 2026</p>
+  </section>"""
+
+
+def archive_bar_html(posts: list[dict], rel: str) -> str:
+    return f"""  <div class="issue-bar">
+    <div class="wrap issue-inner">
+      <p class="issue-line">
+        <span class="issue-vol">Vol. 01</span>
+        <span class="issue-sep" aria-hidden="true"></span>
+        <span class="issue-txt">2026 두족류 필드 아카이브 — 전체 {len(posts)}편</span>
+      </p>
+      <form class="line-search" action="{rel}search.html" method="get" role="search">
+        <label class="sr-only" for="q-home">검색</label>
+        <input type="search" id="q-home" name="q" placeholder="검색 — 무늬오징어, 피문어, 드랙…" autocomplete="off">
+        <button type="submit">찾기</button>
+      </form>
+    </div>
+  </div>"""
+
+
+def promo_card_html(posts: list[dict]) -> str:
+    return f"""        <a class="promo-card" href="#archive">
+          <span class="promo-overline">The Archive</span>
+          <strong class="promo-title">카테고리별<br>아카이브</strong>
+          <span class="promo-desc">조행기 · 채비·노하우 · 장비 리뷰 · 바다·날씨 · 어종별 노트</span>
+          <span class="promo-go">전체 {len(posts)}편 살펴보기 →</span>
+        </a>"""
 
 
 def tab_nav_html(rel: str, active: str = "") -> str:
@@ -1156,7 +1234,7 @@ def tab_nav_html(rel: str, active: str = "") -> str:
         cur = ' aria-current="page"' if is_on else ""
         items.append(
             f'<a class="{cls}" href="{rel}category/{slug}.html"{cur}>'
-            f"{TAB_ICONS[slug]}<span>{esc(cat['name'])}</span></a>"
+            f"<em>{esc(CAT_EN[slug])}</em><span>{esc(cat['name'])}</span></a>"
         )
     return '    <nav class="tabs" aria-label="카테고리">\n      ' + "\n      ".join(items) + "\n    </nav>"
 
@@ -1180,7 +1258,10 @@ def home_top_guides_html(posts: list[dict], rel: str) -> str:
     items = "\n".join(rows)
     return f"""    <section class="sec sec-guides">
       <div class="sec-head">
-        <h2>먼저 읽을 가이드<span class="sub">조황 분석·장비·채비, 처음이라면 이 다섯 편부터</span></h2>
+        <div class="sec-title">
+          <p class="sec-overline">Editor's Picks</p>
+          <h2>먼저 읽을 가이드<span class="sub">조황 분석·장비·채비, 처음이라면 이 다섯 편부터</span></h2>
+        </div>
       </div>
       <ol class="guide-list">
 {items}
@@ -1194,7 +1275,10 @@ def catband_html(cat: dict, chosen: list[dict], total: int, rel: str, root: str)
         cards = '<p class="empty">아직 이 카테고리에 글이 없습니다.</p>'
     return f"""    <section class="catband" id="cat-{cat['slug']}">
       <div class="sec-head">
-        <h2>{esc(cat['name'])}<span class="sub">{total}편</span></h2>
+        <div class="sec-title">
+          <p class="sec-overline">Category · {esc(CAT_EN[cat['slug']])}</p>
+          <h2>{esc(cat['name'])}<span class="sub">{total}편</span></h2>
+        </div>
         <a class="more" href="{rel}category/{cat['slug']}.html">더보기 →</a>
       </div>
       <div class="grid grid-3">
@@ -1209,9 +1293,12 @@ def tiles_html(rel: str) -> str:
         f'<span class="s">{esc(note)}</span></a>'
         for href, name, note in HOME_TILES
     )
-    return f"""    <section class="sec">
+    return f"""    <section class="sec sec-browse">
       <div class="sec-head">
-        <h2>어종·주제별로 찾기<span class="sub">어종 이름이나 주제로 바로 찾아보세요</span></h2>
+        <div class="sec-title">
+          <p class="sec-overline">Browse · Species &amp; Topic</p>
+          <h2>어종·주제별로 찾기<span class="sub">어종 이름이나 주제로 바로 찾아보세요</span></h2>
+        </div>
       </div>
       <div class="tiles">
         {tiles}
@@ -1221,7 +1308,9 @@ def tiles_html(rel: str) -> str:
 
 def portal_home_body(posts: list[dict]) -> str:
     latest = posts[:8]
-    cards = "\n".join(home_card_html(p, "", "") for p in latest)
+    cards = "\n".join(
+        home_card_html(p, "", "", featured=(i == 0)) for i, p in enumerate(latest)
+    )
     used = {p["slug"] for p in latest}
     band_blocks = []
     for slug in PORTAL_ORDER:
@@ -1233,29 +1322,27 @@ def portal_home_body(posts: list[dict]) -> str:
         used.update(p["slug"] for p in fresh)
         band_blocks.append(catband_html(cat, fresh, len(in_cat), "", ""))
     bands = "\n".join(band_blocks)
-    return f"""  <section class="home-hero">
-    <div class="wrap">
-      <p class="hero-eyebrow">{esc(CONFIG['tagline'])}</p>
-      <h1>{esc(CONFIG['name'])}</h1>
-      <p class="hero-sub">{esc(CONFIG['subtitle'])}</p>
-    </div>
-  </section>
-  <div class="search-zone">
-    <div class="wrap">
-{home_search_pill_html("")}
-{tab_nav_html("")}
-    </div>
-  </div>
+    return f"""{home_hero_html(posts)}
+{archive_bar_html(posts, "")}
   <div class="wrap">
     <section class="sec sec-latest" id="latest">
       <div class="sec-head">
-        <h2>최신 글<span class="sub">전체 {len(posts)}편 · 최근 {len(latest)}편</span></h2>
+        <div class="sec-title">
+          <p class="sec-overline">Featured · Latest Issue</p>
+          <h2>최신 매거진<span class="sub">전체 {len(posts)}편 · 최근 {len(latest)}편</span></h2>
+        </div>
       </div>
-      <div class="grid grid-4">
+      <div class="mag-grid">
 {cards}
+{promo_card_html(posts)}
       </div>
     </section>
 {home_top_guides_html(posts, "")}
+    <div class="archive-head" id="archive">
+      <p class="sec-overline">The Archive</p>
+      <h2 class="archive-title">카테고리별 아카이브</h2>
+      <p class="archive-desc">조행기·채비·장비·바다·어종, 다섯 갈래로 나눠 기록합니다. 관심 있는 갈래부터 골라 읽어보세요.</p>
+    </div>
 {bands}
 {tiles_html("")}
   </div>"""
@@ -1297,7 +1384,7 @@ def build_category(cat: dict, posts: list[dict]) -> str:
     body = f"""  <div class="wrap">
 {tab_nav_html(rel, cat['slug'])}
     <header class="page-head">
-      <p class="eyebrow">카테고리</p>
+      <p class="eyebrow">Category · {esc(CAT_EN[cat['slug']])}</p>
       <h1>{esc(cat['name'])}</h1>
       <p>{esc(cat['desc'])}</p>
       <p class="page-head-meta">글 {len(selected)}편</p>
@@ -1368,6 +1455,7 @@ def post_hero_html(post: dict, rel: str) -> str:
         <span class="sep" aria-hidden="true">›</span>
         <span class="cur">{esc(short_title(post['title'], 20))}</span>
       </nav>
+      <p class="post-kicker"><em>{esc(CAT_EN[cat['slug']])}</em><span>{esc(cat['name'])}</span></p>
       <h1>{esc(post['title'])}</h1>
       <p class="lead">{esc(post['summary'])}</p>
       <div class="badges">{''.join(badges)}</div>

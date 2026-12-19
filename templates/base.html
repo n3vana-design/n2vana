@@ -23,19 +23,19 @@
   <meta name="twitter:title" content="{{OG_TITLE}}">
   <meta name="twitter:description" content="{{OG_DESCRIPTION}}">
   <meta name="twitter:image" content="{{OG_IMAGE}}">
-  <meta name="theme-color" content="#0b1f2a">
+  <meta name="theme-color" content="#090c12">
 
   <link rel="icon" href="{{ROOT_REL}}favicon.ico" sizes="any">
   <link rel="icon" href="{{ROOT_REL}}static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{{ROOT_REL}}static/icon-512.png" sizes="512x512" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ROOT_REL}}static/apple-touch-icon.png">
-  <link rel="stylesheet" href="{{ROOT_REL}}static/style.css?v=1">
+  <link rel="stylesheet" href="{{ROOT_REL}}static/style.css?v=2">
   <link rel="alternate" type="application/atom+xml" title="{{RSS_TITLE}}" href="{{FEED_HREF}}">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@400;500;600;700;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
   {{HEAD_EXTRA}}
   <script type="application/ld+json">{{JSONLD}}</script>
@@ -46,15 +46,10 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="{{REL}}index.html" aria-label="{{BRAND_HOME}}">
-        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
-          <rect width="512" height="512" rx="104" fill="#0B1F2A"/>
-          <circle cx="256" cy="256" r="188" fill="none" stroke="#2FB5A8" stroke-width="16"/>
-          <path d="M88 330c36-30 66-30 102 0s66 30 102 0 66-30 102 0" fill="none" stroke="#2FB5A8" stroke-width="18" stroke-linecap="round"/>
-          <text x="256" y="268" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="190" font-weight="800" fill="#FFFFFF">뭐</text>
-        </svg>
+        <span class="brand-mark" aria-hidden="true">뭐</span>
         <span class="brand-text">
-          <strong>{{SITE_NAME}}</strong>
-          <small>{{SITE_TAGLINE}}</small>
+          <strong class="brand-en">MWORADO</strong>
+          <small class="brand-ko">{{SITE_NAME}} · {{SITE_TAGLINE}}</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="{{NAV_LABEL}}">
@@ -78,8 +73,8 @@
       <div class="footer-top">
         <div class="footer-brand">
           <span class="brand-text">
-            <strong>{{SITE_NAME}}</strong>
-            <small>{{SITE_TAGLINE}}</small>
+            <strong class="brand-en">MWORADO</strong>
+            <small class="brand-ko">{{SITE_NAME}} · {{SITE_TAGLINE}}</small>
           </span>
           <p class="footer-desc">{{SITE_DESC}}</p>
         </div>

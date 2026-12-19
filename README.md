@@ -20,7 +20,7 @@ n2vana-site/
 ├── partials/                 본문에 끼워 넣는 HTML 조각 (쿠팡 파트너스 제휴 상자·스크립트)
 ├── templates/base.html       공통 뼈대 (머리말·바닥글·메타 태그)
 ├── static/                   CSS·아이콘·공유 카드·옮겨온 사진
-│   ├── style.css             (영종인포 검증 스타일 + .affiliate-box + .thumb.is-diagram)
+│   ├── style.css             (다크 에디토리얼 매거진 스타일 · Noto Serif KR/Playfair · .affiliate-box · .thumb.is-ghost)
 │   ├── og/                   default.png + 카테고리 5장 (1200×630)
 │   └── assets/images/
 │       ├── migrated/{slug}/  n2vana.com 본문 사진 28장
