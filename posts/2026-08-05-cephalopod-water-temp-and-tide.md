@@ -7,6 +7,7 @@ categories: [바다·날씨]
 tags: [바다·날씨]
 stat: "4종"
 stat_label: "두족류 수온·물때"
+image: "/static/images/diagrams/2026-08-05-cephalopod-water-temp-and-tide-diagram.png"
 ---
 
 무늬오징어·갑오징어·주꾸미·문어 수온과 물때의 상관관계 완벽 분석
@@ -14,6 +15,9 @@ stat_label: "두족류 수온·물때"
 무늬오징어와 갑오징어, 주꾸미, 문어는 모두 두족류이지만 활동하는 수온과 조류를 이용하는 방식은 서로 다릅니다. 많은 낚시인들이 "몇 물이 좋다", "수온이 몇 도면 시작한다"는 이야기를 하지만 실제 조황은 수온, 물때, 바람, 조류, 탁도까지 함께 봐야 정확하게 예측할 수 있습니다.
 
 특히 최근처럼 해수온 변동이 심한 시기에는 물때보다 수온이 더 큰 영향을 주는 경우도 많습니다.
+
+
+![두족류 어종별 활성 수온·최적 수온·좋은 물때 도표](/static/images/diagrams/2026-08-05-cephalopod-water-temp-and-tide-diagram.png)
 
 ## 수온과 물때 비교
 

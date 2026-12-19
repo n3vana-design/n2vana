@@ -7,6 +7,7 @@ categories: [장비 리뷰, 어종별 노트]
 tags: [장비 리뷰, 피문어]
 stat: "3만 원"
 stat_label: "알리산 문어대"
+image: "/static/images/posts/2026-08-10-ali-octopus-rod-01-rod.jpg"
 ---
 
 요즘 문어낚시를 하면서 계속 눈에 들어오는 장비가 하나 있다.
@@ -16,6 +17,9 @@ stat_label: "알리산 문어대"
 처음부터 비싼 로드를 찾아서 구매한 건 아니었다. 지금 사용하고 있는 로드는 알리에서 행사할 때 약 **3만 원 정도에 구매한 로드**인데, 당시에는 솔직히 큰 기대를 하지 않았다.
 
 그런데 막상 사용해보니 생각보다 괜찮았다.
+
+
+![알리에서 찾아본 Leydun Tako EGI-TAKO 170XH — TITAN-TIP X45 블랭크 표기](/static/images/posts/2026-08-10-ali-octopus-rod-01-rod.jpg)
 
 ## 3만원짜리 로드로 주문진에서 5마리
 
@@ -32,6 +36,9 @@ stat_label: "알리산 문어대"
 단순히 휘기만 하는 로드가 아니라 문어가 바닥을 붙잡고 버티는 느낌이 손에 꽤 선명하게 전달됐다.
 
 이런 경험을 하고 나니 처음에는 별생각 없이 사용했던 로드에 자꾸 손이 가기 시작했다.
+
+
+![배 위에서 바다를 향해 든 로드와 베이트릴](/static/images/posts/2026-08-10-ali-octopus-rod-04-on-boat.jpg)
 
 ## 예민한데 또 파워가 있다
 
@@ -62,6 +69,12 @@ stat_label: "알리산 문어대"
 지금 사용하는 로드의 감도와 느낌이 마음에 들었기 때문에, 같은 계열에서 한 단계 더 강한 모델이라면 어떨지 궁금해졌다.
 
 결국 또 알리를 뒤져보고 있다.
+
+
+![Leydun Tako 로드의 릴시트와 그립](/static/images/posts/2026-08-10-ali-octopus-rod-02-grip.jpg)
+
+
+![Leydun Tako 로드 두 대](/static/images/posts/2026-08-10-ali-octopus-rod-03-two-rods.jpg)
 
 ## 행사 가격이 문제다
 

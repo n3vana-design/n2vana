@@ -7,6 +7,7 @@ categories: [조행기, 어종별 노트]
 tags: [조행기, 피문어]
 stat: "3kg대"
 stat_label: "배 위에서 만난 인연"
+image: "/static/images/posts/2026-08-gangneung-boat-sunset-rod.jpg"
 ---
 
 피문어 낚시를 하던 날.
@@ -34,6 +35,9 @@ stat_label: "배 위에서 만난 인연"
 “어쩐지 어제 옆에서 에기 날아가는 소리가 계속 들리더라고요.”
 
 알고 보니 정말 가까운 곳에서 낚시를 하고 계셨던 모양이다.
+
+
+![동해 노을 아래 선상 낚싯대](/static/images/posts/2026-08-gangneung-boat-sunset-rod.jpg)
 
 ## 3.5kg부터 1.7kg까지
 

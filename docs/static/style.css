@@ -730,11 +730,23 @@ input {
 
 .thumb.is-diagram {
   aspect-ratio: 16 / 9;
-  background: #0d121c;
+  padding-top: 26px;
+  background: #090c12;
 }
 
 .thumb.is-diagram img {
   object-fit: contain;
+  filter: none;
+}
+
+.hcard:hover .thumb.is-diagram img {
+  transform: none;
+}
+
+/* 도표 카드: 상단 라벨(NO.·카테고리)과 도표 자체 문구가 겹치지 않게 여백 밴드를 쓰고,
+   도표 위에 깔리던 어두운 그라데이션·필터를 끈다. */
+.thumb.is-diagram::after {
+  display: none;
 }
 
 /* 사진 위 라벨 */

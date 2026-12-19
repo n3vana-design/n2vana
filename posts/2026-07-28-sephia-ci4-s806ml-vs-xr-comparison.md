@@ -7,6 +7,7 @@ categories: [장비 리뷰, 어종별 노트]
 tags: [무늬오징어, 장비 리뷰]
 stat: "CI4+ vs XR"
 stat_label: "무늬 캐스팅 로드"
+image: "/static/images/posts/2026-07-28-sephia-ci4-vs-xr-01-rod.jpg"
 ---
 
 세피아 캐스팅 로드는
@@ -57,7 +58,13 @@ stat_label: "무늬 캐스팅 로드"
 
 써볼까한다. (순수 사용기이며 광고는 아님)
 
+
+![시마노 세피아 CI4+ S806ML 로드와 3000번 스피닝릴을 체결한 모습](/static/images/posts/2026-07-28-sephia-ci4-vs-xr-01-rod.jpg)
+
 캐스팅 로드 비교
+
+
+![세피아 CI4+ S806M과 세피아 XR 86ML 비교 도표](/static/images/diagrams/2026-07-28-sephia-ci4-s806ml-vs-xr-comparison-diagram.png)
 
 17 세피아 CI4+ → 21 세피아 XR
 

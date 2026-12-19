@@ -7,11 +7,15 @@ categories: [조행기, 어종별 노트]
 tags: [무늬오징어, 조행기]
 stat: "21:30"
 stat_label: "밤 짬낚시 출조"
+image: "/static/images/diagrams/2026-08-05-gangneung-bigfin-squid-short-trip-diagram.png"
 ---
 
 강릉에 와서 짬낚으로 잠깐 에깅을 해봤다.
 
 원래라면 조금 더 여유 있게 낚시를 해보고 싶었지만, **다음 날 문어배를 이미 예약해 놓은 상태**라 낚시에 투자할 수 있는 시간이 많지 않았다. 그래도 강릉까지 왔는데 그냥 지나치기는 아쉬워서 짧게라도 바다에 나가보기로 했다.
+
+
+![밤 9시 30분 짬낚시 흐름과 배운 점 도표](/static/images/diagrams/2026-08-05-gangneung-bigfin-squid-short-trip-diagram.png)
 
 ## 밤 9시 30분, 짧은 에깅 출조
 

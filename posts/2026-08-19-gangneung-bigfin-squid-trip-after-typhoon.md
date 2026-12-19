@@ -7,9 +7,13 @@ categories: [조행기, 어종별 노트]
 tags: [무늬오징어, 조행기]
 stat: "태풍 후"
 stat_label: "강릉 무늬오징어 조행기"
+image: "/static/images/diagrams/2026-08-19-gangneung-bigfin-squid-trip-after-typhoon-diagram.png"
 ---
 
 태풍이 지나간 뒤라 이번에는 무늬오징어 호조황이 이어질 거라고 기대했다. 수온도 크게 문제될 만한 수준은 아니었고, 며칠 전까지 조과 소식도 들려 기대감은 꽤 컸다. 하지만 막상 현장에 도착해 낚시를 시작하니 생각했던 것과는 전혀 다른 상황이 펼쳐졌다.
+
+
+![태풍 후 강릉 무늬오징어 출조 조건과 결과 도표](/static/images/diagrams/2026-08-19-gangneung-bigfin-squid-trip-after-typhoon-diagram.png)
 
 ### 태풍 후라 기대했던 강릉 무늬오징어 낚시
 

@@ -7,9 +7,13 @@ categories: [바다·날씨]
 tags: [바다·날씨]
 stat: "2개"
 stat_label: "윈디 · 일본해상날씨"
+image: "/static/images/diagrams/2026-09-04-windy-jma-sea-weather-widget-diagram.png"
 ---
 
 낚시를 다니다 보면 늘 신경 쓰이는 게 날씨입니다. 특히 갯바위는 파도를 잘못 읽으면 위험해질 수 있어서, 블로그 사이드바에 **윈디(Windy)**와 **일본해상날씨(일본기상청 파고예보)** 위젯을 나란히 붙여뒀어요. 오늘은 이 두 위젯을 언제, 어떻게 보면 되는지 정리해봅니다.
+
+
+![윈디와 일본해상날씨 위젯 활용법 도표](/static/images/diagrams/2026-09-04-windy-jma-sea-weather-widget-diagram.png)
 
 ### 1. 왜 두 개나 걸어놨나
 
