@@ -1996,6 +1996,7 @@ def build_redirect(old_path: str, target: str) -> str:
         "<head>\n"
         '<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        '<meta name="robots" content="max-image-preview:large">\n'
         f"<title>주소가 바뀌었습니다 | {esc(CONFIG['name'])}</title>\n"
         f'<link rel="canonical" href="{target_attr}">\n'
         f'<meta http-equiv="refresh" content="0; url={target_attr}">\n'
