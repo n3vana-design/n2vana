@@ -2,9 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.n2vana.com/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.n2vana.com/posts/2026-12-20-ark-shell-sashimi.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.n2vana.com/posts/2026-10-16-seo-hae-cuttlefish-season-316.html</loc>
@@ -218,7 +224,7 @@
   </url>
   <url>
     <loc>https://www.n2vana.com/category/tackle.html</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -236,7 +242,7 @@
   </url>
   <url>
     <loc>https://www.n2vana.com/category/species.html</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
