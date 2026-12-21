@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>뭐라도 — 두족류 낚시 실전 노트</title>
-  <subtitle>무늬오징어·문어·갑오징어·주꾸미 조행기와 장비 이야기. 직접 다녀온 조행기, 채비·노하우, 장비 리뷰, 바다·날씨, 어종별 노트를 정리합니다.</subtitle>
+  <title>뭐라도 — 바다낚시·해루질 실전 노트</title>
+  <subtitle>무늬오징어·문어·갑오징어·주꾸미 같은 두족류 낚시 조행기와 채비·장비 이야기, 갯벌 해루질 현장 기록, 직접 챙긴 수산물 손질·요리까지 바다에서 겪은 실전 노하우를 정리합니다.</subtitle>
   <link href="https://www.n2vana.com/"/>
   <link rel="self" href="https://www.n2vana.com/feed.xml"/>
   <id>https://www.n2vana.com/</id>
   <updated>2026-12-20T09:00:00+09:00</updated>
   <author><name>뭐라도 편집부</name></author>
   <entry>
-    <title>야구공만 한 자연산 피조개, 해루질 채집부터 7등분 사시미 손질 실전 노트</title>
+    <title>피조개 손질법｜야구공만 한 자연산 피조개 채집부터 7등분 사시미 손질까지</title>
     <link href="https://www.n2vana.com/posts/2026-12-20-ark-shell-sashimi.html"/>
     <id>https://www.n2vana.com/posts/2026-12-20-ark-shell-sashimi.html</id>
     <updated>2026-12-20T09:00:00+09:00</updated>
@@ -169,11 +169,11 @@
     <summary>동해 무늬오징어 시즌의 시기와 생태, 포인트 공략법을 총정리했습니다. 날씨와 물때를 읽는 법부터 에깅·팁런 운용까지 처음 시작할 때 참고할 내용을 담았습니다.</summary>
   </entry>
   <entry>
-    <title>돌문어 몽둥이 찜질 vs 바로 삶기, 블라인드 테스트 결과는?</title>
+    <title>돌문어 몽둥이 찜질 vs 바로 삶기, 진짜 식감 차이가 있을까?</title>
     <link href="https://www.n2vana.com/posts/2026-07-28-stone-octopus-tenderize-vs-boil-blind-test.html"/>
     <id>https://www.n2vana.com/posts/2026-07-28-stone-octopus-tenderize-vs-boil-blind-test.html</id>
     <updated>2026-10-15T09:00:00+09:00</updated>
-    <summary>돌문어를 몽둥이로 찜질한 뒤 삶은 것과 바로 삶은 것을 블라인드 테스트로 비교했습니다. 식감 차이보다 중요한 것은 삶는 온도와 시간이라는 결론과 손질 팁을 담았습니다.</summary>
+    <summary>돌문어를 몽둥이로 찜질한 뒤 삶는 것과 바로 삶는 것, 진짜 식감 차이가 있는지 조리 원리와 흔히 알려진 이야기를 비교해 정리했습니다. 몽둥이질보다 삶는 시간·냉각·숙성이 식감을 좌우한다는 점과 직접 해볼 수 있는 블라인드 테스트 방법, 맛있는 삶는 순서를 담았습니다.</summary>
   </entry>
   <entry>
     <title>무늬 캐스팅 로드 비교｜세피아 CI4+ S806ML vs 세피아 XR</title>

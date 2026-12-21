@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""뭐라도 — 두족류 낚시 실전 노트 정적 사이트 생성기 (표준 라이브러리만 사용).
+"""뭐라도 — 바다낚시·해루질 실전 노트 정적 사이트 생성기 (표준 라이브러리만 사용).
 
 사용법
     python3 build.py            # posts/*.md, pages/*.md 를 읽어 docs/ 를 새로 만듭니다.
@@ -1128,7 +1128,7 @@ def page_shell(
         head_extras.append(head_extra)
     head_extra = "\n".join(head_extras)
     footer_note = (
-        "두족류 낚시를 직접 다녀오며 남기는 실전 노트입니다. 물때·금어기·수온 같은 공개 자료와 "
+        "두족류 낚시와 해루질, 수산물 손질을 직접 다녀오며 남기는 실전 노트입니다. 물때·금어기·수온 같은 공개 자료와 "
         "현장 경험을 구분해 적고, 가격·규정은 바뀔 수 있으니 출조 전에 다시 확인하세요."
     )
     return render_template(
@@ -1205,7 +1205,7 @@ def archive_bar_html(posts: list[dict], rel: str) -> str:
       <p class="issue-line">
         <span class="issue-vol">Vol. 01</span>
         <span class="issue-sep" aria-hidden="true"></span>
-        <span class="issue-txt">2026 두족류 필드 아카이브 — 전체 {len(posts)}편</span>
+        <span class="issue-txt">2026 바다낚시·해루질 필드 아카이브 — 전체 {len(posts)}편</span>
       </p>
       <form class="line-search" action="{rel}search.html" method="get" role="search">
         <label class="sr-only" for="q-home">검색</label>
@@ -1674,7 +1674,7 @@ def build_search_index(posts: list[dict]) -> str:
 
 def build_search() -> str:
     title = "뭐라도 통합검색"
-    desc = "두족류 낚시 글을 제목·요약·태그로 한 번에 찾습니다."
+    desc = "두족류 낚시와 해루질 글을 제목·요약·태그로 한 번에 찾습니다."
     body = f"""  <div class="wrap page-wrap">
     <header class="page-head">
       <p class="eyebrow">검색</p>
@@ -1824,8 +1824,8 @@ def llms_txt(posts: list[dict]) -> str:
         "",
         f"> {CONFIG['subtitle']}. 직접 다녀온 조행기, 채비·노하우, 장비 리뷰, 바다·날씨, 어종별 노트를 정리합니다.",
         "",
-        "뭐라도는 무늬오징어·문어(피문어·돌문어)·갑오징어·주꾸미 같은 두족류 낚시를 다루는 한국어 낚시 전문 사이트입니다. "
-        "조행기와 채비·장비 이야기를 직접 겪은 경험과 공개 자료를 바탕으로 정리합니다.",
+        "뭐라도는 무늬오징어·문어(피문어·돌문어)·갑오징어·주꾸미 같은 두족류 낚시와 해루질, 수산물 손질을 다루는 한국어 낚시 전문 사이트입니다. "
+        "조행기와 채비·장비 이야기, 직접 겪은 경험과 공개 자료를 바탕으로 정리합니다.",
         "",
         f"- 운영: {CONFIG['author']}",
         f"- 기본 언어: 한국어 ({BASE_URL}/)",
