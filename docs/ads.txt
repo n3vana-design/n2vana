@@ -1,0 +1,2 @@
+# ads.txt — Google AdSense 게시자 인증
+google.com, pub-2269115436552694, DIRECT, f08c47fec0942fa0

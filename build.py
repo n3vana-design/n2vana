@@ -1793,6 +1793,17 @@ def build_robots() -> str:
     return "\n".join(blocks) + "\n"
 
 
+def build_ads_txt() -> str:
+    client = str(CONFIG.get("adsense_client", "")).strip()
+    pub = client.replace("ca-", "", 1) if client else ""
+    if pub.startswith("pub-"):
+        return (
+            "# ads.txt — Google AdSense 게시자 인증\n"
+            f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n"
+        )
+    return "# ads.txt — Google AdSense 게시자 ID가 설정되지 않았습니다.\n"
+
+
 def llms_note(text: str, limit: int = 140) -> str:
     flat = re.sub(r"\s+", " ", str(text)).strip()
     if len(flat) <= limit:
@@ -2041,7 +2052,7 @@ def verify_output() -> tuple[int, list[str]]:
                 problems.append(f"{path.relative_to(OUT)} → 없는 링크: {target}")
     for required in (
         "index.html", "about.html", "privacy.html", "contact.html", "404.html",
-        "robots.txt", "llms.txt", "sitemap.xml", "feed.xml", "rss.xml",
+        "robots.txt", "ads.txt", "llms.txt", "sitemap.xml", "feed.xml", "rss.xml",
         "search.html", "search-index.json",
         "static/style.css",
         "static/og/default.png", "static/icon-512.png",
@@ -2129,6 +2140,7 @@ def build() -> tuple[int, int, int, int]:
     (OUT / "search-index.json").write_text(build_search_index(posts), encoding="utf-8")
 
     (OUT / "robots.txt").write_text(build_robots(), encoding="utf-8")
+    (OUT / "ads.txt").write_text(build_ads_txt(), encoding="utf-8")
     (OUT / "llms.txt").write_text(llms_txt(posts), encoding="utf-8")
     (OUT / "sitemap.xml").write_text(build_sitemap(posts, pages), encoding="utf-8")
     (OUT / "feed.xml").write_text(build_feed(posts), encoding="utf-8")
