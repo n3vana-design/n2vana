@@ -3317,6 +3317,506 @@ a.chip:hover {
 }
 
 /* ==========================================================================
+   실시간 바다 상황 (sea-live.html)
+   ========================================================================== */
+.sea-live-wrap {
+  max-width: var(--wrap);
+  padding-top: clamp(36px, 5vw, 60px);
+  padding-bottom: clamp(56px, 8vw, 96px);
+}
+
+.sea-live-head {
+  padding-bottom: 30px;
+  margin-bottom: 34px;
+}
+
+.sea-live-head h1 {
+  font-size: clamp(32px, 4.4vw, 56px);
+}
+
+.sea-live-section {
+  margin-bottom: clamp(40px, 6vw, 64px);
+}
+
+.sea-live-sec-head {
+  margin-bottom: 20px;
+}
+
+.sea-live-sec-head h2 {
+  margin-bottom: 10px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.sea-live-sec-head p {
+  max-width: 62em;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* 상단 4권역 수온 카드 */
+.sea-temp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sea-temp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(165deg, rgba(22, 29, 43, 0.92), rgba(16, 21, 32, 0.72));
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.sea-temp-card::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0.75;
+}
+
+.sea-temp-card:hover {
+  border-color: var(--line-strong);
+}
+
+.sea-temp-en {
+  margin-bottom: 6px;
+  font-family: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.sea-temp-name {
+  margin-bottom: 16px;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sea-temp-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 12px;
+  line-height: 1;
+  color: var(--gold-bright);
+}
+
+.sea-temp-value strong {
+  font-family: var(--display);
+  font-size: clamp(42px, 4.4vw, 58px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sea-temp-value strong.is-empty {
+  color: var(--muted-2);
+}
+
+.sea-temp-value span {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.sea-temp-sub {
+  margin-bottom: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.sea-temp-time {
+  margin-bottom: 16px;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  color: var(--muted-2);
+}
+
+.sea-temp-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-white);
+}
+
+.sea-temp-link {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  transition: color 0.2s ease;
+}
+
+.sea-temp-link:hover {
+  color: var(--gold-bright);
+}
+
+.sea-live-note {
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted-2);
+}
+
+.sea-live-note a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 윈디 지도 카드 */
+.sea-windy-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(170deg, rgba(22, 29, 43, 0.95), rgba(12, 16, 25, 0.9));
+  overflow: hidden;
+}
+
+.sea-windy-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 26px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sea-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sea-btn-group-label {
+  font-family: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.sea-tabs,
+.sea-regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sea-tab,
+.sea-region {
+  appearance: none;
+  padding: 6px 12px;
+  border: 1px solid var(--line-white);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.sea-tab:hover,
+.sea-region:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.sea-tab.is-active,
+.sea-region.is-active {
+  border-color: var(--gold);
+  background: rgba(216, 185, 121, 0.14);
+  color: var(--gold-bright);
+}
+
+.sea-windy-frame {
+  position: relative;
+  height: 560px;
+  min-height: 460px;
+  background: #0b1019;
+}
+
+.sea-windy-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  border: 0;
+}
+
+.sea-windy-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 18px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.sea-windy-foot b {
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.sea-windy-foot a {
+  color: var(--gold);
+}
+
+.sea-windy-foot a:hover {
+  color: var(--gold-bright);
+}
+
+/* 원터치 교차검증 */
+.sea-check-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sea-check-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.sea-check-card:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+
+.sea-check-kicker {
+  font-family: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+.sea-check-card strong {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.sea-check-card span:last-child {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* 두족류 적정 수온 가이드 */
+.sea-guide {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.sea-guide-row {
+  display: grid;
+  grid-template-columns: 110px 128px 128px 96px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 15px 20px;
+  border-top: 1px solid var(--line-white);
+}
+
+.sea-guide-row:first-child {
+  border-top: 0;
+}
+
+.sea-guide-name {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sea-guide-range {
+  font-size: 13px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.sea-guide-range b {
+  display: inline-block;
+  margin-right: 6px;
+  font-family: var(--accent);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.sea-guide-desc {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* 데이터 안내 */
+.sea-live-details {
+  padding: 16px 20px;
+  border: 1px solid var(--line-white);
+  border-radius: var(--radius);
+  background: rgba(16, 21, 32, 0.6);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sea-live-details summary {
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--gold-bright);
+}
+
+.sea-live-details p {
+  margin-top: 12px;
+  line-height: 1.75;
+}
+
+.sea-live-details code {
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(216, 185, 121, 0.08);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--gold-bright);
+}
+
+.sea-live-details pre {
+  margin-top: 12px;
+  padding: 14px;
+  overflow-x: auto;
+  border: 1px solid var(--line-white);
+  border-radius: 2px;
+  background: var(--bg-deep);
+}
+
+.sea-live-details pre code {
+  padding: 0;
+  background: none;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.sea-live-noscript {
+  margin-bottom: 26px;
+}
+
+@media (max-width: 1120px) {
+  .sea-temp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sea-check-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .sea-guide-row {
+    grid-template-columns: 100px repeat(3, minmax(0, auto));
+  }
+
+  .sea-guide-desc {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .sea-live-wrap {
+    padding-top: 30px;
+  }
+
+  .sea-live-head {
+    margin-bottom: 26px;
+  }
+
+  .sea-temp-grid,
+  .sea-check-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sea-windy-toolbar {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .sea-btn-group {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .sea-btn-group-label {
+    width: 100%;
+  }
+
+  .sea-tab,
+  .sea-region {
+    padding: 7px 12px;
+  }
+
+  .sea-windy-frame {
+    height: 460px;
+    min-height: 460px;
+  }
+
+  .sea-windy-foot {
+    padding: 12px 14px;
+  }
+
+  .sea-guide-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 12px;
+    padding: 14px 16px;
+  }
+
+  .sea-guide-name,
+  .sea-guide-desc {
+    grid-column: 1 / -1;
+  }
+
+  .sea-live-details {
+    padding: 14px 16px;
+  }
+}
+
+/* ==========================================================================
    인쇄
    ========================================================================== */
 @media print {

@@ -12,6 +12,10 @@ image: "/static/images/diagrams/2026-09-04-windy-jma-sea-weather-widget-diagram.
 
 낚시를 다니다 보면 늘 신경 쓰이는 게 날씨입니다. 특히 갯바위는 파도를 잘못 읽으면 위험해질 수 있어서, 블로그 사이드바에 **윈디(Windy)**와 **일본해상날씨(일본기상청 파고예보)** 위젯을 나란히 붙여뒀어요. 오늘은 이 두 위젯을 언제, 어떻게 보면 되는지 정리해봅니다.
 
+::: note 실시간 바다 상황 바로 보기
+윈디(바람·파고·너울·수온)와 4권역 표층수온, 일본기상청·국립수산과학원·바다누리 링크를 한 화면에 모은 [실시간 바다 상황](../sea-live.html) 페이지에서 바로 볼 수 있습니다.
+:::
+
 
 ![윈디와 일본해상날씨 위젯 활용법 도표](/static/images/diagrams/2026-09-04-windy-jma-sea-weather-widget-diagram.png)
 

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-22T23:28:44+09:00",
+  "source": {
+    "name": "Open-Meteo 해양·기상 모델",
+    "sst_note": "표층수온·파고: Open-Meteo Marine API (모델 예측값, 관측소 실측 아님)",
+    "wind_note": "바람: Open-Meteo Forecast API (10m 풍속)",
+    "docs": "https://open-meteo.com/en/docs/marine-weather-api"
+  },
+  "regions": [
+    {
+      "id": "west",
+      "name": "서해·인천/영종",
+      "short": "서해·영종",
+      "label_en": "WEST",
+      "lat": 37.458,
+      "lon": 126.458,
+      "sst_c": 6.7,
+      "wave_m": 0.2,
+      "wind_ms": 5.6,
+      "wind_deg": 194,
+      "wind_dir": "남풍",
+      "time": "2026-12-22T23:00:00+09:00"
+    },
+    {
+      "id": "east",
+      "name": "동해·강릉",
+      "short": "동해·강릉",
+      "label_en": "EAST",
+      "lat": 37.792,
+      "lon": 129.125,
+      "sst_c": 8.3,
+      "wave_m": 0.34,
+      "wind_ms": 2.1,
+      "wind_deg": 219,
+      "wind_dir": "남서풍",
+      "time": "2026-12-22T23:00:00+09:00"
+    },
+    {
+      "id": "south",
+      "name": "남해·거제/여수",
+      "short": "남해·거제",
+      "label_en": "SOUTH",
+      "lat": 34.792,
+      "lon": 128.375,
+      "sst_c": 14.5,
+      "wave_m": 0.06,
+      "wind_ms": 3.9,
+      "wind_deg": 10,
+      "wind_dir": "북풍",
+      "time": "2026-12-22T23:00:00+09:00"
+    },
+    {
+      "id": "jeju",
+      "name": "제주",
+      "short": "제주",
+      "label_en": "JEJU",
+      "lat": 33.542,
+      "lon": 126.375,
+      "sst_c": 18.1,
+      "wave_m": 0.28,
+      "wind_ms": 3.6,
+      "wind_deg": 162,
+      "wind_dir": "남풍",
+      "time": "2026-12-22T23:00:00+09:00"
+    }
+  ]
+}
