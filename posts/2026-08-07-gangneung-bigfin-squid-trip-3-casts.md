@@ -52,7 +52,7 @@ image: "/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-
 
 겨우 한 번 찾아온 입질.
 
-![다리 하나만 남기고 떨어진 무늬오징어](/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-casts/KakaoTalk_20260810_000949361_03.jpg)
+![다리 하나만 남은 에기](/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-casts/KakaoTalk_20260810_000949361_03.jpg)
 
 그마저도 다리 하나만 떨어져 나가고 끝.
 
