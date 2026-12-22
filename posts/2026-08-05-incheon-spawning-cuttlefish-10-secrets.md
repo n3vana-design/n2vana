@@ -60,7 +60,7 @@ image: "/static/images/posts/2026-08-05-cuttlefish-10-secrets-01-catch.jpg"
 색상보다 **바닥층 유지**가 더 중요하지만, 물색에 맞추면 반응이 좋아질 수 있습니다.
 
 
-![야마시타 토토슷테 에기들](/static/images/posts/2026-08-05-cuttlefish-10-secrets-05-egi-colors.jpg)
+![야마시타 토토슷테 에기들 (핑크 다리로 튜닝한 것 포함)](/static/images/posts/2026-08-05-cuttlefish-10-secrets-05-egi-colors.jpg)
 
 
 ![핑크 다리 에기](/static/images/posts/2026-08-05-cuttlefish-10-secrets-04-pink-egi.jpg)
