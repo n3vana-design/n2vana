@@ -1586,11 +1586,10 @@ a.chip:hover {
 }
 
 .fact-card > div {
-  padding: 16px 14px 16px 0;
+  padding: 16px;
 }
 
 .fact-card > div + div {
-  padding-left: 16px;
   border-left: 1px solid var(--line-white);
 }
 
@@ -3144,7 +3143,6 @@ a.chip:hover {
   }
 
   .fact-card > div:nth-child(3) {
-    padding-left: 0;
     border-left: 0;
   }
 
