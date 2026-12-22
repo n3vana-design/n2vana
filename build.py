@@ -1764,6 +1764,7 @@ SEA_LIVE_JS = r"""
   var state = { overlay: 'wind', region: 'all' };
   var frame = document.getElementById('windy-frame');
   var windyOpen = document.getElementById('windy-open');
+  var windyCardOpen = document.getElementById('windy-card-open');
   var overlayLabel = document.getElementById('sea-windy-label');
   var regionLabel = document.getElementById('sea-windy-region-label');
 
@@ -1790,6 +1791,7 @@ SEA_LIVE_JS = r"""
   function syncWindy() {
     if (frame) { frame.src = embedUrl(); }
     if (windyOpen) { windyOpen.href = webUrl(); }
+    if (windyCardOpen) { windyCardOpen.href = webUrl(); }
     if (overlayLabel) { overlayLabel.textContent = (OVERLAYS[state.overlay] || OVERLAYS.wind).label; }
     if (regionLabel) { regionLabel.textContent = (REGIONS[state.region] || REGIONS.all).label; }
     document.querySelectorAll('.sea-tab').forEach(function (btn) {
@@ -1822,16 +1824,14 @@ SEA_LIVE_JS = r"""
     if (!iso) { return ''; }
     var d = new Date(iso);
     if (isNaN(d.getTime())) { return String(iso); }
-    try {
-      return d.toLocaleString('ko-KR', {
-        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
-        hour: '2-digit', minute: '2-digit', hour12: false
-      }).replace(/\./g, '.').replace(/\s+/g, ' ').replace(/\u0020/g, ' ');
-    } catch (e) { return String(iso); }
+    var k = new Date(d.getTime() + 9 * 3600 * 1000);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return k.getUTCFullYear() + '.' + p(k.getUTCMonth() + 1) + '.' + p(k.getUTCDate())
+      + ' ' + p(k.getUTCHours()) + ':' + p(k.getUTCMinutes());
   }
   function fmtStamp(iso) {
     var s = fmtKst(iso);
-    return s ? s.replace(' ', ' ') + ' KST' : '';
+    return s ? s + ' KST' : '';
   }
   function waveText(v) {
     var n = Number(v);
@@ -2001,7 +2001,7 @@ def build_sea_live() -> str:
           <strong>바다누리 해양정보</strong>
           <span>조위·파고·수온·풍향풍속 실시간 해양관측 및 예측 확인 ↗</span>
         </a>
-        <a class="sea-check-card" href="{SEA_LIVE_LINKS['windy']}" target="_blank" rel="noopener">
+        <a class="sea-check-card" id="windy-card-open" href="{SEA_LIVE_LINKS['windy']}" target="_blank" rel="noopener">
           <span class="sea-check-kicker">WINDY</span>
           <strong>윈디 전체화면 / 앱</strong>
           <span>지금 보고 있는 레이어·지역을 윈디 전체 화면으로 열기 ↗</span>
