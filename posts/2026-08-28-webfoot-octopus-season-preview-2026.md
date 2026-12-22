@@ -17,7 +17,7 @@ image: "/static/images/posts/2026-08-28-jukkumi-prep-01-egi-case.jpg"
 올해는 특히 관심 있게 볼 만한 부분이 있습니다. 단순히 “작년보다 많이 나오겠지”라고 생각하기보다는 **방류량, 산란장 조성, 자연 번식, 수온과 조류 조건**을 함께 봐야 초반 조황을 어느 정도 예상할 수 있습니다.
 
 
-![에기 케이스](/static/images/posts/2026-08-28-jukkumi-prep-01-egi-case.jpg)
+![무늬오징어 에기 케이스 (이해를 돕기 위한 참고 사진 · 주꾸미 전용 에기 아님)](/static/images/posts/2026-08-28-jukkumi-prep-01-egi-case.jpg)
 
 ### 2026년 주꾸미 금어기 해제는 언제일까?
 
@@ -50,7 +50,7 @@ image: "/static/images/posts/2026-08-28-jukkumi-prep-01-egi-case.jpg"
 겉으로는 멀쩡해 보여도 반복적으로 봉돌을 바닥에 끌면서 마찰이 생기기 때문입니다.
 
 
-![합사 감긴 스피닝릴](/static/images/posts/2026-08-28-jukkumi-prep-04-braid-reel.jpg)
+![합사 감긴 스피닝릴 (참고 사진 · 주꾸미 선상은 주로 베이트릴을 많이 씀)](/static/images/posts/2026-08-28-jukkumi-prep-04-braid-reel.jpg)
 
 ### 2. 쇼크리더
 
@@ -80,10 +80,10 @@ image: "/static/images/posts/2026-08-28-jukkumi-prep-01-egi-case.jpg"
 배에서 주꾸미가 잘 나오기 시작하면 에기를 잃어버리는 것보다 “그 색 에기가 없어서 못 낚는 상황”이 더 아쉽습니다.
 
 
-![야마시타 토토슷테 에기들](/static/images/posts/2026-08-28-jukkumi-prep-02-egi-set.jpg)
+![야마시타 토토슷테 다리 튜닝 (원래 갑오징어용 · 비싸서 주꾸미엔 잘 안 쓰지만 의외로 잘 붙긴 함)](/static/images/posts/2026-08-28-jukkumi-prep-02-egi-set.jpg)
 
 
-![UV 라이트 아래 에기들](/static/images/posts/2026-08-28-jukkumi-prep-03-egi-lineup.jpg)
+![UV 라이트 아래 다리 튜닝 에기 (갑오징어용 참고 · 주꾸미엔 잘 안 쓰지만 잘 붙긴 함)](/static/images/posts/2026-08-28-jukkumi-prep-03-egi-lineup.jpg)
 
 ### 봉돌은 하나만 준비하면 안 된다
 
