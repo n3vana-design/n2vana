@@ -13,7 +13,7 @@ image: "/static/images/posts/2026-08-pi-octopus-sukhoe.jpg"
 강릉 도로시호 피문어 낚시 조행기, 4.5kg 2등으로 마무리한 출조. 조류가 약한 상황에서 40호와 50호 봉돌을 어떻게 운용했는지, 60m권 수심에서 3호와 4호 합사 라인의 차이, 그리고 도로시호의 선박 운용 능력까지 실제 출조 경험을 바탕으로 정리해본다.
 
 
-![동해 노을 아래 선상 낚싯대](/static/images/posts/2026-08-gangneung-boat-sunset-rod.jpg)
+![동해 노을 아래 선상 출조 참고 이미지 (이해를 돕기 위한 사진 · 실제 피문어 전용 채비 아님 — 무늬오징어 에깅용 스피닝 릴·로드)](/static/images/posts/2026-08-gangneung-boat-sunset-rod.jpg)
 
 ### 4.5kg 피문어로 선내 2등
 
@@ -44,7 +44,7 @@ image: "/static/images/posts/2026-08-pi-octopus-sukhoe.jpg"
 특히 피문어 낚시는 채비가 바닥에서 떠버리면 입질을 받을 기회가 크게 줄어들 수 있기 때문에, 바닥을 정확하게 확인할 수 있는 최소한의 봉돌을 찾는 것이 중요하다고 느꼈다.
 
 
-![바다로 내려간 선상 낚싯대와 초록 합사](/static/images/posts/2026-08-gangneung-boat-rod-braid.jpg)
+![동해 선상 출조 참고 이미지 (이해를 돕기 위한 사진 · 실제 피문어 전용 채비 아님 — 무늬오징어 에깅용 스피닝 릴·로드)](/static/images/posts/2026-08-gangneung-boat-rod-braid.jpg)
 
 ### 60m권에서 라인 세팅의 아쉬움
 

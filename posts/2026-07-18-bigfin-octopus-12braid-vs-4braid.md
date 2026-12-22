@@ -45,7 +45,7 @@ image: "/static/images/diagrams/2026-07-18-bigfin-octopus-12braid-vs-4braid-diag
 릴을 감을 때도 소음이 적고 감도 역시 뛰어나 작은 입질까지 전달되는 경우가 많습니다.
 
 
-![스피닝릴 스풀에 감긴 합사 라인](/static/images/posts/2026-07-18-12braid-01-braid-reel.jpg)
+![합사가 감긴 스피닝릴 참고 이미지 (이해를 돕기 위한 사진 · 실제 피문어 전용 채비 아님)](/static/images/posts/2026-07-18-12braid-01-braid-reel.jpg)
 
 ### 장점 비교
 

@@ -7,7 +7,7 @@ categories: [채비·노하우, 어종별 노트]
 tags: [채비·노하우, 피문어]
 stat: "40~80호"
 stat_label: "태풍 뒤 봉돌 준비"
-image: "/static/images/posts/2026-08-gangneung-boat-rod-braid.jpg"
+image: "/static/images/posts/2026-08-gangneung-octopus-board.jpg"
 ---
 
 강릉 피문어 낚시, 태풍 뒤 변화무쌍한 바다를 공략하라
@@ -19,7 +19,7 @@ image: "/static/images/posts/2026-08-gangneung-boat-rod-braid.jpg"
 인천 영종구에서 멤버들과 함께 5명이 출발해 강릉 피문어 낚시에 도전한다. 이번에 올라갈 배는 강릉 도로시호. 과연 지금까지 생각해왔던 나의 판단이 실제 바다에서도 통할지 직접 확인해볼 예정이다.
 
 
-![동해 선상 낚싯대와 초록 합사](/static/images/posts/2026-08-gangneung-boat-rod-braid.jpg)
+![동해 선상 출조 참고 이미지 (이해를 돕기 위한 사진 · 실제 피문어 전용 채비 아님 — 무늬오징어 에깅용 스피닝 릴·로드)](/static/images/posts/2026-08-gangneung-boat-rod-braid.jpg)
 
 ## 이번 출조의 핵심은 태풍 이후 바다 변화
 

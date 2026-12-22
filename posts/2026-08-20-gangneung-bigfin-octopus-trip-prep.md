@@ -72,7 +72,7 @@ image: "/static/images/posts/2026-08-gangneung-harbor-boats.jpg"
 문어 낚시는 채비 손실도 생길 수 있기 때문에 굳이 비싼 합사를 사용할 이유가 없다고 판단했다.
 
 
-![선상 낚싯대와 초록 합사 — 봉돌을 바닥까지 내려보낸다](/static/images/posts/2026-08-gangneung-boat-rod-braid.jpg)
+![동해 선상 출조 참고 이미지 (이해를 돕기 위한 사진 · 실제 피문어 전용 채비 아님 — 무늬오징어 에깅용 스피닝 릴·로드)](/static/images/posts/2026-08-gangneung-boat-rod-braid.jpg)
 
 ### 이번 출조 준비물 정리
 

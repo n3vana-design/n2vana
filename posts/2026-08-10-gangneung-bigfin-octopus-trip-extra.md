@@ -7,7 +7,7 @@ categories: [조행기, 어종별 노트]
 tags: [조행기, 피문어]
 stat: "3kg대"
 stat_label: "배 위에서 만난 인연"
-image: "/static/images/posts/2026-08-gangneung-boat-sunset-rod.jpg"
+image: "/static/images/posts/2026-08-gangneung-octopus-rail.jpg"
 ---
 
 피문어 낚시를 하던 날.
@@ -37,7 +37,7 @@ image: "/static/images/posts/2026-08-gangneung-boat-sunset-rod.jpg"
 알고 보니 정말 가까운 곳에서 낚시를 하고 계셨던 모양이다.
 
 
-![동해 노을 아래 선상 낚싯대](/static/images/posts/2026-08-gangneung-boat-sunset-rod.jpg)
+![동해 노을 아래 선상 출조 참고 이미지 (이해를 돕기 위한 사진 · 실제 피문어 전용 채비 아님 — 무늬오징어 에깅용 스피닝 릴·로드)](/static/images/posts/2026-08-gangneung-boat-sunset-rod.jpg)
 
 ## 3.5kg부터 1.7kg까지
 
