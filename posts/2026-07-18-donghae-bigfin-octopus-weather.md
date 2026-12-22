@@ -16,7 +16,7 @@ image: "/static/assets/images/migrated/2026-07-18-donghae-bigfin-octopus-weather
 
 ## 피문어 낚시에 가장 중요한 날씨 요소
 
-![동해 피문어 낚시 날씨 사진 1](/static/assets/images/migrated/2026-07-18-donghae-bigfin-octopus-weather/RSRZ8281.JPG)
+![번쩍 들어 올린 대물 피문어](/static/assets/images/migrated/2026-07-18-donghae-bigfin-octopus-weather/RSRZ8281.JPG)
 
 ### 바람
 

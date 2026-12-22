@@ -17,7 +17,7 @@ image: "/static/images/posts/2026-08-gangneung-harbor-boats.jpg"
 문어 낚시를 준비하면서 이번에는 채비를 조금 효율적으로 준비해 보기로 했다. 그동안 출조하면서 직접 사용해보고 느꼈던 경험을 기준으로 필요한 것만 챙기는 방식이다.
 
 
-![강릉 항구에 정박한 낚싯배들](/static/images/posts/2026-08-gangneung-harbor-boats.jpg)
+![강릉 항구 낚싯배들](/static/images/posts/2026-08-gangneung-harbor-boats.jpg)
 
 ### 낚싯대는 두 대
 
@@ -107,7 +107,7 @@ image: "/static/images/posts/2026-08-gangneung-harbor-boats.jpg"
 이번에는 그 경험을 그대로 반영해서 장비를 구성했다.
 
 
-![도마 위에 올린 피문어 다리 — 이번 출조의 주 대상어](/static/images/posts/2026-08-gangneung-octopus-board.jpg)
+![손질 전 피문어 다리](/static/images/posts/2026-08-gangneung-octopus-board.jpg)
 
 **오전에는 강릉 피문어, 오후에는 무늬오징어 캐스팅.**
 

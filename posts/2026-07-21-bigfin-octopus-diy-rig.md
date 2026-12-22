@@ -88,7 +88,7 @@ image: "/static/assets/images/migrated/2026-07-21-bigfin-octopus-diy-rig/KakaoTa
 
 채비공개
 
-![피문어 자작채비 사진 1](/static/assets/images/migrated/2026-07-21-bigfin-octopus-diy-rig/KakaoTalk_20260721_162631355.jpg)
+![직접 만든 피문어 채비](/static/assets/images/migrated/2026-07-21-bigfin-octopus-diy-rig/KakaoTalk_20260721_162631355.jpg)
 
 ### 채비 구성
 

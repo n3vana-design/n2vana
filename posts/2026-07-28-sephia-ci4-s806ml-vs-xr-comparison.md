@@ -59,7 +59,7 @@ image: "/static/images/posts/2026-07-28-sephia-ci4-vs-xr-01-rod.jpg"
 써볼까한다. (순수 사용기이며 광고는 아님)
 
 
-![시마노 세피아 CI4+ S806ML 로드와 3000번 스피닝릴을 체결한 모습](/static/images/posts/2026-07-28-sephia-ci4-vs-xr-01-rod.jpg)
+![세피아 CI4+ S806ML에 물린 3000번 릴](/static/images/posts/2026-07-28-sephia-ci4-vs-xr-01-rod.jpg)
 
 캐스팅 로드 비교
 

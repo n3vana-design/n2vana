@@ -10,7 +10,7 @@ image: "/static/assets/images/migrated/2026-07-18-bigfin-octopus-closed-season-m
 
 피문어는 지역별로 금어기와 규정이 다를 수 있지만, **현재 강원도 동해안에서 일반적으로 피문어를 대상으로 하는 낚시는 금어기 여부를 반드시 출조 전에 확인하는 것이 중요합니다.** 금어기와 포획금지 체장은 해마다 변경될 수 있으므로 출조 전 해당 지자체 또는 해양수산부 공고를 확인하는 것이 가장 정확합니다.
 
-![피문어 짝물 낚시 사진 1](/static/assets/images/migrated/2026-07-18-bigfin-octopus-closed-season-mating/IMG_2671.JPG)
+![노을 질 무렵 동해 앞바다](/static/assets/images/migrated/2026-07-18-bigfin-octopus-closed-season-mating/IMG_2671.JPG)
 
 ## 짝물일 때 피문어는 잘 안 잡힐까?
 

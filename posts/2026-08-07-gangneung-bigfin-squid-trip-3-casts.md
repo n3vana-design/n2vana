@@ -18,9 +18,9 @@ image: "/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-
 
 “어? 이 시기에 이런 녀석들이 나온다고?”
 
-![강릉 무늬오징어 야간 에깅 사진 1](/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-casts/KakaoTalk_20260810_000949361.jpg)
+![첫 손맛 무늬오징어](/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-casts/KakaoTalk_20260810_000949361.jpg)
 
-![강릉 무늬오징어 야간 에깅 사진 2](/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-casts/KakaoTalk_20260810_000949361_01.jpg)
+![연달아 올라온 두 번째 무늬오징어](/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-casts/KakaoTalk_20260810_000949361_01.jpg)
 
 올해 첫 손맛은 귀여운 큰감자? 고구마급 무늬오징어였다. 그것도 6분 간격 연달아 두 마리. 분위기가 심상치 않았다.
 
@@ -52,7 +52,7 @@ image: "/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-
 
 겨우 한 번 찾아온 입질.
 
-![강릉 무늬오징어 야간 에깅 사진 3](/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-casts/KakaoTalk_20260810_000949361_03.jpg)
+![다리 하나만 남기고 떨어진 무늬오징어](/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-casts/KakaoTalk_20260810_000949361_03.jpg)
 
 그마저도 다리 하나만 떨어져 나가고 끝.
 
@@ -64,11 +64,11 @@ image: "/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-
 
 두 마리 모두 알이 엄청나게 차 있었다.
 
-![강릉 무늬오징어 야간 에깅 사진 4](/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-casts/KakaoTalk_20260807_231518917.jpg)
+![알배기 무늬오징어 두 마리](/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-casts/KakaoTalk_20260807_231518917.jpg)
 
-![강릉 무늬오징어 야간 에깅 사진 5](/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-casts/KakaoTalk_20260810_001347090.jpg)
+![알이 가득 찬 무늬오징어](/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-casts/KakaoTalk_20260810_001347090.jpg)
 
-![강릉 무늬오징어 야간 에깅 사진 6](/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-casts/KakaoTalk_20260807_231518917_01.jpg)
+![회 썬 무늬오징어](/static/assets/images/migrated/2026-08-07-gangneung-bigfin-squid-trip-3-casts/KakaoTalk_20260807_231518917_01.jpg)
 
 “와… 알배기 상태가 미쳤네.”
 

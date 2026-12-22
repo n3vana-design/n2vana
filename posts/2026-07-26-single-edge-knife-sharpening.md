@@ -10,7 +10,7 @@ image: "/static/assets/images/migrated/2026-07-26-single-edge-knife-sharpening/K
 
 외날칼(편날칼)은 양날칼과 연마 방법이 다릅니다. 한쪽 면에만 큰 경사가 있고, 반대쪽은 거의 평평한 구조이기 때문에 잘못 갈면 절삭력이 크게 떨어질 수 있습니다.
 
-![외날칼 연마 사진 1](/static/assets/images/migrated/2026-07-26-single-edge-knife-sharpening/KakaoTalk_20260726_174550682.jpg)
+![白虎 외날칼의 날](/static/assets/images/migrated/2026-07-26-single-edge-knife-sharpening/KakaoTalk_20260726_174550682.jpg)
 
 준비물
 

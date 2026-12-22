@@ -15,7 +15,7 @@ image: "/static/images/posts/2026-08-05-soft-rod-01-cast.jpg"
 갑오징어 낚시는 무늬오징어 에깅과 달리 바닥을 끌어오며 입질을 감지하는 경우가 많기 때문에, 초리의 감도가 매우 중요합니다. 특히 인천권 산란갑오징어처럼 예민한 입질을 받아내려면 적당히 부드러운 연질대를 사용하는 것이 유리합니다.
 
 
-![바다를 향해 내민 로드와 핑크 베이트릴](/static/images/posts/2026-08-05-soft-rod-01-cast.jpg)
+![핑크 베이트릴로 갑오징어 캐스팅](/static/images/posts/2026-08-05-soft-rod-01-cast.jpg)
 
 ## 갑오징어 낚시에 연질대를 사용하는 이유
 
@@ -26,7 +26,7 @@ image: "/static/images/posts/2026-08-05-soft-rod-01-cast.jpg"
 반대로 너무 강한 MH급 이상의 로드는 작은 입질을 놓치기 쉽고, 챔질 시 입이 찢어져 털릴 확률도 높아질 수 있습니다.
 
 
-![핑크 다리 에기 — 갑오징어가 에기를 감싸는 입질을 기다린다](/static/images/posts/2026-08-05-soft-rod-05-pink-egi.jpg)
+![핑크 다리 에기](/static/images/posts/2026-08-05-soft-rod-05-pink-egi.jpg)
 
 ## 추천 액션
 
@@ -49,7 +49,7 @@ image: "/static/images/posts/2026-08-05-soft-rod-01-cast.jpg"
 사실 제일 운영하고 싶은건 선상 캐스팅로드~ 넘나 재밌어
 
 
-![베이트릴을 체결한 로드를 쥔 모습](/static/images/posts/2026-08-05-soft-rod-03-reel.jpg)
+![베이트릴 물린 갑오징어 로드](/static/images/posts/2026-08-05-soft-rod-03-reel.jpg)
 
 ## 길이 추천
 
@@ -60,7 +60,7 @@ image: "/static/images/posts/2026-08-05-soft-rod-01-cast.jpg"
 인천권 선상 캐스팅이라면 **7.8~8.3ft**가 가장 사용하기 편합니다.
 
 
-![선상에서 쓴 로드 블랭크 표기 — BETA 175MT · 1.75m · PE 0.4~1.0](/static/images/posts/2026-08-05-soft-rod-04-rod-blank.jpg)
+![로드 블랭크 표기, BETA 175MT · 1.75m · PE 0.4~1.0](/static/images/posts/2026-08-05-soft-rod-04-rod-blank.jpg)
 
 ## 연질대 추천 모델
 
@@ -100,7 +100,7 @@ image: "/static/images/posts/2026-08-05-soft-rod-01-cast.jpg"
 - 쇼크리더 : 2~2.5호
 
 
-![로드와 릴을 함께 쥔 손 — 무게 100g 전후가 장시간 낚시에 유리하다](/static/images/posts/2026-08-05-soft-rod-02-rod-reel.jpg)
+![가벼운 갑오징어 로드 세팅](/static/images/posts/2026-08-05-soft-rod-02-rod-reel.jpg)
 
 이 조합이면 캐스팅 거리와 바닥 감지 능력, 입질 전달력이 균형을 이루어 초보자부터 숙련자까지 모두 사용하기 좋습니다.
 

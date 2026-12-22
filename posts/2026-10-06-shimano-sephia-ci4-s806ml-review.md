@@ -17,7 +17,7 @@ image: "/static/images/posts/2026-10-06-sephia-ci4-review-01-rod.jpg"
 > [광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
 
-![시마노 세피아 CI4+ S806ML 로드와 3000번 스피닝릴](/static/images/posts/2026-10-06-sephia-ci4-review-01-rod.jpg)
+![세피아 CI4+ S806ML에 3000번 릴](/static/images/posts/2026-10-06-sephia-ci4-review-01-rod.jpg)
 
 ## 내가 사용 중인 무늬오징어 로드, 시마노 세피아 CI4+ S806ML
 
@@ -37,7 +37,7 @@ image: "/static/images/posts/2026-10-06-sephia-ci4-review-01-rod.jpg"
 | 성격 | 원투형 테크니컬 모델 |
 
 
-![세피아 CI4+ S806ML 한눈에 보기 — 8.6ft · 91g · ML](/static/images/diagrams/2026-10-06-shimano-sephia-ci4-s806ml-review-diagram.png)
+![세피아 CI4+ S806ML 스펙 — 8.6ft · 91g · ML](/static/images/diagrams/2026-10-06-shimano-sephia-ci4-s806ml-review-diagram.png)
 
 ### 직접 써보고 느낀 장점
 

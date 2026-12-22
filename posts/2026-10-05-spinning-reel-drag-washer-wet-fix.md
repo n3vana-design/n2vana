@@ -23,7 +23,7 @@ image: "/static/images/posts/2026-10-05-drag-washer-01-overview.jpg"
 :::
 
 
-![시마노 세피아와 뱅퀴시, 두 릴을 분해해 와셔를 순서대로 늘어놓은 모습 — 300mm 자](/static/images/posts/2026-10-05-drag-washer-01-overview.jpg)
+![세피아·뱅퀴시 드랙와셔, 300mm 자](/static/images/posts/2026-10-05-drag-washer-01-overview.jpg)
 
 ## 증상: 이카펀치는 왔는데 챔질이 안 먹힌다
 
@@ -52,10 +52,10 @@ image: "/static/images/posts/2026-10-05-drag-washer-01-overview.jpg"
 에깅에 10년 넘게 쓰고 있는 시마노 세피아와 뱅퀴시(둘 다 3000번)를 둘 다 열어봤는데, 두 대 모두 같은 상태였다.
 
 
-![물을 먹어 살짝 휘고 가장자리에 보풀이 일어난 펠트 드랙와셔](/static/images/posts/2026-10-05-drag-washer-02-wet-felt.jpg)
+![물 먹어 휘고 보풀 일어난 펠트 드랙와셔](/static/images/posts/2026-10-05-drag-washer-02-wet-felt.jpg)
 
 
-![스풀 안쪽에서 핀셋으로 끌어올린 젖은 펠트 와셔](/static/images/posts/2026-10-05-drag-washer-03-felt-in-spool.jpg)
+![작은 드라이버로 건져낸 젖은 펠트 와셔](/static/images/posts/2026-10-05-drag-washer-03-felt-in-spool.jpg)
 
 ### 왜 물이 들어갔나
 
@@ -91,10 +91,10 @@ image: "/static/images/posts/2026-10-05-drag-washer-01-overview.jpg"
 말려도 펠트가 휘거나 딱딱하게 굳어서 돌아오지 않으면 그때 교체하면 된다.
 
 
-![분해한 와셔를 순서대로 늘어놓은 모습 — 꺼낸 순서와 방향이 중요하다](/static/images/posts/2026-10-05-drag-washer-04-parts-order.jpg)
+![꺼낸 순서대로 놓은 드랙와셔](/static/images/posts/2026-10-05-drag-washer-04-parts-order.jpg)
 
 
-![세피아와 뱅퀴시 두 대의 와셔와 스풀을 나란히 정리한 모습](/static/images/posts/2026-10-05-drag-washer-05-two-reels.jpg)
+![두 릴에서 나온 와셔와 스풀](/static/images/posts/2026-10-05-drag-washer-05-two-reels.jpg)
 
 ## 드랙 그리스는 일반 그리스와 다르다
 
@@ -108,10 +108,10 @@ image: "/static/images/posts/2026-10-05-drag-washer-01-overview.jpg"
 - **금지:** 일반 구리스, WD-40
 
 
-![와셔를 꺼낸 스풀 안쪽 모습](/static/images/posts/2026-10-05-drag-washer-06-spool-inside.jpg)
+![와셔 빼낸 스풀 안쪽](/static/images/posts/2026-10-05-drag-washer-06-spool-inside.jpg)
 
 
-![와셔를 올려둔 키친타올에 배어 나온 물기와 구리스 자국](/static/images/posts/2026-10-05-drag-washer-07-towel-residue.jpg)
+![키친타올에 배어 나온 물기·구리스 자국](/static/images/posts/2026-10-05-drag-washer-07-towel-residue.jpg)
 
 ## 정비 준비물 (한 번에 모아뒀다)
 

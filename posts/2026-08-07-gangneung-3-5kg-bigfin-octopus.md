@@ -8,7 +8,7 @@ tags: [조행기, 피문어]
 image: "/static/assets/images/migrated/2026-08-07-gangneung-3-5kg-bigfin-octopus/KakaoTalk_20260810_000300826.jpg"
 ---
 
-![강릉 3.5kg 피문어 사진 1](/static/assets/images/migrated/2026-08-07-gangneung-3-5kg-bigfin-octopus/KakaoTalk_20260810_000300826.jpg)
+![3.5kg 피문어](/static/assets/images/migrated/2026-08-07-gangneung-3-5kg-bigfin-octopus/KakaoTalk_20260810_000300826.jpg)
 
 강릉 피문어 낚시, 끝까지 포기하지 않아 만난 3.5kg 대형 피문어
 

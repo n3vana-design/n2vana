@@ -33,7 +33,7 @@ image: "/static/images/diagrams/2026-08-05-reel-spool-salt-removal-diagram.png"
 - 라인 꼬임 증가
 
 
-![스풀 안쪽 와셔 주변 — 염분과 오염이 쌓이기 쉬운 부분이다](/static/images/posts/2026-08-05-spool-salt-01-spool-inside.jpg)
+![스풀 안쪽 와셔 주변에 낀 염분](/static/images/posts/2026-08-05-spool-salt-01-spool-inside.jpg)
 
 ## 올바른 염분 제거 방법
 

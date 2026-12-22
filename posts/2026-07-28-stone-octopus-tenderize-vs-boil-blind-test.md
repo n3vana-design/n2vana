@@ -8,13 +8,13 @@ tags: [돌문어]
 image: "/static/assets/images/migrated/2026-07-28-stone-octopus-tenderize-vs-boil-blind-test/KakaoTalk_20260728_010139130_05.jpg"
 ---
 
-![돌문어 블라인드 테스트 사진 1](/static/assets/images/migrated/2026-07-28-stone-octopus-tenderize-vs-boil-blind-test/KakaoTalk_20260728_010139130_05.jpg)
+![삶은 돌문어 한 마리](/static/assets/images/migrated/2026-07-28-stone-octopus-tenderize-vs-boil-blind-test/KakaoTalk_20260728_010139130_05.jpg)
 
-![돌문어 블라인드 테스트 사진 2](/static/assets/images/migrated/2026-07-28-stone-octopus-tenderize-vs-boil-blind-test/KakaoTalk_20260728_010139130_08.jpg)
+![잘라 본 돌문어 다리 단면](/static/assets/images/migrated/2026-07-28-stone-octopus-tenderize-vs-boil-blind-test/KakaoTalk_20260728_010139130_08.jpg)
 
-![돌문어 블라인드 테스트 사진 3](/static/assets/images/migrated/2026-07-28-stone-octopus-tenderize-vs-boil-blind-test/KakaoTalk_20260728_010139130_09.jpg)
+![삶아서 식힌 돌문어](/static/assets/images/migrated/2026-07-28-stone-octopus-tenderize-vs-boil-blind-test/KakaoTalk_20260728_010139130_09.jpg)
 
-![돌문어 블라인드 테스트 사진 4](/static/assets/images/migrated/2026-07-28-stone-octopus-tenderize-vs-boil-blind-test/KakaoTalk_20260728_010139130_10.jpg)
+![다리 한 토막 단면](/static/assets/images/migrated/2026-07-28-stone-octopus-tenderize-vs-boil-blind-test/KakaoTalk_20260728_010139130_10.jpg)
 
 한 번쯤은 "문어는 몽둥이로 쳐서 삶아야 더 부드럽다"는 이야기를 들어본 적이 있나요?
 
@@ -24,7 +24,7 @@ image: "/static/assets/images/migrated/2026-07-28-stone-octopus-tenderize-vs-boi
 
 ## 문어를 몽둥이로 치는 이유
 
-![돌문어 블라인드 테스트 사진 5](/static/assets/images/migrated/2026-07-28-stone-octopus-tenderize-vs-boil-blind-test/KakaoTalk_20260728_010139130_03.jpg)
+![비닐에 싼 돌문어](/static/assets/images/migrated/2026-07-28-stone-octopus-tenderize-vs-boil-blind-test/KakaoTalk_20260728_010139130_03.jpg)
 
 예전 어부들은 잡은 문어를 몽둥이로 여러 차례 쳐서 기절시키거나 신경을 끊은 뒤 삶는 경우가 많았다.
 
@@ -73,7 +73,7 @@ image: "/static/assets/images/migrated/2026-07-28-stone-octopus-tenderize-vs-boi
 
 특히 일반인은 거의 맞히기 어렵다는 이야기도 자주 들린다.
 
-![돌문어 블라인드 테스트 사진 6](/static/assets/images/migrated/2026-07-28-stone-octopus-tenderize-vs-boil-blind-test/KakaoTalk_20260728_010139130_11.jpg)
+![접시에 썰어 담은 돌문어](/static/assets/images/migrated/2026-07-28-stone-octopus-tenderize-vs-boil-blind-test/KakaoTalk_20260728_010139130_11.jpg)
 
 ## 돌문어는?
 

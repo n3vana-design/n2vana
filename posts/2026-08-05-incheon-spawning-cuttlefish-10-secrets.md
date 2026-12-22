@@ -13,7 +13,7 @@ image: "/static/images/posts/2026-08-05-cuttlefish-10-secrets-01-catch.jpg"
 갑오징어는 무작정 에기를 던진다고 잡히는 대상이 아닙니다. 특히 인천 산란 갑오징어는 수온, 조류, 바닥 지형을 이해하면 조과 차이가 크게 벌어집니다.
 
 
-![갑판에 늘어놓은 갑오징어 조과](/static/images/posts/2026-08-05-cuttlefish-10-secrets-01-catch.jpg)
+![이날 갑오징어 조과](/static/images/posts/2026-08-05-cuttlefish-10-secrets-01-catch.jpg)
 
 ### 1. 바닥을 정확히 읽는다.
 
@@ -60,7 +60,7 @@ image: "/static/images/posts/2026-08-05-cuttlefish-10-secrets-01-catch.jpg"
 색상보다 **바닥층 유지**가 더 중요하지만, 물색에 맞추면 반응이 좋아질 수 있습니다.
 
 
-![야마시타 토토슷테 등 여러 색상의 에기](/static/images/posts/2026-08-05-cuttlefish-10-secrets-05-egi-colors.jpg)
+![야마시타 토토슷테 에기들](/static/images/posts/2026-08-05-cuttlefish-10-secrets-05-egi-colors.jpg)
 
 
 ![핑크 다리 에기](/static/images/posts/2026-08-05-cuttlefish-10-secrets-04-pink-egi.jpg)
@@ -78,10 +78,10 @@ image: "/static/images/posts/2026-08-05-cuttlefish-10-secrets-01-catch.jpg"
 산란기 갑오징어는 비슷한 환경에 여러 마리가 모여 있는 경우가 있습니다. 한 마리를 잡았다고 바로 이동하기보다 주변을 여러 번 공략해 보세요.
 
 
-![핑크 에기를 문 채 올라온 갑오징어](/static/images/posts/2026-08-05-cuttlefish-10-secrets-02-hit-egi.jpg)
+![핑크 에기를 문 갑오징어](/static/images/posts/2026-08-05-cuttlefish-10-secrets-02-hit-egi.jpg)
 
 
-![에기에 매달린 채 올라온 갑오징어](/static/images/posts/2026-08-05-cuttlefish-10-secrets-03-hit.jpg)
+![손에 쥔 갑오징어, 에기는 그대로](/static/images/posts/2026-08-05-cuttlefish-10-secrets-03-hit.jpg)
 
 ## 인천에서 특히 중요한 요소
 

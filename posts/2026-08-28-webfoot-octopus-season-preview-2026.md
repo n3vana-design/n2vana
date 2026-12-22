@@ -17,7 +17,7 @@ image: "/static/images/posts/2026-08-28-jukkumi-prep-01-egi-case.jpg"
 올해는 특히 관심 있게 볼 만한 부분이 있습니다. 단순히 “작년보다 많이 나오겠지”라고 생각하기보다는 **방류량, 산란장 조성, 자연 번식, 수온과 조류 조건**을 함께 봐야 초반 조황을 어느 정도 예상할 수 있습니다.
 
 
-![에기 케이스를 펼치면 색상·크기별 에기가 한눈에 들어온다](/static/images/posts/2026-08-28-jukkumi-prep-01-egi-case.jpg)
+![에기 케이스](/static/images/posts/2026-08-28-jukkumi-prep-01-egi-case.jpg)
 
 ### 2026년 주꾸미 금어기 해제는 언제일까?
 
@@ -50,7 +50,7 @@ image: "/static/images/posts/2026-08-28-jukkumi-prep-01-egi-case.jpg"
 겉으로는 멀쩡해 보여도 반복적으로 봉돌을 바닥에 끌면서 마찰이 생기기 때문입니다.
 
 
-![합사가 감긴 스피닝릴 — 오래 쓴 합사는 점검하고 새로 감는다](/static/images/posts/2026-08-28-jukkumi-prep-04-braid-reel.jpg)
+![합사 감긴 스피닝릴](/static/images/posts/2026-08-28-jukkumi-prep-04-braid-reel.jpg)
 
 ### 2. 쇼크리더
 
@@ -80,10 +80,10 @@ image: "/static/images/posts/2026-08-28-jukkumi-prep-01-egi-case.jpg"
 배에서 주꾸미가 잘 나오기 시작하면 에기를 잃어버리는 것보다 “그 색 에기가 없어서 못 낚는 상황”이 더 아쉽습니다.
 
 
-![야마시타 토토슷테 등 여러 색상의 에기](/static/images/posts/2026-08-28-jukkumi-prep-02-egi-set.jpg)
+![야마시타 토토슷테 에기들](/static/images/posts/2026-08-28-jukkumi-prep-02-egi-set.jpg)
 
 
-![핑크·퍼플·오렌지·그린 등 컬러별 에기 진열](/static/images/posts/2026-08-28-jukkumi-prep-03-egi-lineup.jpg)
+![UV 라이트 아래 에기들](/static/images/posts/2026-08-28-jukkumi-prep-03-egi-lineup.jpg)
 
 ### 봉돌은 하나만 준비하면 안 된다
 
@@ -152,7 +152,7 @@ image: "/static/images/posts/2026-08-28-jukkumi-prep-01-egi-case.jpg"
 색상도 중요하지만 그보다 먼저 **바닥을 제대로 찍고 있는지, 채비가 너무 떠 있지는 않은지**를 확인해야 합니다.
 
 
-![낚시용품점의 에기 바늘 교정기와 훅샤프너 — 시즌 전에 채비 도구를 점검해 두자](/static/images/posts/2026-08-28-jukkumi-prep-05-shop-tools.jpg)
+![에기 바늘 교정기, 훅샤프너](/static/images/posts/2026-08-28-jukkumi-prep-05-shop-tools.jpg)
 
 ### 금어기 해제 전 준비물 체크리스트
 

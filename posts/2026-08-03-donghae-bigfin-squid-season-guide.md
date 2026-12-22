@@ -8,7 +8,7 @@ tags: [무늬오징어]
 image: "/static/assets/images/migrated/2026-08-03-donghae-bigfin-squid-season-guide/MUNI.jpg"
 ---
 
-![동해 무늬오징어 사진 1](/static/assets/images/migrated/2026-08-03-donghae-bigfin-squid-season-guide/MUNI.jpg)
+![에기를 문 무늬오징어](/static/assets/images/migrated/2026-08-03-donghae-bigfin-squid-season-guide/MUNI.jpg)
 
 동해 무늬오징어 조행이 시작되었다! 동해 무늬오징어 공략법부터 포인트, 날씨 보는 법, 생태 습성까지 총정리
 

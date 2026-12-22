@@ -8,7 +8,7 @@ tags: [무늬오징어, 장비 리뷰]
 image: "/static/assets/images/migrated/2026-07-18-shimano-sephia-grade-guide/IMG_2785.JPG"
 ---
 
-![시마노 세피아 에깅로드 사진 1](/static/assets/images/migrated/2026-07-18-shimano-sephia-grade-guide/IMG_2785.JPG)
+![세피아 에깅로드 두 대](/static/assets/images/migrated/2026-07-18-shimano-sephia-grade-guide/IMG_2785.JPG)
 
 ## 등급 비교
 

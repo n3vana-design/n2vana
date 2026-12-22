@@ -13,7 +13,7 @@ image: "/static/images/posts/2026-08-05-drag-setting-01-hit.jpg"
 인천 산란 갑오징어와 무늬오징어는 비슷한 에깅 장비를 사용하지만 드랙 세팅은 꽤 다르게 하는 것이 유리합니다. 많은 초보자들이 무늬오징어처럼 드랙을 너무 풀어놓거나, 반대로 너무 잠가 갑오징어를 놓치는 경우가 많습니다.
 
 
-![핑크 다리 에기를 문 갑오징어 — 산란기에는 바닥에 붙어 버티는 힘이 강하다](/static/images/posts/2026-08-05-drag-setting-01-hit.jpg)
+![핑크 다리 에기를 문 갑오징어](/static/images/posts/2026-08-05-drag-setting-01-hit.jpg)
 
 ## 산란 갑오징어 드랙 세팅
 
@@ -33,7 +33,7 @@ image: "/static/images/posts/2026-08-05-drag-setting-01-hit.jpg"
 - 너무 약하면 챔질 시 미끄러져 바늘이 걸리지 않는다.
 
 
-![갑판 위에 올라온 갑오징어와 핑크 에기 — 바늘을 확실히 박아야 한다](/static/images/posts/2026-08-05-drag-setting-02-hookset.jpg)
+![핑크 다리 에기 문 채 올라온 갑오징어](/static/images/posts/2026-08-05-drag-setting-02-hookset.jpg)
 
 ## 무늬오징어 드랙 세팅
 
@@ -71,7 +71,7 @@ image: "/static/images/posts/2026-08-05-drag-setting-01-hit.jpg"
 - 드랙 : **거의 잠근 상태에서 약간만 풀어주는 수준(1.5kg 전후)**
 
 
-![바닥을 끌고 온 핑크 다리 에기](/static/images/posts/2026-08-05-drag-setting-03-pink-egi.jpg)
+![핑크 다리 에기](/static/images/posts/2026-08-05-drag-setting-03-pink-egi.jpg)
 
 특히 먼 거리 캐스팅 후 입질이 들어오면 **두세 번 강하게 훅셋**한 뒤 일정한 텐션을 유지하며 감아오는 것이 조과가 좋습니다.
 

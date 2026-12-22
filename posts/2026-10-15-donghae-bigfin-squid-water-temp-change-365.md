@@ -90,9 +90,9 @@ image: "/static/assets/images/migrated/2026-10-15-donghae-bigfin-squid-water-tem
 
 ## 4. 그럼 9월 26일의 저는 왜 망했을까요
 
-![](/static/assets/images/migrated/2026-10-15-donghae-bigfin-squid-water-temp-change-365/KakaoTalk_20261015_222005670.png)
+![포항 구룡포 앞바다](/static/assets/images/migrated/2026-10-15-donghae-bigfin-squid-water-temp-change-365/KakaoTalk_20261015_222005670.png)
 
-![](/static/assets/images/migrated/2026-10-15-donghae-bigfin-squid-water-temp-change-365/KakaoTalk_20261015_222005670_01.jpg)
+![출항 전 갑판](/static/assets/images/migrated/2026-10-15-donghae-bigfin-squid-water-temp-change-365/KakaoTalk_20261015_222005670_01.jpg)
 
 데이터로만 보면 그날 포항은 완벽했어요. 수온 24.2℃에 3일 동안 변화도 거의 없었습니다. 실제로 같은 날 다른 배는 224마리를 했고요.
 

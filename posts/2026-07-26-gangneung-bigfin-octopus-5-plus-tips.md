@@ -10,7 +10,7 @@ image: "/static/assets/images/migrated/2026-07-26-gangneung-bigfin-octopus-5-plu
 
 강릉 피문어 낚시에서 5마리 이상을 꾸준히 잡는 사람들은 단순히 운이 좋은 것이 아닙니다. 채비 운용, 바닥 감각, 포인트 공략 방식이 일반 낚시인과 다릅니다. 특히 한여름에는 문어의 활동 시간이 짧아 작은 차이가 조과를 크게 좌우합니다.
 
-![강릉 피문어 사진 1](/static/assets/images/migrated/2026-07-26-gangneung-bigfin-octopus-5-plus-tips/KakaoTalk_20260726_173059779.jpg)
+![양손으로 펼쳐 든 대물 피문어](/static/assets/images/migrated/2026-07-26-gangneung-bigfin-octopus-5-plus-tips/KakaoTalk_20260726_173059779.jpg)
 
 바닥을 절대 놓치지 않는다
 

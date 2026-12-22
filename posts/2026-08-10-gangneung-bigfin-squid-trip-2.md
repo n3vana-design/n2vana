@@ -66,11 +66,11 @@ image: "/static/assets/images/migrated/2026-08-10-gangneung-bigfin-squid-trip-2/
 
 그리고 또 하나.
 
-![강릉 무늬오징어 조행기 2편 사진 1](/static/assets/images/migrated/2026-08-10-gangneung-bigfin-squid-trip-2/KakaoTalk_20260808_092240922_05.jpg)
+![올라온 무늬오징어](/static/assets/images/migrated/2026-08-10-gangneung-bigfin-squid-trip-2/KakaoTalk_20260808_092240922_05.jpg)
 
-![강릉 무늬오징어 조행기 2편 사진 2](/static/assets/images/migrated/2026-08-10-gangneung-bigfin-squid-trip-2/KakaoTalk_20260808_092240922_04.jpg)
+![핑크 에기를 문 무늬오징어](/static/assets/images/migrated/2026-08-10-gangneung-bigfin-squid-trip-2/KakaoTalk_20260808_092240922_04.jpg)
 
-![강릉 무늬오징어 조행기 2편 사진 3](/static/assets/images/migrated/2026-08-10-gangneung-bigfin-squid-trip-2/KakaoTalk_20260808_092240922.jpg)
+![오늘 조과는 비닐봉지에](/static/assets/images/migrated/2026-08-10-gangneung-bigfin-squid-trip-2/KakaoTalk_20260808_092240922.jpg)
 
 **6시 34분**
 

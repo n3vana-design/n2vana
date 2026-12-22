@@ -19,7 +19,7 @@ image: "/static/images/posts/2026-08-10-ali-octopus-rod-01-rod.jpg"
 그런데 막상 사용해보니 생각보다 괜찮았다.
 
 
-![알리에서 찾아본 Leydun Tako EGI-TAKO 170XH — TITAN-TIP X45 블랭크 표기](/static/images/posts/2026-08-10-ali-octopus-rod-01-rod.jpg)
+![Leydun Tako EGI-TAKO 170XH 블랭크](/static/images/posts/2026-08-10-ali-octopus-rod-01-rod.jpg)
 
 ## 3만원짜리 로드로 주문진에서 5마리
 
@@ -38,7 +38,7 @@ image: "/static/images/posts/2026-08-10-ali-octopus-rod-01-rod.jpg"
 이런 경험을 하고 나니 처음에는 별생각 없이 사용했던 로드에 자꾸 손이 가기 시작했다.
 
 
-![배 위에서 바다를 향해 든 로드와 베이트릴](/static/images/posts/2026-08-10-ali-octopus-rod-04-on-boat.jpg)
+![배 위에서 든 Leydun Tako 문어대](/static/images/posts/2026-08-10-ali-octopus-rod-04-on-boat.jpg)
 
 ## 예민한데 또 파워가 있다
 

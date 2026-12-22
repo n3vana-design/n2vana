@@ -28,10 +28,10 @@ image: "/static/images/posts/2026-08-pi-octopus-sukhoe.jpg"
 정확한 마릿수는 이번에는 따로 카운팅하지 않았다. 40호 봉돌로 2~3 마리 정도를 잡았던 기억이 있고, 50호로도 몇 마리를 추가하면서 전체적으로는 대략 10마리 정도 건져낸 것으로 보인다. 정확한 숫자라기보다는 출조 후 기억을 기준으로 한 대략적인 마릿수다.
 
 
-![배 난간에 매단 대왕 피문어](/static/images/posts/2026-08-gangneung-octopus-rail.jpg)
+![방금 배 위로 끌어올린 피문어](/static/images/posts/2026-08-gangneung-octopus-rail.jpg)
 
 
-![아이스박스에 담긴 피문어](/static/images/posts/2026-08-gangneung-octopus-icebox.jpg)
+![아이스박스에 챙긴 피문어](/static/images/posts/2026-08-gangneung-octopus-icebox.jpg)
 
 ### 조류가 약할수록 봉돌 선택이 중요했다
 
@@ -100,9 +100,9 @@ image: "/static/images/posts/2026-08-pi-octopus-sukhoe.jpg"
 
 
 
-![도마 위에 올린 피문어 다리](/static/images/posts/2026-08-gangneung-octopus-board.jpg)
+![손질 전 피문어 다리](/static/images/posts/2026-08-gangneung-octopus-board.jpg)
 
-![피문어 숙회와 단호박](/static/images/posts/2026-08-pi-octopus-sukhoe.jpg)
+![토치로 구운 천혜향 곁들인 피문어 숙회](/static/images/posts/2026-08-pi-octopus-sukhoe.jpg)
 
 ### 마무리
 

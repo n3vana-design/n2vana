@@ -10,7 +10,7 @@ image: "/static/assets/images/migrated/2026-07-19-incheon-spawning-cuttlefish-ca
 
 산란기 인천 갑오징어는 같은 포인트에서 낚시를 해도 누구는 연달아 올리고 누구는 빈손으로 철수하는 경우가 많습니다. 저 역시 여러 번 출조하면서 느낀 점은 채비보다 중요한 것이 '캐스팅 전략'이라는 것이었습니다. 실제로 주변에서 입질이 없다고 포기할 때도 저는 몇 마리씩 꾸준히 낚았고, 그 이유는 갑오징어의 이동 동선을 먼저 생각했기 때문입니다. 이번 글에서는 인천 산란갑오징어 시즌에 실제 효과를 봤던 캐스팅 방법과 왜 조과 차이가 발생하는지 경험을 바탕으로 정리해 보겠습니다.
 
-![인천 산란 갑오징어 사진 1](/static/assets/images/migrated/2026-07-19-incheon-spawning-cuttlefish-casting-strategy/00.jpg)
+![손에 쥔 산란 갑오징어](/static/assets/images/migrated/2026-07-19-incheon-spawning-cuttlefish-casting-strategy/00.jpg)
 
 ## 산란기 갑오징어의 행동을 먼저 이해해야 한다
 

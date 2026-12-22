@@ -31,7 +31,7 @@ faq:
 
 다만 크기가 작으면 손질에 손만 많이 가고 알맹이 수율이 나오지 않습니다. 작은 개체는 현장에서 놓아주고, **야구공만 한 대물 사이즈**가 나왔을 때만 회로 손질할 가치가 있습니다.
 
-![야구공만 한 대물 피조개와 데바칼](/static/images/posts/2026-12-20-ark-shell-sashimi/01-giant-ark-shell-deba-knife.jpg)
+![야구공만 한 대물 피조개](/static/images/posts/2026-12-20-ark-shell-sashimi/01-giant-ark-shell-deba-knife.jpg)
 
 혹시 작은 것을 챙겨 왔다면 회 대신 **살짝 데쳐 살만 발라 해초·야채와 초장에 무쳐** 먹는 편이 훨씬 낫습니다.
 
@@ -59,17 +59,17 @@ faq:
 
 물기를 뺀 알맹이를 깨끗한 새 도마에 올려, 남아 있는 지저분한 끝부분만 칼로 깔끔하게 날려 줍니다.
 
-![속껍질과 사시미칼](/static/images/posts/2026-12-20-ark-shell-sashimi/02-ark-shell-inner-sashimi-knife.jpg)
+![껍데기 안쪽과 피조개 회](/static/images/posts/2026-12-20-ark-shell-sashimi/02-ark-shell-inner-sashimi-knife.jpg)
 
 ## 3. 썰기와 간장 궁합: 소주 1병에 딱 7조각
 
 썰기 두께는 취향이지만, 대물 피조개는 되도록 두껍고 크게 썰어야 입안에 가득 차는 아삭아삭한 식감이 살아납니다.
 
-![겉껍질과 7등분 피조개 회 한 접시](/static/images/posts/2026-12-20-ark-shell-sashimi/03-ark-shell-7-slices-plate.jpg)
+![피조개 회 한 접시](/static/images/posts/2026-12-20-ark-shell-sashimi/03-ark-shell-7-slices-plate.jpg)
 
 소주 1병(7잔)에 맞춰 **딱 7등분** 정도로 도톰하게 썰고, 살 표면에 **칼집을 싹싹** 내주면 간장이 속까지 스며들어 맛이 배가됩니다. 초밥 위에 얹어 먹어도 일품입니다.
 
-![칼집 낸 피조개 사시미 클로즈업](/static/images/posts/2026-12-20-ark-shell-sashimi/04-scored-ark-shell-sashimi-closeup.jpg)
+![칼집 낸 피조개 사시미](/static/images/posts/2026-12-20-ark-shell-sashimi/04-scored-ark-shell-sashimi-closeup.jpg)
 
 > **참고:** 내장을 전부 갈라 떼어내고 왕소금으로 문질러 세척하기 때문에, 별도의 장시간 해감 과정 없이 바로 손질로 들어갑니다.
 
