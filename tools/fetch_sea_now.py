@@ -68,6 +68,7 @@ import math
 import os
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -245,6 +246,19 @@ def tide_get(service: str, op: str, params: dict, key: str) -> tuple[list[dict],
             with urllib.request.urlopen(req, timeout=TIMEOUT) as res:
                 data = json.loads(res.read().decode("utf-8"))
             break
+        except urllib.error.HTTPError as exc:
+            # 401/403 은 재시도해도 같으니 바로 알리고, 응답 본문의 오류 코드를 남긴다(키 값은 출력하지 않음)
+            detail = ""
+            try:
+                body = json.loads(exc.read().decode("utf-8", "replace"))
+                hdr = (body.get("OpenAPI_ServiceResponse") or {}).get("cmmMsgHeader") or {}
+                detail = f" {hdr.get('errMsg', '')} (코드 {hdr.get('returnReasonCode', '')}) {hdr.get('returnAuthMsg', '')}".rstrip()
+            except Exception:  # noqa: BLE001
+                pass
+            last = exc
+            if exc.code in (400, 401, 403) or attempt == 3:
+                raise RuntimeError(f"HTTP {exc.code}{detail}") from exc
+            time.sleep(2 + 3 * attempt)
         except Exception as exc:  # noqa: BLE001 — 504 Gateway Timeout 등은 잠시 뒤 다시
             last = exc
             if attempt == 3:
@@ -587,7 +601,15 @@ def main() -> None:
         raise SystemExit("[error] 네 권역 값을 하나도 받지 못해 sea-now.json 을 바꾸지 않았습니다.")
     key = (os.environ.get("DATA_GO_KR_KEY") or "").strip()
     if key:
+        hex_ok = all(c in "0123456789abcdefABCDEF" for c in key)
+        print(f"[info] DATA_GO_KR_KEY 설정됨 (길이 {len(key)}자, 16진수 여부 {hex_ok})", file=sys.stderr)
         tides = collect_tides(now, key)
+        # API 가 일부/전체 실패해 빈칸이 생기면 같은 날짜의 기존 조석·조류 값으로 메운다
+        for rid, old in carried_tides(now.date().isoformat()).items():
+            cur = tides.setdefault(rid, {})
+            for k, v in old.items():
+                if cur.get(k) in (None, [], {}) and v not in (None, [], {}):
+                    cur[k] = v
     else:
         print("[info] DATA_GO_KR_KEY 없음 → 조석·조류는 건너뛰고(오늘 날짜 기존 값 있으면 유지) 수온·파고·바람만 갱신합니다.", file=sys.stderr)
         tides = carried_tides(now.date().isoformat())
