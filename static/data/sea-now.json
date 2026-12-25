@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T21:18:17+09:00",
+  "updated_at": "2026-12-25T23:52:11+09:00",
   "source": {
     "name": "Open-Meteo 해양·기상 모델",
     "sst_note": "표층수온·파고: Open-Meteo Marine API (모델 예측값, 관측소 실측 아님)",
@@ -17,14 +17,14 @@
       "label_en": "WEST",
       "lat": 37.458,
       "lon": 126.458,
-      "sst_c": 8.6,
-      "wave_m": 0.96,
-      "wind_ms": 14.6,
+      "sst_c": 8.3,
+      "wave_m": 0.92,
+      "wind_ms": 13.6,
       "wind_deg": 332,
       "wind_dir": "북서풍",
-      "air_temp_c": -6.2,
-      "feels_like_c": -17.5,
-      "time": "2026-12-25T21:00:00+09:00",
+      "air_temp_c": -7.9,
+      "feels_like_c": -18.6,
+      "time": "2026-12-25T23:00:00+09:00",
       "daily": [
         {
           "date": "2026-12-25",
@@ -36,7 +36,7 @@
           "date": "2026-12-26",
           "sst_c": 7.1,
           "wave_max_m": 0.9,
-          "wind_max_ms": 14.2
+          "wind_max_ms": 13.6
         },
         {
           "date": "2026-12-27",
@@ -54,13 +54,13 @@
           "date": "2026-12-29",
           "sst_c": 4.9,
           "wave_max_m": 0.4,
-          "wind_max_ms": 6.2
+          "wind_max_ms": 5.1
         },
         {
           "date": "2026-12-30",
           "sst_c": 4.5,
           "wave_max_m": 0.26,
-          "wind_max_ms": 3.9
+          "wind_max_ms": 3.4
         },
         {
           "date": "2026-12-31",
@@ -176,9 +176,9 @@
       "flow_station": "인천대교 (16LTC01)",
       "obs_flow": {
         "name": "인천항 HF레이더",
-        "time": "18:00",
-        "dir_deg": 54.4,
-        "speed_kn": 0.5,
+        "time": "21:00",
+        "dir_deg": 267.7,
+        "speed_kn": 1.0,
         "lat": 37.395,
         "lon": 126.548
       }
@@ -191,13 +191,13 @@
       "lat": 37.792,
       "lon": 129.125,
       "sst_c": 9.1,
-      "wave_m": 2.5,
-      "wind_ms": 11.1,
-      "wind_deg": 294,
+      "wave_m": 2.88,
+      "wind_ms": 10.2,
+      "wind_deg": 293,
       "wind_dir": "북서풍",
-      "air_temp_c": -1.4,
-      "feels_like_c": -10.5,
-      "time": "2026-12-25T21:00:00+09:00",
+      "air_temp_c": -3.2,
+      "feels_like_c": -12.0,
+      "time": "2026-12-25T23:00:00+09:00",
       "daily": [
         {
           "date": "2026-12-25",
@@ -215,7 +215,7 @@
           "date": "2026-12-27",
           "sst_c": 9.4,
           "wave_max_m": 1.88,
-          "wind_max_ms": 9.5
+          "wind_max_ms": 9.8
         },
         {
           "date": "2026-12-28",
@@ -227,7 +227,7 @@
           "date": "2026-12-29",
           "sst_c": 9.9,
           "wave_max_m": 0.78,
-          "wind_max_ms": 3.4
+          "wind_max_ms": 3.1
         },
         {
           "date": "2026-12-30",
@@ -333,25 +333,25 @@
       "lat": 34.792,
       "lon": 128.375,
       "sst_c": 14.0,
-      "wave_m": 0.66,
-      "wind_ms": 13.8,
+      "wave_m": 0.56,
+      "wind_ms": 11.2,
       "wind_deg": 328,
       "wind_dir": "북서풍",
-      "air_temp_c": 2.1,
-      "feels_like_c": -7.9,
-      "time": "2026-12-25T21:00:00+09:00",
+      "air_temp_c": 1.0,
+      "feels_like_c": -7.6,
+      "time": "2026-12-25T23:00:00+09:00",
       "daily": [
         {
           "date": "2026-12-25",
           "sst_c": 14.1,
           "wave_max_m": 0.74,
-          "wind_max_ms": 15.7
+          "wind_max_ms": 16.2
         },
         {
           "date": "2026-12-26",
           "sst_c": 13.8,
           "wave_max_m": 0.58,
-          "wind_max_ms": 11.5
+          "wind_max_ms": 11.3
         },
         {
           "date": "2026-12-27",
@@ -491,13 +491,13 @@
       "lat": 33.542,
       "lon": 126.375,
       "sst_c": 17.8,
-      "wave_m": 3.06,
-      "wind_ms": 13.1,
-      "wind_deg": 329,
+      "wave_m": 3.08,
+      "wind_ms": 12.9,
+      "wind_deg": 324,
       "wind_dir": "북서풍",
-      "air_temp_c": 3.1,
-      "feels_like_c": -6.1,
-      "time": "2026-12-25T21:00:00+09:00",
+      "air_temp_c": 2.5,
+      "feels_like_c": -6.6,
+      "time": "2026-12-25T23:00:00+09:00",
       "daily": [
         {
           "date": "2026-12-25",
@@ -509,13 +509,13 @@
           "date": "2026-12-26",
           "sst_c": 17.7,
           "wave_max_m": 3.08,
-          "wind_max_ms": 12.6
+          "wind_max_ms": 12.9
         },
         {
           "date": "2026-12-27",
           "sst_c": 17.5,
           "wave_max_m": 2.3,
-          "wind_max_ms": 10.8
+          "wind_max_ms": 11.6
         },
         {
           "date": "2026-12-28",
@@ -533,7 +533,7 @@
           "date": "2026-12-30",
           "sst_c": 17.3,
           "wave_max_m": 0.56,
-          "wind_max_ms": 3.3
+          "wind_max_ms": 3.4
         },
         {
           "date": "2026-12-31",
