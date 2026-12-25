@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T20:36:12+09:00",
+  "updated_at": "2026-12-25T20:38:35+09:00",
   "source": {
     "name": "Open-Meteo 해양·기상 모델",
     "sst_note": "표층수온·파고: Open-Meteo Marine API (모델 예측값, 관측소 실측 아님)",
@@ -460,7 +460,22 @@
       "high_tide": [
         "09:56",
         "21:57"
-      ]
+      ],
+      "tide_flows": [
+        {
+          "kn": 2.3,
+          "deg": 265.5,
+          "peak": "07:22"
+        },
+        {
+          "kn": 2.0,
+          "deg": 91.5,
+          "peak": "13:54"
+        },
+        null,
+        null
+      ],
+      "flow_station": "비진도남측 (16LTC10)"
     },
     {
       "id": "jeju",
