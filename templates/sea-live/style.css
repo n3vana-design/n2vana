@@ -127,6 +127,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
 .tabs button{min-height:44px;padding:0;border:1px solid rgba(243,239,230,.2);border-radius:22px;background:rgba(4,12,20,.45);color:#c3cad4;font-size:15px;cursor:pointer}
 .tabs button[aria-pressed=true]{border-color:#37e0c8;background:rgba(55,224,200,.14);color:#fff;font-weight:700}
+.simgo{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:58px;margin-top:10px;padding:9px 34px 9px 16px;position:relative;border:1px solid var(--line-strong);border-radius:4px;background:rgba(216,185,121,.12);color:var(--gold-bright);text-decoration:none}
+.simgo[hidden]{display:none}.simgo b{font-size:16px}.simgo span{font-size:14px;color:var(--ink-soft)}.simgo::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border:solid var(--gold-bright);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
 .uwbox{margin-top:10px;overflow:hidden;border:1px solid var(--line);border-radius:4px 4px 0 0}
 .vals{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .vals.two{grid-template-columns:repeat(2,1fr)}

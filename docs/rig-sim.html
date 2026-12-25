@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>선상 채비 시뮬레이터 | 뭐라도</title>
+<meta name="description" content="주꾸미·갑오징어 선상 낚시 채비 시뮬레이터. 수심, 바람, 파도, 조류, 봉돌에 따라 줄이 뻗는 모양과 바닥 찍힘을 미리 봅니다.">
+<link rel="canonical" href="https://www.n2vana.com/rig-sim.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="뭐라도">
+<meta property="og:title" content="선상 채비 시뮬레이터 — 주꾸미·갑오징어 채비 게임 | 뭐라도">
+<meta property="og:description" content="수심, 바람, 파도, 조류, 봉돌을 바꿔 보며 줄이 뻗는 모양과 바닥 찍힘을 미리 보고, 5분 출조 미니게임으로 주꾸미·갑오징어를 낚아 기록을 겨룹니다.">
+<meta property="og:url" content="https://www.n2vana.com/rig-sim.html"><meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://www.n2vana.com/static/og/default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="선상 채비 시뮬레이터 — 주꾸미·갑오징어 채비 게임 | 뭐라도"><meta name="twitter:description" content="수심, 바람, 파도, 조류, 봉돌을 바꿔 보며 줄이 뻗는 모양을 보고 5분 출조 미니게임으로 기록을 겨룹니다."><meta name="twitter:image" content="https://www.n2vana.com/static/og/default.png">
+<meta name="theme-color" content="#08211f"><meta name="application-name" content="뭐라도 바다">
+<link rel="manifest" href="static/manifest.webmanifest"><link rel="icon" href="favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="static/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="google-adsense-account" content="ca-pub-2269115436552694">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DK45RGLFNS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DK45RGLFNS');</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08211f);--ink:light-dark(#0c2b2a,#e9f4f1);--sub:light-dark(#47615f,#a5c2bd);--line:light-dark(#cbdad7,#274643);--deep:#0b4a4a;--hot:#ff5a1f;--soft:light-dark(#e3efec,#103532)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2{font-family:"Black Han Sans","Gothic A1",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:24px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;cursor:pointer;font-weight:800;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--deep);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:21px;white-space:nowrap}header h1 a{color:inherit;text-decoration:none}#score{white-space:nowrap;font-weight:800;text-align:right;line-height:1.3;font-size:15px}
+#left{display:contents}#stage{position:sticky;top:0;z-index:3;height:clamp(250px,40svh,520px);background:#1b6b68}
+canvas{display:block;width:100%;height:100%}
+#msg{position:absolute;left:12px;right:12px;bottom:10px;margin:auto;width:fit-content;max-width:calc(100% - 24px);background:#08211fe0;color:#fff;border-radius:10px;padding:7px 12px;font-weight:600;font-size:15px;line-height:1.4;text-align:center}
+#msg.hot{background:var(--hot);color:#1d0800;font-weight:800}
+#act{position:relative;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;padding:10px 16px;background:var(--deep)}
+#act button{min-height:56px;background:#fff;color:#0b3a3a;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;line-height:1.2}
+#act button small{display:block;font-weight:600;font-size:13px}#free{background:var(--hot)!important;color:#1d0800!important}
+#act button:active,#act .on{box-shadow:inset 0 0 0 4px #08211f}
+#strike{position:absolute;inset:6px 12px;z-index:2;display:grid;place-items:center;background:#ffd23f;color:#1d0800;border-radius:12px;font:800 27px/1 "Gothic A1",sans-serif;cursor:pointer;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#strike[hidden]{display:none}#act #strike{background:#ffd23f;font-size:27px}
+#gauge{position:absolute;left:12px;right:12px;bottom:8px;background:#08211fe8;color:#fff;border-radius:12px;padding:6px 12px 10px;font-weight:800;font-size:16px;text-align:center}
+#gauge[hidden]{display:none}#gauge i{display:block;position:relative;height:18px;border-radius:9px;margin-top:4px;background:linear-gradient(90deg,#3c6f86 0 28%,#4fc38a 28% 76%,#ff5a1f 76%)}#gauge b{position:absolute;top:-4px;width:8px;height:26px;margin-left:-4px;border-radius:4px;background:#fff;box-shadow:0 0 0 3px #08211f}
+body:not([data-mode=free]) .fr,body:not([data-mode=game]) .gm,body:not([data-mode=sea]) .sm,[data-mode=game] .ng{display:none!important}
+#seal{background:var(--deep);color:#fff;border-radius:14px;padding:14px;display:grid;gap:4px}#seal b{font-size:19px}#seal a{color:#ffd23f;min-height:44px;display:flex;align-items:center;font-weight:800}
+#ins{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:150px;gap:2px;background:var(--deep)}
+#nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin:0;padding:18px 16px;background:var(--soft)}
+#nums dt{font-size:14px;color:var(--sub)}#nums dd{margin:0;font-size:23px;font-weight:800;line-height:1.2}
+</style>
+<header><h1><a href="./" aria-label="뭐라도 홈으로">선상 채비 시뮬레이터</a></h1><div id="score">주꾸미 0 · 갑오징어 0</div></header>
+<main><div id="left">
+<div id="stage"><canvas id="sea" role="img" aria-label="배와 낚싯줄, 봉돌, 바닥을 옆에서 본 바다 단면"></canvas><div id="msg" role="status">줄을 내려 보세요</div>
+<div id="gauge" hidden><span id="g-t">줄 텐션</span><i><b id="g-b"></b></i></div></div>
+<div id="act"><button id="reel" aria-label="전동릴. 누르고 있으면 감깁니다"><canvas id="rl"></canvas></button><button id="free"><span id="free-t">줄 내리기</span><small>클러치</small></button><button id="jig" aria-label="낚싯대. 누르고 있으면 듭니다"><canvas id="rod"></canvas></button><button id="strike" hidden>챔질!</button></div>
+<label hidden><input type="checkbox" switch id="tick-c" tabindex="-1"></label>
+<div id="ins"><canvas id="zoom" role="img" aria-label="봉돌 주변 바닥 확대"></canvas><canvas id="top" role="img" aria-label="위에서 본 조류, 바람, 배 이동 방향"></canvas></div>
+<dl id="nums"></dl></div>
+<style>
+#ctl section{padding:24px 16px;border-top:1px solid var(--line);display:grid;gap:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{background:var(--soft);padding:8px 13px;font-weight:600;flex:1 1 auto}
+.seg [aria-pressed=true]{background:var(--deep);color:#fff}
+.r{display:grid;grid-template-columns:1fr auto;gap:0 10px}.r output{font-weight:800}.r input{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--hot)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two label{display:grid;gap:4px;font-size:14px;color:var(--sub)}
+.two input,.two select{height:48px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px}
+#tide{height:150px;touch-action:pan-y;cursor:ew-resize}#cmp{height:250px}
+.note{font-size:14px;color:var(--sub);max-width:68ch}.lab{font-weight:600}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--hot)}
+#rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-size:14px;line-height:1.4}#rec b{display:block;font-size:22px;font-weight:800}
+#ctl ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:68ch}
+@media(min-width:900px){main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr)}#left{display:block;position:sticky;top:0;align-self:start}#stage{position:relative;height:calc(100svh - 490px);min-height:330px}#nums{grid-template-columns:repeat(6,minmax(0,1fr))}#nums dd{font-size:19px}}
+</style>
+<style>
+body,button,label,canvas,a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}html{touch-action:manipulation}#stage,#act,#ins{touch-action:none}
+[data-lock] *{pointer-events:none}[data-lock=bite] #strike,[data-lock=fight] #reel{pointer-events:auto}
+#act{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:206px;gap:2px;padding:0}
+#act #reel,#act #jig{padding:0;border-radius:0;background:#0b2f33;overflow:hidden;position:relative;min-height:0}#act #reel{grid-area:1/1}#act #jig{grid-area:1/2}
+#act #reel:active,#act #jig:active,#act .on{box-shadow:none}#act #reel::after,#act #jig::after{content:"";position:absolute;inset:0;border:4px solid #0000;pointer-events:none}#act #reel.on::after,#act #jig.on::after,[data-lock=fight] #reel::after{border-color:#ffd23f}
+#act #free{grid-area:1/1;align-self:end;justify-self:center;width:56%;min-height:50px;margin:0 0 9px 9%;z-index:1;border-radius:9px 9px 16px 16px;font-size:17px;padding:4px;box-shadow:inset 0 2px 0 #ffb08f,0 4px 0 #8f2c0b}#act #free.on{transform:translateY(3px);box-shadow:inset 0 2px 0 #ffb08f,0 1px 0 #8f2c0b}[data-lock] #free{opacity:.45}
+#act #strike{inset:8px auto 8px 8px;width:calc(59.2% - 14px);min-height:0;font-size:32px;border-radius:14px}
+input{-webkit-user-select:text!important;user-select:text!important}
+#me{background:var(--deep);color:#fff;border-radius:14px;padding:14px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center}#me canvas{width:54px;height:54px;grid-row:1/3}#me b{font-size:20px;line-height:1.2}#me button{background:#fff;color:#0b3a3a;padding:0 14px;grid-row:1/3;grid-column:3}#me span{font-size:14px;color:#d5ebe6}
+#me i{grid-column:1/-1;height:10px;border-radius:5px;background:#08211f;overflow:hidden;margin-top:6px}#me i u{display:block;height:100%;background:#ffd23f}#me em{grid-column:1/-1;font-style:normal;font-size:14px}
+#ctl #lad{margin:0;padding:0;max-width:none;list-style:none;display:grid;gap:2px}#lad li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:8px}#lad .on{background:var(--soft);font-weight:800}#lad .no{color:var(--sub)}#lad span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:9px;background:var(--c)}
+#bd{margin:0;padding:0;list-style:none;display:grid;gap:4px}#bd li{display:grid;grid-template-columns:44px 1fr auto;gap:0 8px;align-items:center;padding:9px 12px;border-radius:10px;background:var(--soft)}#bd li>b{font-size:20px;grid-row:1/3}#bd strong{overflow-wrap:anywhere;line-height:1.3}#bd small{font-size:13px;color:var(--sub)}#bd li>u{text-decoration:none;font-weight:800;font-size:19px;grid-row:1/3;grid-column:3}
+#bd li:nth-child(1){background:#ffd23f;color:#1d1400}#bd li:nth-child(2){background:#d3dcdf;color:#16201f}#bd li:nth-child(3){background:#e0a475;color:#241000}#bd li:nth-child(-n+3) small{color:inherit}#bd .mine{outline:3px solid var(--hot)}
+#who{border:0;border-radius:18px;padding:22px 20px;width:min(92vw,400px);background:#0b4a4a;color:#fff}#who::backdrop{background:#041514cc}#who form{display:grid;gap:12px}#who label{display:grid;gap:4px;font-weight:600}#who input{height:50px;border:0;border-radius:10px;padding:0 14px;font-size:18px;background:#fff;color:#0c2b2a;width:100%}#who button{background:#fff;color:#0b3a3a}#who [type=submit]{background:#ff5a1f;color:#1d0800}#w-e{color:#ffd23f;font-weight:800;min-height:1.5em}#dlg #d-r{font-weight:800;font-size:18px;color:#ffd23f}#dlg #name{width:100%;background:#ffd23f;color:#1d0800;margin-top:12px}
+#modes{position:relative;padding:14px 16px 0}#modes .seg button{font-size:17px;min-height:50px}
+#pts{display:grid;gap:8px}#pts button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;padding:12px 14px;background:var(--soft);font-weight:800;font-size:17px}#pts small{font-weight:400;font-size:14px;color:var(--sub);grid-column:1/-1;line-height:1.45}
+#pts button[aria-pressed=true]{background:var(--deep);color:#fff}#pts button[aria-pressed=true] small{color:#d5ebe6}#pts button:disabled{opacity:.55;cursor:default}
+.st{color:#b86e00;letter-spacing:1px}[aria-pressed=true] .st,#dlg .st{color:#ffd23f}
+#dex{height:330px}#dlg{border:0;border-radius:18px;padding:24px 20px;width:min(92vw,420px);background:#0b4a4a;color:#fff;text-align:center}#dlg::backdrop{background:#041514cc}
+#dlg .st{font-size:46px;line-height:1.1}#dlg .big{font-size:46px;font-weight:800;line-height:1.15}#dlg p{margin:8px 0}#tip{background:#08211f;border-radius:12px;padding:12px;text-align:left}
+#dlg .two{margin-top:14px}#dlg button{background:#fff;color:#0b3a3a}#dlg #next{background:#ff5a1f;color:#1d0800}#dlg button:disabled{opacity:.5}
+</style>
+<div id="ctl">
+<div id="modes"><div class="seg" data-k="mode"><button data-v="game">5분 출조</button><button data-v="free">자유 연습</button><button data-v="sea" id="seab" hidden>오늘 바다</button></div></div>
+<section class="sm"><h2 id="seat">오늘 바다</h2><div id="seal"></div>
+<div><p class="lab">수심 고르기 (사이트에는 수심 값이 없어요)</p><div class="seg" data-k="depth"><button data-v="10">10m</button><button data-v="20">20m</button><button data-v="30">30m</button><button data-v="40">40m</button></div></div>
+<div><p class="lab">바닥</p><div class="seg" data-k="bed"><button data-v="mud">뻘·모래</button><button data-v="rock">여밭</button></div></div></section>
+<section class="gm"><div id="me"><canvas id="bdg" aria-hidden="true"></canvas><b id="me-n"></b><button id="me-b">별명 정하기</button><span id="me-k"></span><i><u id="me-p"></u></i><em id="me-x"></em></div></section>
+<section class="gm"><h2>출조 포인트</h2><div><p class="lab">시즌</p><div class="seg" data-k="mon"><button data-v="9">9월</button><button data-v="10">10월</button><button data-v="11">11월</button><button data-v="12">12월</button><button data-v="1">1월</button><button data-v="2">2월</button></div></div><p class="note" id="sn-t"></p><div id="pts"></div></section>
+<section class="fr"><h2>언제 나가나요</h2>
+<div class="two"><label>날짜<input type="date" id="date" min="2026-01-01" max="2027-12-31"></label><label>시각<input type="time" id="time"></label></div>
+<div class="seg" id="quick"><button data-q="now">지금</button><button data-q="7">다음 사리</button><button data-q="0">다음 조금</button></div>
+<p class="lab" id="tl"></p><canvas id="tide" role="img" aria-label="하루 조위 곡선. 끌어서 시각을 바꿉니다"></canvas>
+<label class="chk"><input type="checkbox" id="fast">시간 빠르게 흘리기 (1초에 1분)</label>
+<label class="r">이 지점의 조류 세기 (사리 최강 때)<output id="spot-o"></output><input type="range" id="spot" min="0.2" max="2" step="0.1"></label>
+</section>
+<section class="fr"><h2>바다와 배</h2>
+<div><p class="lab">지점 수심</p><div class="seg" data-k="depth"><button data-v="10">10m</button><button data-v="20">20m</button><button data-v="30">30m</button></div></div>
+<label class="r">수심 직접 조절 (평균 물높이 기준)<output id="depth-o"></output><input type="range" id="depth" min="5" max="50" step="1"></label>
+<label class="r">바람 세기<output id="wind-o"></output><input type="range" id="wind" min="0" max="25" step="0.1"></label>
+<div><p class="lab">바람이 불어오는 쪽</p><div class="seg" data-k="wdir"><button data-v="0">북</button><button data-v="45">북동</button><button data-v="90">동</button><button data-v="135">남동</button><button data-v="180">남</button><button data-v="225">남서</button><button data-v="270">서</button><button data-v="315">북서</button></div></div>
+<label class="r">파도 높이<output id="wave-o"></output><input type="range" id="wave" min="0" max="5" step="0.1"></label>
+<div><p class="lab">바닥</p><div class="seg" data-k="bed"><button data-v="mud">뻘·모래</button><button data-v="rock">여밭</button></div></div>
+<div><p class="lab">옆모습 보는 방향</p><div class="seg" data-k="view"><button data-v="cur">조류 따라</button><button data-v="wind">바람 따라</button></div></div>
+</section>
+<section><h2>채비</h2>
+<div class="ng"><p class="lab">대상</p><div class="seg" data-k="fish"><button data-v="both">둘 다</button><button data-v="ju">주꾸미</button><button data-v="gap">갑오징어</button></div></div>
+<label class="r">봉돌<output id="ho-o"></output><input type="range" id="ho" min="3" max="80" step="1"></label>
+<div><p class="lab">배 운영</p><div class="seg" data-k="boat"><button data-v="drift">그냥 흘림</button><button data-v="sea">물돛 펴고 흘림</button><button data-v="anchor">닻 내림</button></div></div>
+<p class="note" id="ban" hidden>주꾸미 금어기는 5월 11일부터 8월 31일까지예요. 이 기간엔 시뮬레이터에서만 즐겨 주세요.</p>
+<p class="note" id="hint"></p>
+<div><p class="lab">원줄 (합사)</p><div class="seg" data-k="pe"><button data-v="0.6">0.6호</button><button data-v="0.8">0.8호</button><button data-v="1">1호</button><button data-v="1.5">1.5호</button><button data-v="2">2호</button></div></div>
+<div><p class="lab">릴 기어비 (한 바퀴에 감기는 길이)</p><div class="seg" data-k="gr"><button data-v="4.9">4.9 · 52cm</button><button data-v="6.4">6.4 · 64cm</button><button data-v="7.3">7.3 · 73cm</button></div></div>
+<div><p class="lab">에기 수</p><div class="seg" data-k="egi"><button data-v="1">1개</button><button data-v="2">2개</button><button data-v="3">3개</button></div></div>
+<label class="chk"><input type="checkbox" id="auto">바닥 찍으면 자동으로 줄 잡기 (여유 50cm)</label>
+<label class="chk"><input type="checkbox" id="snd">손맛 진동과 소리</label>
+</section>
+<section class="gm"><h2>총 무게 기록판</h2><div class="seg" id="bt"><button data-t="m" aria-pressed="true">이달</button><button data-t="a" aria-pressed="false">역대</button></div><ol id="bd"></ol><p class="note" id="bn"></p></section>
+<section class="gm"><h2>계급</h2><ul id="lad"></ul><p class="note">5분 출조에서 낚은 무게가 계속 쌓여 올라갑니다. 계급이 오르면 모자와 배 깃발 색이 바뀌어요.</p></section>
+<section><h2>도감</h2><canvas id="dex" role="img" aria-label="잡은 어종 도감"></canvas></section>
+<section class="fr"><h2>같은 조건, 수심별 줄 모양</h2><canvas id="cmp" role="img" aria-label="수심 10, 20, 30미터에서 줄이 뻗는 모양 비교"></canvas><div id="rec"></div>
+<p class="note">봉돌이 바닥에 막 닿았을 때 기준입니다. 권장 봉돌은 수면에서 줄 각도가 35도 안에 들어오는 가장 가벼운 호수입니다.</p></section>
+<section class="fr"><h2>어디까지 실제와 같나요</h2><ul class="note">
+<li>조위: 인천항 2026년 물때표로 맞춘 계산값입니다. 따로 떼어 둔 10월 날짜와 견주니 평균 4분, 10cm 차이였습니다. 항해나 안전 판단에는 공식 물때표를 쓰세요.</li>
+<li>조류: 물높이가 빨리 변할수록 세지는 것으로 계산합니다. 지점마다 세기가 크게 달라 직접 조절하게 했고, 방향은 밀물 북동, 썰물 남서로 단순화했습니다. 바닥 쪽은 위보다 느립니다.</li>
+<li>줄: 28마디로 나눠 물의 저항, 봉돌 무게, 바닥 마찰을 매 순간 계산합니다.</li>
+<li>바람과 파도: 실시간으로 받아 오지 못하니 예보 값을 넣어 주세요. 배가 바람에 밀리는 정도는 풍속의 4%, 물돛은 1.5%로 가정했습니다.</li>
+<li>릴 감는 시간: 5.5 기어비 55cm, 6.4 기어비 64cm처럼 시판 릴에 표시된 한 바퀴 길이를 참고했고, 4.9 기어비는 52cm로 잡았습니다. 손잡이를 1초에 한 바퀴 반 돌리는 것으로 계산합니다.</li>
+<li>시즌: 9월 1인 하루 200~500마리, 10월 50~180마리, 11월 10~100마리라는 군산 낚시어선 보도와, 여수 유어낚시 조사·일본 가가와현 월별 체중 자료를 참고했습니다. 갑오징어는 월별 자료를 찾지 못해 30~667g이라는 조사 범위 안에서 겨울로 갈수록 커지게 가정했습니다. 5분을 8시간으로 쳐서 한 번 걸 때 여러 마리로 환산합니다.</li>
+<li>입질: 주꾸미는 봉돌이 바닥에 붙어 천천히 움직일수록, 갑오징어는 바닥에서 5cm~1m 띄웠을 때 오도록 만든 게임 규칙입니다. ‘둘 다’에서는 채비 높이에 따라 무는 종류가 달라집니다. 손님고기, 무게, 점수, 줄 텐션과 밑걸림도 재미를 위한 규칙입니다.</li>
+<li>손맛: 안드로이드는 휴대폰이 진동합니다. 아이폰은 웹 페이지의 진동을 막아 둬서 화면 떨림과 ‘둥둥’ 소리로 대신합니다. 소리는 무음 모드를 끄면 들립니다.</li></ul></section>
+</div></main>
+<dialog id="dlg" aria-label="출조 결과"><h2 id="d-n"></h2><div class="st" id="d-s"></div><div class="big" id="d-p"></div><p id="d-r"></p><p id="d-c"></p><p id="tip"></p><div class="two"><button id="again">다시 하기</button><button id="next">다음 포인트</button></div><button id="name" hidden>별명 정하고 기록판에 올리기</button></dialog>
+<dialog id="who" aria-label="별명 정하기"><form id="w-f"><h2>별명 정하기</h2><label>별명 (1~10자)<input id="w-n" maxlength="10" autocomplete="off" required></label><label>숫자 4자리<input id="w-p" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required></label><p id="w-e" role="alert"></p><p>숫자는 다음에 같은 별명으로 이어 할 때 써요. 은행이나 휴대폰 비밀번호와 다른 숫자로 정해 주세요.</p><div class="two"><button type="button" id="w-x">나중에</button><button type="submit">저장</button></div></form></dialog>
+<script id="core">
+// 조석: 인천 물때표에 맞춘 분조 [각속도(도/시), 진폭 cm, 위상], 기준 2026-01-01 00:00 KST
+const TC=[[28.9841042,282.14,66.8],[30,114.29,-168.6],[28.4397295,50.43,50.9],[30.0821373,38.6,-27],[28.5125831,9.14,-37.3],[27.9682084,15.03,25.3],[29.5284789,17.41,-134.1],[29.9589333,5.79,-174.7],[27.8953548,2.19,45.4],[29.4556253,5.61,-56.1],[15.0410686,41.07,-69.7],[13.9430356,32.04,-144.7],[14.9589314,10.05,-55.3],[13.3986609,6.37,-157.8],[57.9682084,4.2,39.1],[58.9841042,3.64,171.9],[57.4238337,1.17,39.9],[.0410686,23.22,-145.3],[.0821373,.66,.1],[1.0158958,4.24,-44.2],[.5443747,1.98,168.6],[86.9523127,5.47,71],[87.9682084,2.89,-132.3]],MSL=458.6,RD=Math.PI/180;
+const tide=t=>TC.reduce((s,[w,a,p])=>s+a*Math.cos((w*t-p)*RD),MSL);
+const rate=t=>TC.reduce((s,[w,a,p])=>s-a*w*RD*Math.sin((w*t-p)*RD),0); // cm/시
+const RHO=1025,G=9.81,DIA={0.6:.000128,0.8:.000148,1:.000165,1.5:.000202,2:.000235};
+const vec=d=>[Math.sin(d*RD),Math.cos(d*RD)];let FLOOD=vec(45);
+// 지금 조건 -> 물리값
+function env(S,t){
+  const X=S.mode=='sea'?S.sea:null,H=X?S.depth:Math.max(2.5,S.depth+(tide(t)-MSL)/100),um=X?(X.kn||0)*.5144/1.143:S.spot*rate(t)/230,w=vec(S.wdir+180),lee=S.boat=='drift'?.04:S.boat=='sea'?.015:0;
+  const prof=z=>1.143*Math.pow(Math.min(1,Math.max(.003,(z+H)/H)),1/7);
+  const us=um*prof(-.5),an=S.boat=='anchor';
+  const m=S.ho*.00375,vol=m/11340,r=Math.cbrt(vol*.75/Math.PI);
+  return{H,um,prof,boat:an?[0,0]:[FLOOD[0]*us+w[0]*S.wind*lee,FLOOD[1]*us+w[1]*S.wind*lee],wv:w,m,W:m*G*(1-RHO/11340),cda:.6*Math.PI*r*r+.00025*S.egi,d:DIA[S.pe]}
+}
+const cdn=(v,d)=>{const re=Math.max(.5,v*d/1.3e-6);return 1+10/Math.pow(re,2/3)};
+// 정상 상태: 봉돌이 바닥에 막 닿은 채 배와 같이 움직일 때
+function steady(e){
+  const u=z=>{const k=e.um*e.prof(z);return[FLOOD[0]*k-e.boat[0],FLOOD[1]*k-e.boat[1]]};
+  let[a,b]=u(-e.H+.15),s=Math.hypot(a,b),k=.5*RHO*e.cda*s,T=[a*k,b*k,-e.W],p=[0,0,-e.H],L=0,ds=e.H/150,pts=[[0,0,-e.H]];
+  while(p[2]<0&&L<e.H*6){const n=Math.hypot(...T),t=T.map(v=>-v/n);[a,b]=u(p[2]);const q=a*t[0]+b*t[1],r=[a-q*t[0],b-q*t[1],-q*t[2]],v=Math.hypot(...r),f=.5*RHO*cdn(v,e.d)*e.d*ds*v;
+    for(let i=0;i<3;i++){T[i]+=r[i]*f;p[i]+=t[i]*ds}L+=ds;pts.push([...p]);if(T[2]>=0)break}
+  const ok=p[2]>=0;return{ok,L,pts:pts.map(q=>[q[0]-p[0],q[1]-p[1],q[2]]),ang:Math.atan2(Math.hypot(T[0],T[1]),-T[2])/RD,back:Math.hypot(p[0],p[1])}
+}
+const HOS=[3,5,8,10,12,14,16,18,20,25,30,35,40,45,50,60,70,80];
+const recommend=(S,t)=>HOS.find(h=>{const r=steady(env({...S,ho:h},t));return r.ok&&r.ang<=35});
+const ground=(S,H,x,y)=>-H+(S.bed=='rock'?.32:.05)*(Math.sin(.9*x+.35*y)+.7*Math.sin(2.3*x-1.1*y+1)+.4*Math.sin(5.1*x+2.7*y));
+const N=28;
+function Sim(){
+  const o={P:[],V:[],L:2,s:0,mode:'hold',reel:0,jig:0,jz:0,bend:0,bx:0,by:0,bv:[0,0],T:0,ph:0,contact:false,drag:0,alt:9,heave:0,tw:0,extra:0};
+  o.reset=()=>{o.L=2;o.s=0;o.T=0;o.bend=0;o.P=Array.from({length:N+1},(_,i)=>[o.bx,o.by,2.2-i*2/N]);o.V=o.P.map(()=>[...o.bv,0])};o.reset();
+  o.step=(S,e,dt)=>{
+    const P=o.P,V=o.V,W=[],tn=[];
+    for(let i=0;i<2;i++)o.bv[i]+=(e.boat[i]-o.bv[i])*Math.min(1,dt/3);
+    o.bx+=o.bv[0]*dt;o.by+=o.bv[1]*dt;o.ph+=dt*2*Math.PI/(3+S.wave*1.2);
+    o.heave=S.wave*(.34*Math.sin(o.ph)+.14*Math.sin(1.63*o.ph+1));
+    o.jz+=((o.jig?.75:0)-o.jz)*Math.min(1,dt*7);o.bend+=(Math.min(.8,o.T*.3)-o.bend)*Math.min(1,dt*12);
+    if(o.mode=='free'){o.s=Math.min(5,Math.max(0,o.s+dt*(o.T-.12)/.06));o.L+=o.s*dt}else if(o.reel){o.s=-o.reel;o.L=Math.max(1.6,o.L-o.reel*dt)}else o.s=0;
+    const l=o.L/N,old=P.map(p=>[...p]);
+    P[0]=[o.bx,o.by,2.2+o.heave+o.jz-o.bend];W[0]=[0,0];tn[0]=[0,0,-1];
+    const ms=e.m*1.15+.012+o.extra*.05;
+    for(let i=1;i<=N;i++){
+      const p=P[i],v=V[i],q=i<N?P[i+1]:p,a=P[i-1];let t=[q[0]-a[0],q[1]-a[1],q[2]-a[2]],n=Math.hypot(...t)||1;t=t.map(x=>x/n);tn[i]=t;
+      const wet=p[2]<0,k=wet?e.um*e.prof(p[2]):0,r=[FLOOD[0]*k-v[0],FLOOD[1]*k-v[1],-v[2]],rt=r[0]*t[0]+r[1]*t[1]+r[2]*t[2],rn=r.map((x,j)=>x-rt*t[j]),vn=Math.hypot(...rn),c=wet?1:i<N?.25:.0012;
+      let m=2e-4,Kn=.5*RHO*c*cdn(vn,e.d)*e.d*l*vn,Kt=.5*RHO*c*.04*e.d*l*Math.abs(rt)+1e-5;
+      if(i==N){const vv=Math.hypot(...r),K=.5*RHO*c*(e.cda+o.extra*.004)*vv;m=ms;Kn+=K;Kt=K+1e-4;}
+      const wn=1/(m+dt*Kn),wt=1/(m+dt*Kt);W[i]=[wt,wn];
+      for(let j=0;j<3;j++)v[j]+=dt*(rn[j]*Kn*wn+rt*t[j]*Kt*wt);
+      v[2]-=dt*(i==N?(wet?e.W+o.extra*.35:e.m*G)/ms:wet?0:3);
+      for(let j=0;j<3;j++)p[j]+=dt*v[j]}
+    // 줄 길이 제약: 삼중대각 직접 풀이
+    const ap=(i,n)=>{const[wt,wn]=W[i],t=tn[i],d=(n[0]*t[0]+n[1]*t[1]+n[2]*t[2])*(wt-wn);return[n[0]*wn+t[0]*d,n[1]*wn+t[1]*d,n[2]*wn+t[2]*d]},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],lam=Array(N+2).fill(0);let dir=[];
+    for(let it=0;it<4;it++){
+      const n=[],C=[],A=[],B=[],D=[],R=[];
+      for(let i=1;i<=N;i++){const d=[0,1,2].map(j=>P[i][j]-P[i-1][j]),g=Math.hypot(...d)||1e-9;n[i]=d.map(x=>x/g);C[i]=g-l}
+      const act=i=>i>=1&&i<=N&&(C[i]>0||lam[i]>0);
+      for(let i=1;i<=N;i++){if(!act(i)){A[i]=0;B[i]=1;D[i]=0;R[i]=0;continue}
+        const x=ap(i,n[i]),y=ap(i-1,n[i]);B[i]=dot(n[i],x)+dot(n[i],y)+1e-6;A[i]=act(i-1)?-dot(y,n[i-1]):0;D[i]=act(i+1)?-dot(x,n[i+1]):0;R[i]=C[i]}
+      for(let i=2;i<=N;i++){const f=A[i]/B[i-1];B[i]-=f*D[i-1];R[i]-=f*R[i-1]}
+      const x=[];x[N+1]=0;for(let i=N;i>=1;i--){x[i]=(R[i]-D[i]*x[i+1])/B[i]}
+      for(let i=1;i<=N;i++){x[i]=Math.max(x[i],-lam[i]);lam[i]+=x[i]}
+      for(let i=1;i<=N;i++){const a=ap(i,n[i]),b=i<N?ap(i,n[i+1]):[0,0,0];for(let j=0;j<3;j++)P[i][j]+=-a[j]*x[i]+b[j]*(x[i+1]||0)}
+      dir=n}
+    const f=lam[N]/dt/dt,b=P[N],g=ground(S,e.H,b[0],b[1]);o.T+=(lam[1]/dt/dt-o.T)*Math.min(1,dt*25);
+    o.contact=b[2]<=g+.015;
+    if(b[2]<g){b[2]=g;const Nf=Math.max(0,e.W+f*dir[N][2]),mx=(S.bed=='rock'?.8:.6)*Nf*dt*dt/ms,dx=b[0]-old[N][0],dy=b[1]-old[N][1],h=Math.hypot(dx,dy),k=h>mx?1-mx/h:0;b[0]=old[N][0]+dx*k;b[1]=old[N][1]+dy*k}
+    for(let i=1;i<N;i++){const q=P[i];if(q[2]<-e.H-.6)q[2]=-e.H-.6}
+    for(let i=1;i<=N;i++)for(let j=0;j<3;j++)V[i][j]=Math.max(-12,Math.min(12,(P[i][j]-old[i][j])/dt));
+    o.alt=b[2]-g;o.drag+=(Math.hypot(V[N][0],V[N][1])-o.drag)*Math.min(1,dt*3)};
+  o.angle=()=>{const i=o.P.findIndex(p=>p[2]<0);if(i<0||i>=N)return 0;const a=o.P[i],b=o.P[Math.min(N,i+9)];return Math.atan2(Math.hypot(a[0]-b[0],a[1]-b[1]),Math.max(.05,a[2]-b[2]))/RD};
+  return o}
+</script>
+<script>{
+const $=i=>document.getElementById(i),KEY='rig-sim-1';
+let S={depth:20,spot:.8,wind:5,wdir:315,wave:.5,boat:'sea',bed:'mud',view:'cur',fish:'both',v:2,snd:true,mode:'game',pt:0,stars:[0,0,0,0,0,0],best:[0,0,0,0,0,0],dex:{},keep:{},sea:{},mon:0,gr:4.9,ho:20,pe:.8,egi:1,auto:true,fast:false,date:'',hour:12,ju:0,gap:0};
+const pad=n=>String(n).padStart(2,'0'),kst=()=>{const d=new Date(Date.now()+324e5);return[d.toISOString().slice(0,10),d.getUTCHours()+d.getUTCMinutes()/60]};
+[S.date,S.hour]=kst();S.mon=(m=>m>8||m<3?m:9)(+S.date.slice(5,7));const base0=s=>(Date.parse(s+'T00:00Z')-Date.UTC(2026,0,1))/36e5;
+const shift=(s,n)=>new Date(Date.parse(s+'T00:00Z')+n*864e5).toISOString().slice(0,10);
+const lunar=s=>{try{const p=new Intl.DateTimeFormat('en-u-ca-dangi',{day:'numeric',timeZone:'UTC'}).formatToParts(new Date(s+'T03:00Z')).find(x=>x.type=='day');return +p.value||0}catch(e){return 0}};
+const mul=s=>{const d=lunar(s);if(!d)return'';const k=(d-1)%15+1;return k==8?'조금':k==9?'무시':(k<8?k+6:k-9)+'물'};
+const sim=Sim();let te=50,sur=0,surT=0,slackT=0,q=0,cnt=1,g0=0,perf=false,combo=0,snag=0,tug=0,slip=0,slipV=0,slipCd=0,ph0=0,playing=false,left=300,score=0,bag=[],stat=[0,0,0],rh=0,e,t0,msgT=0,hist=[],bite=null,hooked=false,dwell=0,touched=false,kind='ju',strike=0,shk=0,pulse=0,land=0,last=0,acc=0,run=0;
+// 어종: [이름, 최소 g, 최대 g, 기본 점수, 힘]
+const SP={ju:['주꾸미',40,260,100,.35],gap:['갑오징어',90,900,150,.75],nak:['낙지',80,400,220,.5],bak:['박하지',60,260,80,.25],u:['우럭',150,1500,200,1],gw:['광어',300,4000,260,1.2]};
+const PT=[{n:'잔잔한 안바다',d:'얕고 물이 약해요. 연습하기 좋아요',depth:10,spot:.7,date:'2026-11-16',w:[6.4,9],wind:2,wdir:45,wave:.2,bed:'mud',fish:'both',g:[250,550,900]},
+{n:'주꾸미 뻘밭',d:'바닥에 붙이고 천천히 끌기',depth:15,spot:.7,date:'2026-10-07',w:[8,12],wind:4,wdir:0,wave:.4,bed:'mud',fish:'ju',g:[300,600,950]},
+{n:'갑오징어 여밭',d:'살짝 띄워서 노리기. 밑걸림 조심',depth:18,spot:.7,date:'2026-10-22',w:[9,14],wind:4,wdir:315,wave:.4,bed:'rock',fish:'gap',g:[250,500,850]},
+{n:'바람 터진 날',d:'배가 밀려 줄이 누워요. 물돛과 봉돌로 버티기',depth:20,spot:.8,date:'2026-11-08',w:[8,15],wind:11,wdir:315,wave:1.2,bed:'mud',fish:'both',g:[300,600,950]},
+{n:'사리 물골',d:'물이 가장 센 날. 무거운 봉돌이 필요해요',depth:25,spot:1.4,date:'2026-10-11',w:[6.4,11],wind:5,wdir:270,wave:.6,bed:'rock',fish:'both',big:.12,g:[200,450,750]},
+{n:'해 질 녘 먼바다',d:'깊고 거칠지만 큰 놈이 나와요',depth:35,spot:1.1,date:'2026-10-26',w:[17,18.8],wind:8,wdir:0,wave:1.3,bed:'rock',fish:'both',big:.25,g:[200,450,750]}];
+// 월별 시즌: ju/gap [최소 g, 최대 g], n 한 번 걸었을 때 그 시간대 조과로 치는 마릿수, bite 입질 빈도, f 힘, cs 점수 보정
+const SN={9:{ju:[8,60],gap:[40,200],n:[48,4],bite:2.4,f:.75,cs:.8,d:'잔 씨알이 쏟아지는 때'},10:{ju:[13,100],gap:[60,350],n:[13,4],bite:1.6,f:.88,cs:.9,d:'마릿수와 씨알을 함께'},11:{ju:[16,130],gap:[90,550],n:[7,3],bite:1,f:1,cs:1,d:'마릿수는 줄고 씨알이 굵어짐'},12:{ju:[20,160],gap:[120,667],n:[7,3],bite:.8,f:1.1,cs:1.1,d:'귀하지만 굵은 겨울 씨알'},1:{ju:[25,240],gap:[120,667],n:[6,2],bite:.7,f:1.2,cs:1.2,d:'몇 마리 안 나와도 큼직함'},2:{ju:[30,295],gap:[120,667],n:[5,2],bite:.6,f:1.25,cs:1.3,d:'가장 귀하고 가장 큼'}};
+const month=()=>S.mode=='game'?S.mon:S.mode=='sea'?+(S.sea.t||'').slice(4,6)||12:+S.date.slice(5,7),sn=()=>{const m=month();return SN[m]||(m<5?SN[2]:SN[9])},sizeK=()=>kind in S?Math.max(.6,Math.min(1.35,Math.cbrt(g0/(kind=='ju'?75:300)))):1;
+const GR={4.9:.52,6.4:.64,7.3:.73},RPS=1.5; // 기어비별 핸들 1회전당 감기는 길이(m), 걸었을 때 초당 회전수
+// ---- 기록판과 계급. RANK_API에 저장 주소를 넣으면 모두의 순위, 비워 두면 이 휴대폰 안의 순위
+const RANK_API='',RKEY='rig-rank-1';
+const RK=[['뱃멀미 초보',0,'#8fa3a5'],['쭈린이',5,'#7fc8a9'],['갑판원',20,'#4fa3d8'],['바닥 읽는 조사',50,'#3f6fd0'],['쌍걸이 고수',100,'#9a63d6'],['에이스 조사',200,'#e0457b'],['선장',400,'#ff5a1f'],['용왕',800,'#ffd23f']];
+let Q={me:'',P:{'':{pin:'',sum:0,trips:0}},E:[]},net=null,bTab='m',lastR=null;try{const x=JSON.parse(localStorage.getItem(RKEY));if(x&&x.P&&Array.isArray(x.E)&&x.P[x.me])Q=x}catch(x){}
+const qs=()=>{try{localStorage.setItem(RKEY,JSON.stringify(Q))}catch(x){}},me=()=>Q.P[Q.me],lvl=g=>RK.reduce((a,x,i)=>g>=x[1]*1000?i:a,0),ym=()=>kst()[0].slice(0,7);
+const kg=g=>g>=100000?Math.round(g/1000)+'kg':g>=1000?(g/1000).toFixed(2)+'kg':Math.round(g)+'g';
+function board(t){if(RANK_API)return net?(t=='m'?net.monthly:net.all)||[]:[];const o=new Map();for(const x of Q.E)if(t=='a'||x.ym==ym()){const p=o.get(x.name);if(!p||x.total_g>p.total_g)o.set(x.name,x)}return[...o.values()].sort((a,b)=>b.total_g-a.total_g).slice(0,50)}
+async function call(path,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const x=await fetch(RANK_API+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal}:{signal:c.signal});return await x.json()}finally{clearTimeout(t)}}
+async function pull(){if(!RANK_API)return;try{const x=await call('/ranking');if(x&&Array.isArray(x.monthly))net=x}catch(x){}drawRank()}
+// 한 판 결과 기록. 무게는 누적(계급)과 최고 기록(순위)에 함께 반영
+function record(R){const p=me(),a=lvl(p.sum);p.sum+=R.total_g;p.trips++;const up=lvl(p.sum)>a?lvl(p.sum):0;lastR=R;if(R.total_g>0){Q.E.push({...R,name:Q.me,ym:ym(),at:kst()[0]});const keep=new Set(),m={};Q.E.forEach((x,i)=>{for(const k of[x.name+'|'+x.ym,x.name+'|all'])if(!(k in m)||Q.E[m[k]].total_g<x.total_g)m[k]=i});Object.values(m).forEach(i=>keep.add(i));Q.E=Q.E.filter((_,i)=>keep.has(i))}qs();return up}
+const place=t=>board(t).findIndex(x=>x.name==Q.me)+1;
+function placeText(){if(!Q.me)return'';const a=place('m'),b=place('a');return a?'이달 '+a+'등'+(b?' · 역대 '+b+'등':''):''}
+async function send(){if(!RANK_API||!Q.me||!lastR||!lastR.total_g)return;const R=lastR;$('d-r').dataset.t='';try{const x=await call('/score',{name:Q.me,pin:me().pin,...R});if(x.ok){if(x.sum_g>=0){me().sum=x.sum_g;me().trips=x.trips||me().trips}lastR=null;qs();if($('dlg').open)$('d-r').textContent='이번 판 전송 완료 · 이달 '+x.rank_month+'등 · 역대 '+x.rank_all+'등';pull()}else{if($('dlg').open)$('d-r').textContent=x.error=='pin'?'숫자 4자리가 달라 올리지 못했어요':'기록판에 올리지 못했어요'}}catch(x){if($('dlg').open)$('d-r').textContent='연결이 안 돼 이 휴대폰에만 남겼어요'}drawRank()}
+async function join(n,pin){n=n.trim().replace(/\s+/g,' ');if(!n||[...n].length>10||/[<>&"'`\\]/.test(n))return'쓸 수 없는 글자가 있어요';if(!/^\d{4}$/.test(pin))return'숫자 4자리를 넣어 주세요';let sv=null;
+  if(RANK_API){try{sv=await call('/player',{name:n,pin})}catch(x){return'연결이 안 돼요. 잠시 뒤 다시 해 주세요'}if(!sv.ok)return sv.error=='pin'?'이미 있는 별명이에요. 숫자가 달라요':'쓸 수 없는 별명이에요'}
+  else if(Object.hasOwn(Q.P,n)&&Q.P[n].pin!=pin)return'이미 있는 별명이에요. 숫자가 달라요';
+  if(!Object.hasOwn(Q.P,n))Q.P[n]={pin,sum:0,trips:0};const p=Q.P[n];p.pin=pin;if(sv&&sv.sum_g>=0){p.sum=sv.sum_g;p.trips=sv.trips||0}
+  if(!Q.me){const o=Q.P[''];if(!sv){p.sum+=o.sum;p.trips+=o.trips}Q.E.forEach(x=>{if(!x.name)x.name=n});Q.P['']={pin:'',sum:0,trips:0}}Q.me=n;qs();return''}
+function badge(i){const c=$('bdg'),d=Math.min(2,devicePixelRatio||1);c.width=c.height=54*d;const g=c.getContext('2d');g.scale(d,d);g.fillStyle=RK[i][2];g.beginPath();g.moveTo(27,2);g.lineTo(50,10);g.lineTo(48,34);g.quadraticCurveTo(42,47,27,52);g.quadraticCurveTo(12,47,6,34);g.lineTo(4,10);g.fill();g.strokeStyle='#08211f';g.lineWidth=3.4;g.lineCap='round';g.beginPath();g.arc(27,12.5,2.8,0,7);g.moveTo(27,16);g.lineTo(27,30);g.arc(21.5,30,5.5,0,Math.PI);g.lineTo(20,27);g.stroke();g.fillStyle='#08211f';for(let k=0;k<Math.min(4,i%4+(i>3?1:0));k++){g.beginPath();g.arc(27+(k-(Math.min(4,i%4+(i>3?1:0))-1)/2)*6,43,1.9,0,7);g.fill()}}
+function drawRank(){const p=me(),i=lvl(p.sum),nx=RK[i+1],E=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');badge(i);$('me-n').textContent=Q.me||'이름 없는 조사';$('me-b').textContent=Q.me?'바꾸기':'별명 정하기';$('me-k').textContent=RK[i][0]+' · 누적 '+kg(p.sum)+' · '+p.trips+'번 출조';
+  $('me-p').style.width=(nx?(p.sum/1000-RK[i][1])/(nx[1]-RK[i][1])*100:100)+'%';$('me-x').textContent=nx?'다음 계급 ‘'+nx[0]+'’까지 '+kg(nx[1]*1000-p.sum):'가장 높은 계급이에요';
+  $('lad').innerHTML=RK.map((x,k)=>`<li class="${k==i?'on':k>i?'no':''}" style="--c:${x[2]}"><span>${x[0]}</span><b>${x[1]?'누적 '+x[1]+'kg':'시작'}</b></li>`).join('');
+  $('bt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t==bTab)));const L=board(bTab).slice(0,10);
+  $('bd').innerHTML=L.map((x,k)=>`<li class="${x.name==Q.me?'mine':''}"><b>${k+1}등</b><strong>${E(x.name||'이름 없는 조사')}</strong><u>${kg(+x.total_g||0)}</u><small>${+x.season||''}월 시즌 · 최대 ${E(x.big_kind)} ${kg(+x.big_g||0)}</small></li>`).join('')||'<li><b>-</b><strong>아직 기록이 없어요. 첫 1등에 도전해 보세요</strong></li>';
+  $('bn').textContent=RANK_API?(net?'이달 순위는 매달 1일에 새로 시작해요.':'기록판을 불러오지 못했어요.'):'지금은 이 휴대폰에서 한 기록만 보여요. 저장 서버를 연결하면 모두의 순위로 바뀝니다.'}
+const FK=['depth','spot','date','hour','wind','wdir','wave','bed','fish'],star=n=>'★'.repeat(n)+'☆'.repeat(3-n),wt=g=>g>=1000?(g/1000).toFixed(2)+'kg':Math.round(g)+'g';
+function setPt(i){const p=PT[S.pt=i];for(const k of FK)if(k in p)S[k]=p[k];let m=-1;for(let h=p.w[0];h<=p.w[1];h+=.1){const v=Math.abs(rate(base0(p.date)+h));if(v>m){m=v;S.hour=h}}S.fast=false;fresh()}
+function fresh(){playing=false;left=300;score=combo=0;bag=[];stat=[0,0,0];bite=null;hooked=false;snag=0;sim.extra=0;sim.mode='hold';sim.reel=0;dwell=0;hist=[];touched=false;msgT=0;$('strike').hidden=$('gauge').hidden=true;$('free').classList.remove('on');calc();sim.bv=[...e.boat];sim.reset()}
+function hud(){$('score').textContent=S.mode=='game'?Math.floor(Math.max(0,left)/60)+':'+pad(Math.ceil(Math.max(0,left))%60)+' · '+score+'점'+(combo>1?' · '+combo+'연속':''):'주꾸미 '+S.ju+' · 갑오징어 '+S.gap}
+const pick=k=>Math.random()>(sn().bite>2?.12:.24)?k:S.bed=='rock'?(Math.random()<.55?'u':'bak'):(Math.random()<.55?'nak':'gw'); // 손님고기
+function finish(){playing=false;const p=PT[S.pt],n=p.g.filter(x=>score>=x).length,nb=score>S.best[S.pt];S.best[S.pt]=Math.max(S.best[S.pt],score);S.stars[S.pt]=Math.max(S.stars[S.pt],n);store();
+  const a=stat[0]?stat[1]/stat[0]:0,c=stat[0]?stat[2]/stat[0]*100:0,h=recommend(S,t0);
+  const tot=Math.round(bag.reduce((a,x)=>a+x[1]*x[2],0)),bg=bag.reduce((a,x)=>!a||x[2]>a[2]?x:a,null),up=record({total_g:tot,big_g:bg?Math.round(bg[2]):0,big_kind:bg?SP[bg[0]][0]:'',season:S.mon,point:S.pt+1,score});
+  $('d-n').textContent=p.n;$('d-s').textContent=star(n);$('d-p').textContent=kg(tot);$('d-r').textContent=(up?'계급 상승! '+RK[up][0]:'')+(up&&Q.me&&tot?' · ':'')+(tot?placeText():'');$('name').hidden=!!Q.me||!tot;
+  const k={};let big=null;bag.forEach(x=>{const o=k[x[0]]=k[x[0]]||[0,0];o[0]+=x[1];o[1]+=x[1]*x[2];if(!big||x[2]>big[2])big=x});$('d-c').textContent=score+'점. '+(bag.length?S.mon+'월 8시간 조과로 치면 '+Object.entries(k).map(([a,b])=>SP[a][0]+' '+b[0]+'마리('+wt(b[1])+')').join(', ')+'. 가장 큰 놈은 '+SP[big[0]][0]+' '+wt(big[2]):'이번엔 빈손이에요')+(nb&&score?' · 최고 기록!':n<3?' · 다음 별까지 '+(p.g[n]-score)+'점':'');
+  $('tip').textContent='줄 각도 평균 '+Math.round(a)+'도, 바닥 닿은 비율 '+Math.round(c)+'%. '+(a>38?(h&&h>S.ho?'봉돌을 '+h+'호로 올리면 줄이 35도 안으로 서요.':'물돛이나 배 운영을 바꿔 보세요.'):c<25&&S.fish!='gap'?'채비가 떠 있던 시간이 길어요. 닿은 뒤 줄을 조금 더 주세요.':h&&S.ho>h*1.8?'봉돌이 넉넉해요. '+h+'호까지 가볍게 써도 돼요.':'채비 선택이 좋았어요. 텐션 초록 칸을 지키면 점수가 더 나와요.');
+  $('next').disabled=S.pt>4||!S.stars[S.pt];fresh();ui();$('dlg').showModal();feel([60,50,60,50,220],.9);send()}
+function drawPts(){const z=SN[S.mon];$('sn-t').textContent=S.mon+'월: '+z.d+'. 주꾸미 '+z.ju[0]+'~'+z.ju[1]+'g, 갑오징어 '+z.gap[0]+'~'+z.gap[1]+'g'+(S.mon<3||S.mon==12?'. 서해 시즌은 보통 11월이면 끝나서 겨울은 남해 자료를 참고했어요':'');$('ban').hidden=S.mode=='game'||!(m=>m>5&&m<9||m==5)(month());$('pts').innerHTML=PT.map((p,i)=>{const lock=i&&!S.stars[i-1];return`<button data-i="${i}" aria-pressed="${i==S.pt}" ${lock?'disabled':''}><span>${i+1}. ${p.n}</span><span class="st" aria-label="별 ${S.stars[i]}개">${star(S.stars[i])}</span><small>${lock?'앞 포인트에서 별 1개를 받으면 열려요':p.d+'<br>수심 '+p.depth+'m · 바람 '+p.wind+'m/s · 파도 '+p.wave+'m'+(S.best[i]?' · 최고 '+S.best[i]+'점':'')}</small></button>`}).join('');
+  const h=recommend(S,t0),a=steady(e);$('hint').textContent=S.mode=='sea'&&S.sea.kn===null?'조류 자료가 없어 봉돌 추천은 하지 않아요.':'지금 채비면 바닥에 닿을 때 줄 각도가 '+(a.ok?Math.round(a.ang)+'도':'너무 누워 못 닿아요')+'. '+(h?'35도 안에 들려면 '+h+'호부터예요.':'80호로도 버겁습니다. 물돛이나 흘림을 써 보세요.')}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}};
+const KTS=v=>(v*1.944).toFixed(1);
+const kDir=['북','북동','동','남동','남','남서','서','북서'];
+function say(m,hot,sec=2.5){$('msg').textContent=m;$('msg').className=hot?'hot':'';msgT=sec}
+const calm=matchMedia('(prefers-reduced-motion:reduce)');let ac;
+function wake(){if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume()}catch(x){}}
+function thump(at,v){if(!ac||ac.state!='running')return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(70,t+.11);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.16)}
+// 드랙음: 스풀 클릭이 촘촘히 이어지는 소리. r0→r1 = 초당 클릭 수
+let nbuf;function dragSnd(d,r0,r1,v){if(!S.snd)return;try{navigator.vibrate?.(Array.from({length:Math.ceil(d*18)},(_,i)=>i%2?25:30))}catch(x){}if(!ac||ac.state!='running')return;
+  if(!nbuf){nbuf=ac.createBuffer(1,Math.ceil(ac.sampleRate*.012),ac.sampleRate);const a=nbuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.exp(-i/a.length*5)}
+  const t0=ac.currentTime+.01,out=ac.createGain(),bp=ac.createBiquadFilter(),hi=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600;bp.Q.value=1.6;hi.type='peaking';hi.frequency.value=4300;hi.gain.value=9;hi.Q.value=3;out.gain.value=v*1.8;bp.connect(hi).connect(out).connect(ac.destination);
+  for(let t=0,i=0;t<d&&i<90;i++){const b=ac.createBufferSource(),g=ac.createGain(),k=t/d;b.buffer=nbuf;b.playbackRate.value=1.15-.25*k+(i%2?.05:0);g.gain.value=(k<.08?.6:1)*(1-k*.45);b.connect(g).connect(bp);b.start(t0+t);t+=1/(r0+(r1-r0)*k)*(.94+Math.random()*.12)}}
+// 손맛: [진동 ms, 쉼 ms, ...]
+function feel(p,v){if(!calm.matches)shk=Math.max(shk,v*9);if(!S.snd)return;try{navigator.vibrate?.(p)}catch(x){}if(!navigator.vibrate)$('tick-c').click();let at=0;p.forEach((m,i)=>{if(i%2==0)thump(at/1000,v);at+=m})}
+// 사이트 화면 조건 받기: #sea-jeju-h28-w135-a327-k9-b259-s0-m9-v0-t202612252000
+const RN={west:'서해',east:'동해',south:'남해',jeju:'제주'},SG=['들물1','썰물1','들물2','썰물2'];
+function readSea(){const p=location.hash.slice(1).split('-');if(p[0]!='sea'||!Object.hasOwn(RN,p[1]))return false;const v={};for(const x of p.slice(2)){const m=/^([a-z])(\d{1,12})$/.exec(x);if(m)v[m[1]]=m[2]}
+  const n=(k,d,mx)=>k in v?Math.min(mx,+v[k]/d):null,X={r:p[1],wave:n('h',10,5),wind:n('w',10,40),wdeg:n('a',1,360),kn:n('k',10,9),deg:n('b',1,360),seg:n('s',1,3),mul:n('m',1,16),lv:n('v',1,2),t:v.t||''};
+  if(X.deg===null)X.kn=null;S.sea=X;if(S.mode=='free')for(const k of FK)S.keep[k]=S[k];S.mode='sea';setSea();return true}
+function setSea(){const X=S.sea;S.wave=X.wave??0;S.wind=X.wdeg===null?0:X.wind??0;S.wdir=X.wdeg??0;S.fast=false;const h=/^\d{12}$/.test(X.t);S.hour=h?+X.t.slice(8,10)+X.t.slice(10)/60:12;S.fish='both';if(![10,20,30,40].includes(S.depth))S.depth=20;fresh()}
+function drawSea(){const X=S.sea,on=!!X.r;$('seab').hidden=!on;if(!on||S.mode!='sea')return;const q=(v,u)=>v===null?'자료 없음':v.toFixed(1)+u,D=d=>kDir[Math.round(d/45)%8];$('seab').textContent=RN[X.r]+' 바다';$('seat').textContent=RN[X.r]+' 바다 그대로';
+  $('seal').innerHTML=`${X.lv===0?'<b>실제 출조는 보류인 날이에요</b><span>시뮬레이터에서만 내려 보세요.</span>':''}<span>파고 ${q(X.wave,'m')} · 바람 ${X.wdeg===null?'자료 없음':D(X.wdeg)+'풍 '+q(X.wind,'m/s')}</span><span>${X.kn===null?'조류 자료가 없어 물이 멈춘 상태로 보여요':(X.seg===null?'':SG[X.seg]+' ')+'최강 때 조류 '+q(X.kn,'노트')+', '+D(X.deg)+'쪽으로'}${X.mul===null?'':' · '+(X.mul==0?'조금':X.mul==16?'무시':X.mul+'물')}</span>${/^\d{12}$/.test(X.t)?`<span>${+X.t.slice(4,6)}월 ${+X.t.slice(6,8)}일 ${+X.t.slice(8,10)}시 자료</span>`:''}<a href="https://www.n2vana.com/sea-live.html?r=${X.r}">← 실시간 바다로 돌아가기</a>`}
+function calc(){FLOOD=S.mode=='sea'?vec(S.sea.deg??45):vec(45);t0=base0(S.date)+S.hour;e=env(S,t0)}
+function ui(){
+  $('date').value=S.date;$('time').value=pad(Math.floor(S.hour))+':'+pad(Math.floor(S.hour%1*60+.01));
+  for(const k of['spot','depth','wind','wave','ho'])$(k).value=S[k];$('auto').checked=S.auto;$('snd').checked=S.snd;$('fast').checked=S.fast;
+  $('spot-o').textContent=S.spot.toFixed(1)+'m/s ('+KTS(S.spot)+'노트)';$('depth-o').textContent=S.depth+'m → 지금 '+e.H.toFixed(1)+'m';
+  $('wind-o').textContent=S.wind+'m/s';$('wave-o').textContent=S.wave.toFixed(1)+'m';$('ho-o').textContent=S.ho+'호 ('+Math.round(S.ho*3.75)+'g)';
+  document.querySelectorAll('.seg[data-k] button').forEach(b=>b.setAttribute('aria-pressed',String(S[b.parentNode.dataset.k])==b.dataset.v));
+  document.body.dataset.mode=S.mode;hud();drawPts();drawRank();drawSea();drawDex();
+  const r=rate(t0),u=Math.abs(e.um);$('tl').textContent=[mul(S.date),u<.08*S.spot?'물이 거의 멈춤':r>0?'밀물(들물)':'썰물(날물)','조위 '+Math.round(tide(t0))+'cm','조류 '+u.toFixed(2)+'m/s ('+KTS(u)+'노트)'].filter(Boolean).join(' · ');
+  if(S.mode=='free'){drawTide();drawCmp()}}
+function upd(sv=1){calc();ui();if(sv)store()}
+// 캔버스
+const cv={};for(const i of['sea','zoom','top','tide','cmp','dex','rl','rod'])cv[i]=$(i);
+function ctx(i){const c=cv[i],w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.font='600 13px "Gothic A1",sans-serif';g.lineCap=g.lineJoin='round';return[g,w,h]}
+const col=n=>getComputedStyle(document.body).getPropertyValue(n);
+const ink=()=>getComputedStyle(document.body).color;
+function arrow(g,x,y,dx,dy,c,w=3){const n=Math.hypot(dx,dy);if(n<3)return;const a=dx/n,b=dy/n,X=x+dx,Y=y+dy,k=Math.min(9,n*.6);g.strokeStyle=g.fillStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(X-a*k*.7,Y-b*k*.7);g.stroke();g.beginPath();g.moveTo(X,Y);g.lineTo(X-a*k-b*k*.6,Y-b*k+a*k*.6);g.lineTo(X-a*k+b*k*.6,Y-b*k-a*k*.6);g.fill()}
+const axis=()=>S.view=='cur'?FLOOD:e.wv;
+let sc=12,camX=0;const parts=Array.from({length:46},()=>[Math.random(),Math.random()]);
+function rig(g,x,y,k,fish){ // 봉돌과 에기
+  g.save();g.translate(x,y);g.scale(k,k);
+  for(let i=0;i<S.egi;i++){g.save();g.translate(0,-9-i*9);g.rotate(-.25);g.fillStyle=['#ff5a1f','#ffd23f','#ff7fb0'][i];g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(7,-6,16,-1);g.quadraticCurveTo(8,4,0,0);g.fill();g.fillStyle='#08211f';g.beginPath();g.arc(4,-1.3,1.1,0,7);g.fill();g.restore()}
+  g.fillStyle='#39454b';g.beginPath();g.moveTo(0,-9);g.quadraticCurveTo(5.5,-1,0,1);g.quadraticCurveTo(-5.5,-1,0,-9);g.fill();g.fillStyle='#93a5ad';g.beginPath();g.ellipse(-1,-3,.8,2,0,0,7);g.fill();
+  if(fish){if(kind=='ju'||kind=='nak'){g.translate(8,-21);squid(g,.85*sizeK())}else{g.translate(27,-10);squid(g,.85*sizeK())}}g.restore()}
+function arm(g,x0,y0,x1,y1,x2,y2,w,c){g.strokeStyle=c;for(let i=0;i<8;i++){const q=t=>[(1-t)*(1-t)*x0+2*t*(1-t)*x1+t*t*x2,(1-t)*(1-t)*y0+2*t*(1-t)*y1+t*t*y2];g.lineWidth=w*(1-i*.1);g.beginPath();g.moveTo(...q(i/8));g.lineTo(...q((i+1)/8));g.stroke()}}
+function eye(g,x,y,r){g.fillStyle='#fff3cf';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle='#08211f';g.beginPath();g.ellipse(x,y,r*.75,r*.42,0,0,7);g.fill()}
+function squid(g,k){g.save();g.scale(k,k);const w=n=>Math.sin(run*7+n)*1.6;
+  if(kind=='ju'||kind=='nak'){const lg=kind=='nak'?1.75:1; // 주꾸미: 둥근 머리, 굵은 다리 8개
+    for(const i of[-3.5,-2.5,-1.5,-.5,.5,1.5,2.5,3.5]){const x=i*4.6*(lg>1?1.25:1)+w(i),y=(17-Math.abs(i)*1.7)*lg;arm(g,i*1.5,3,i*3.1*lg,13,x,y,lg>1?2.6:3.4,Math.abs(i)%2>1?'#a87650':'#bd8a62');g.fillStyle='#f3dcc4';for(const q of[.45,.65,.85]){g.beginPath();g.arc(i*1.5+(x-i*1.5)*q,3+(y-3)*q+2,.6,0,7);g.fill()}}
+    g.fillStyle='#c99a72';g.beginPath();g.ellipse(0,2,7,5,0,0,7);g.fill();g.fillStyle='#d6aa82';g.beginPath();g.ellipse(0,-7,7.5,9.5,0,0,7);g.fill();g.fillStyle='#b27f58';for(const[x,y]of[[-3,-11],[2,-13],[4,-7],[-4,-5],[0,-8]]){g.beginPath();g.arc(x,y,.9,0,7);g.fill()}
+    if(kind=='ju'){g.strokeStyle='#e8c34a';g.lineWidth=1}else g.strokeStyle='#0000';for(const x of[-5,5]){g.beginPath();g.arc(x,5,1.5,0,7);g.stroke()}eye(g,-3.4,1,1.9);eye(g,3.4,1,1.9)}
+  else if(kind=='u'||kind=='gw'){const f=kind=='gw',c=f?'#7d6a45':'#4c5250',d=f?'#a08a5c':'#6d7672';
+    g.fillStyle=c;g.beginPath();g.moveTo(20,0);g.quadraticCurveTo(26,-9,31,-8+w(0));g.lineTo(31,8+w(0));g.quadraticCurveTo(26,9,20,0);g.fill();
+    g.beginPath();g.moveTo(-9,f?-7:-6);for(let i=0;i<=8;i++)g.lineTo(-8+i*3.3,(f?-14:-13)+Math.abs(i-3.5)*(f?1:1.1)+(i%2?1.8:0));g.lineTo(20,-3);g.lineTo(18,f?6:4);if(f)g.lineTo(6,13);g.lineTo(-4,f?11:9);g.fill();
+    g.fillStyle=d;g.beginPath();g.moveTo(-17,1);g.quadraticCurveTo(-6,f?-15:-13,10,f?-9:-7);g.quadraticCurveTo(20,-4,23,0);g.quadraticCurveTo(14,f?11:8,0,f?10:9);g.quadraticCurveTo(-12,8,-17,1);g.fill();
+    g.fillStyle=c;for(const[x,y]of[[-2,-5],[5,-3],[11,1],[3,4],[15,-2],[-4,3]]){g.beginPath();g.arc(x,y,f?1.5:2.2,0,7);g.fill()}
+    g.strokeStyle='#2b2f2c';g.lineWidth=1.2;g.beginPath();g.moveTo(-17,1.5);g.lineTo(-11,3.5);g.stroke();eye(g,-9,-3,2.3);if(f)eye(g,-5,-7,1.9)}
+  else if(kind=='bak'){for(const m of[-1,1]){for(let i=0;i<4;i++)arm(g,m*8,2+i,m*(15+i),-3+i*3,m*(20-i),6+i*3.4+w(i),2.2,'#4e6b52');arm(g,m*8,-2,m*17,-3,m*17,-10,3.6,'#5f7f5e');g.fillStyle='#7f9c72';g.beginPath();g.ellipse(m*15,-14+w(m)*.4,4,6,m*-.5,0,7);g.fill();g.fillStyle='#dfe6cd';g.beginPath();g.moveTo(m*14,-20);g.lineTo(m*17.5,-20);g.lineTo(m*15,-13);g.fill()}
+    g.fillStyle='#5f7f5e';g.beginPath();g.moveTo(-13,-3);g.quadraticCurveTo(0,-11,13,-3);g.quadraticCurveTo(10,8,0,9);g.quadraticCurveTo(-10,8,-13,-3);g.fill();g.fillStyle='#89a67c';g.beginPath();g.ellipse(0,-2,8,3,0,0,7);g.fill();eye(g,-4,-8,1.7);eye(g,4,-8,1.7)}
+  else{ // 갑오징어: 왼쪽이 머리. 짧은 다리 8개 + 긴 촉완 2개
+    for(const i of[-1,1]){arm(g,-8,i,-19,i*7+w(i),-31,i*3+w(i+2),1.7,'#c9a58c');g.fillStyle='#e6cbb6';g.beginPath();g.ellipse(-32,i*3+w(i+2),3.6,1.9,i*.3,0,7);g.fill()}
+    for(const i of[-3.5,-2.5,-1.5,-.5,.5,1.5,2.5,3.5])arm(g,-8,i*1.1,-15,i*1.9,-21+Math.abs(i)*.9,i*2.7+w(i),3,Math.abs(i)%2>1?'#94705b':'#ad8770');
+    g.fillStyle='#e9dccb';g.beginPath();for(let j=0;j<=40;j++){const a=j/40*Math.PI*2,q=1+.06*Math.sin(a*11+run*9);g[j?'lineTo':'moveTo'](11+17*q*Math.cos(a),10*q*Math.sin(a))}g.fill();
+    g.fillStyle='#a4806a';g.beginPath();g.ellipse(-5,0,6,5.6,0,0,7);g.fill();g.fillStyle='#b8937a';g.beginPath();g.ellipse(11,0,15,7.8,0,0,7);g.fill();
+    g.strokeStyle='#f0e2d2';g.lineWidth=1.4;for(let i=0;i<24;i+=4){const m=7*Math.sqrt(Math.max(0,1-((i-11)/15)**2));g.beginPath();g.moveTo(i,-m);g.quadraticCurveTo(i+2.5,0,i,m*.75);g.stroke()}eye(g,-6,-2,2.1)}
+  g.restore()}
+function drawDex(){const[g,w,h]=ctx('dex'),k0=kind;g.fillStyle='#1d6a68';g.fillRect(0,0,w,h);Object.entries(SP).forEach(([k,p],i)=>{const cw=w/3,ch=h/2,x=cw*(i%3)+cw/2,y=ch*Math.floor(i/3),d=S.dex[k];g.fillStyle=d?'#eef3e6':'#14595a';g.beginPath();g.roundRect(x-cw/2+4,y+4,cw-8,ch-8,12);g.fill();kind=k;g.save();g.translate(x+(k=='gap'?cw*.03:k=='u'||k=='gw'?-cw*.04:0),y+ch*(k=='nak'?.3:.36));if(!d)g.globalAlpha=.3;squid(g,Math.min(cw/72,1.9));g.restore();
+  g.textAlign='center';g.fillStyle=d?'#0c2b2a':'#fff';g.font='800 15px "Gothic A1",sans-serif';g.fillText(p[0],x,y+ch-37);g.font='600 13px "Gothic A1",sans-serif';g.fillText(d?d[0]+'마리 · 최대 '+wt(d[1]):{ju:'바닥에 붙이면',gap:'살짝 띄우면',nak:'뻘·모래에서',gw:'뻘·모래에서',u:'여밭에서',bak:'여밭에서'}[k],x,y+ch-17)});g.textAlign='left';kind=k0}
+let sp=0,hp=0,lastL=2,rb=0,hum;
+const rr=(g,x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+function motor(on){if(!ac||ac.state!='running')return;if(!hum){if(!on)return;const o=ac.createOscillator(),l=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';l.type='lowpass';l.frequency.value=900;g.gain.value=0;o.connect(l).connect(g).connect(ac.destination);o.start();hum={o,g}}
+  hum.g.gain.setTargetAtTime(on&&S.snd?.035:0,ac.currentTime,.05);hum.o.frequency.setTargetAtTime(on?(hooked?205-te*.6:230):110,ac.currentTime,.09)}
+function drawReel(dt){const[g,w,h]=ctx('rl'),dL=sim.L-lastL,wind=sim.reel>.05;lastL=sim.L;sp+=Math.max(-.9,Math.min(.9,dL*9));if(wind)hp+=dt*sim.reel/GR[S.gr]*Math.PI*2;motor(wind&&sim.L>1.7);
+  const cx=w*.455,bw=w*.68,x0=cx-bw/2,x1=cx+bw/2,ty=8,by=h-8,cy=h*.525,R=h*.17*(1-Math.min(.22,sim.L/260)),sw=bw*.52,sx=cx-sw/2;
+  let k=g.createLinearGradient(0,0,0,h);k.addColorStop(0,'#12464a');k.addColorStop(1,'#0a2a2e');g.fillStyle=k;g.fillRect(0,0,w,h);g.save();g.translate(w,0);g.scale(-1,1);
+  // 원줄
+  g.strokeStyle='#fff5c2';g.lineWidth=2;const gx=cx+Math.sin(sp*.21)*sw*.36;g.beginPath();g.moveTo(cx,0);g.lineTo(gx,ty+h*.32);g.stroke();
+  // 손잡이 축과 크랭크 (앞뒤로 도는 모습)
+  const ax=x1+6,cr=h*.29,ky=cy+Math.sin(hp)*cr,fr=Math.cos(hp),kw=w*.105,kh=h*.115*(1+.18*fr),crank=()=>{g.strokeStyle='#cfd8da';g.lineWidth=9;g.beginPath();g.moveTo(ax+7,cy);g.lineTo(ax+7,ky);g.stroke();g.strokeStyle='#8c9a9d';g.lineWidth=3;g.beginPath();g.moveTo(ax+9,cy);g.lineTo(ax+9,ky);g.stroke();rr(g,ax+10,ky-kh/2,Math.min(kw,w-ax-13),kh,kh*.4,fr>0?'#ff5a1f':'#c23f10');rr(g,ax+13,ky-kh*.32,Math.max(3,Math.min(kw,w-ax-13)-8),kh*.2,3,'#ffffff55')};
+  rr(g,x1-4,cy-7,22,14,4,'#9fb0b3');
+  // 스풀
+  rr(g,sx-5,cy-h*.235,sw+10,h*.47,6,'#061a1d');k=g.createLinearGradient(0,cy-R,0,cy+R);k.addColorStop(0,'#8d7a2d');k.addColorStop(.38,'#ffe98f');k.addColorStop(1,'#6e5c1c');g.fillStyle=k;g.fillRect(sx+7,cy-R,sw-14,R*2);
+  g.strokeStyle='#5c4b10aa';g.lineWidth=1.6;for(let i=0;i<14;i++){const a=((sp+i*Math.PI/7)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);if(a>Math.PI)continue;const y=cy-R*Math.cos(a);g.beginPath();g.moveTo(sx+7,y-1.5);g.lineTo(sx+sw-7,y+1.5);g.stroke()}
+  for(const x of[sx,sx+sw-7])rr(g,x,cy-h*.215,7,h*.43,3,'#c3ced0');
+  // 몸체 좌우와 액정
+  for(const[x,ww]of[[x0,sx-x0-2],[sx+sw+2,x1-sx-sw-2]]){k=g.createLinearGradient(x,0,x+ww,0);k.addColorStop(0,'#59676c');k.addColorStop(.5,'#2c383d');k.addColorStop(1,'#161f23');rr(g,x,h*.2,ww,h*.66,ww*.42,k);rr(g,x+ww*.3,h*.27,3,h*.5,2,'#ffffff2e')}
+  // 스타드랙
+  g.save();g.translate(x1-1,cy);g.fillStyle=slip>0?'#ffd23f':'#d6dfe1';for(let i=0;i<5;i++){const y=Math.sin((slip>0?sp:0)+i*1.257)*h*.13;g.beginPath();g.roundRect(-4,y-4,9,8,3);g.fill()}g.fillRect(-2,-h*.12,5,h*.24);g.restore();crank();
+  rr(g,cx-bw*.36,ty,bw*.72,h*.295,10,'#222d31');rr(g,cx-bw*.32,ty+6,bw*.64,h*.295-12,5,'#c9dcb8');
+  g.restore();g.textAlign='center';g.fillStyle='#10201a';g.font='800 '+Math.round(h*.125)+'px "Gothic A1",sans-serif';g.fillText(Math.max(0,sim.L-2.2).toFixed(1)+'m',(w-cx),ty+h*.17);g.font='600 13px "Gothic A1",sans-serif';g.fillText(slip>0?'드랙 풀림':sim.mode=='free'?'내려가는 중':wind?'감는 중':'누르면 감겨요',(w-cx),ty+h*.25);
+  g.fillStyle=wind?'#ff5a1f':slip>0?'#ffd23f':'#4b5a5f';g.beginPath();g.arc(w-cx+bw*.36-7,ty+9,3.5,0,7);g.fill();g.textAlign='left'}
+function drawRod(dt){const[g,w,h]=ctx('rod'),hr=S.hour,nt=hr<5.8||hr>19,dk=!nt&&(hr<7.6||hr>16.8);let k=g.createLinearGradient(0,0,0,h);k.addColorStop(0,nt?'#0a1c33':dk?'#4f7f9e':'#9fd0d6');k.addColorStop(1,nt?'#274a63':dk?'#ffb68a':'#eef3e6');g.fillStyle=k;g.fillRect(0,0,w,h);const c=nt?'#fff':'#0c2b2a';
+  g.fillStyle=nt?'#0f3a44':'#4f9d92';g.beginPath();g.moveTo(0,h);for(let x=0;x<=w+6;x+=6)g.lineTo(x,h*.9-sim.heave*5+Math.sin(x*.06+run*1.5)*2);g.lineTo(w,h);g.fill();
+  let tg=Math.min(1,sim.bend/.8*.95);if(hooked)tg=Math.max(tg,.42+te/100*.58);if(bite)tg=.42+.34*Math.abs(Math.sin(run*10))+.12*Math.sin(run*33);if(snag>0)tg=.95;if(sim.mode=='free')tg=.06;rb+=(tg-rb)*Math.min(1,dt*(bite?22:9));
+  // 초릿대: 끝으로 갈수록 더 휜다
+  const n=34,len=Math.min(w*1.02,h*.86),a0=-.62-sim.jz*.35,q=[];let x=-6,y=h*.6-sim.jz*16;for(let i=0;i<=n;i++){q.push([x,y]);const t=i/n,a=a0+.18*t+(rb*2.35)*Math.pow(t,1.9);x+=Math.cos(a)*len/n;y+=Math.sin(a)*len/n}
+  for(let i=0;i<n;i++){const t=i/n;g.strokeStyle=t>.93?'#ff5a1f':t>.8?'#fff':t>.74?'#ff5a1f':t>.68?'#fff':'#1c2426';g.lineWidth=9*(1-t)+2.2;g.beginPath();g.moveTo(...q[i]);g.lineTo(...q[i+1]);g.stroke()}
+  const gd=[4,13,21,27,31,34].map(i=>{const p=q[i],o=q[Math.max(0,i-1)],m=Math.hypot(p[0]-o[0],p[1]-o[1])||1,z=9-i*.17;return[p[0]-(o[1]-p[1])/m*-z*-1,p[1]-(p[0]-o[0])/m*z,z,p]});
+  for(const[X,Y,z,p]of gd){g.strokeStyle='#7f8c90';g.lineWidth=2;g.beginPath();g.moveTo(...p);g.lineTo(X,Y);g.stroke();g.beginPath();g.arc(X,Y,z*.42,0,7);g.stroke()}
+  g.strokeStyle=nt?'#fff5c2':'#fffdf0';g.lineWidth=1.8;g.beginPath();g.moveTo(-4,y>0?h*.6-sim.jz*16-13:0);for(const[X,Y]of gd)g.lineTo(X,Y);const A=axis(),b=sim.P[Math.min(N,4)],s=(b[0]-sim.P[0][0])*A[0]+(b[1]-sim.P[0][1])*A[1],d=Math.max(.2,sim.P[0][2]-b[2]),e0=gd[5];g.lineTo(e0[0]+Math.max(-1.2,Math.min(1.2,s/d))*(h-e0[1]),h+4);g.stroke();
+  g.fillStyle=c;g.fillText('초릿대',8,18);g.textAlign='center';g.fillStyle='#08211fcc';g.beginPath();g.roundRect(w/2-50,h-31,100,24,8);g.fill();g.fillStyle='#fff';g.fillText(sim.jig?'드는 중':'누르면 들기',w/2,h-14);g.textAlign='left'}
+const fishes=Array.from({length:9},(_,i)=>[Math.random(),Math.random()*.1,i]);
+function sea(dt){
+  const[g,w,h]=ctx('sea');if(shk>.2)g.translate(Math.sin(run*95)*shk,Math.cos(run*83)*shk*.6);const A=axis(),pr=p=>(p[0]-sim.bx)*A[0]+(p[1]-sim.by)*A[1];
+  const sx=pr(sim.P[N]),want=Math.min((h-66)/(e.H+4.6),w*.62/Math.max(6,Math.abs(sx)+3));sc+=(want-sc)*Math.min(1,dt*2);camX+=(sx*.5-camX)*Math.min(1,dt*2);
+  const X=s=>w/2+(s-camX)*sc,y0=4.3*sc,Y=z=>y0-z*sc,wy=x=>S.wave*.4*Math.sin(sim.ph-(x-X(0))/sc*.55)*sc;
+  let k=g.createLinearGradient(0,0,0,y0);const hr=S.hour,nt=hr<5.8||hr>19?1:0,dk=!nt&&(hr<7.6||hr>16.8);k.addColorStop(0,nt?'#0a1c33':dk?'#4f7f9e':'#9fd0d6');k.addColorStop(1,nt?'#274a63':dk?'#ffb68a':'#eef3e6');g.fillStyle=k;g.fillRect(0,0,w,h);
+  g.fillStyle=nt?'#f4efd2':dk?'#ff7a45':'#fff6cf';g.beginPath();g.arc(w*.2,nt?y0*.4:dk?y0*.72:y0*.36,nt?8:12,0,7);g.fill();
+  g.fillStyle=nt?'#1b3546':dk?'#7f8f9b':'#8fb5b4';g.beginPath();g.moveTo(0,y0);for(let x=0;x<=w;x+=8)g.lineTo(x,y0-sc*(.5+.45*Math.sin(x*.021)+.3*Math.sin(x*.05+2)));g.lineTo(w,y0);g.fill();
+  // 배
+  const by=Y(sim.heave),u=sc;g.save();g.translate(X(0)-1.1*u,by);g.rotate(S.wave*.045*Math.cos(sim.ph));
+  g.fillStyle='#f7f7f2';g.beginPath();g.moveTo(-5.6*u,-1.6*u);g.lineTo(-5.6*u,-3.3*u);g.lineTo(-3.2*u,-3.3*u);g.lineTo(-2.7*u,-1.1*u);g.lineTo(-5.6*u,-1.1*u);g.fill();g.fillStyle='#1f4f58';g.fillRect(-5.2*u,-2.9*u,1.8*u,.8*u);
+  g.fillStyle='#fff';g.beginPath();g.moveTo(-7.4*u,-1.2*u);g.lineTo(1.3*u,-1.2*u);g.quadraticCurveTo(.8*u,.3*u,-.4*u,.6*u);g.lineTo(-7*u,.6*u);g.fill();g.fillStyle='#d8452b';g.beginPath();g.moveTo(-7.25*u,-.35*u);g.lineTo(.85*u,-.35*u);g.quadraticCurveTo(.4*u,.4*u,-.4*u,.6*u);g.lineTo(-7*u,.6*u);g.fill();
+  g.fillStyle='#ff5a1f';g.fillRect(-1.15*u,-2.35*u,.6*u,1.2*u);g.fillStyle='#e8b48c';g.beginPath();g.arc(-.85*u,-2.65*u,.3*u,0,7);g.fill();const rc=RK[lvl(me().sum)][2];g.fillStyle='#e9eee9';g.fillRect(-5.3*u,-4.25*u,.1*u,1*u);g.fillStyle=rc;g.beginPath();g.moveTo(-5.2*u,-4.2*u);g.quadraticCurveTo(-4.7*u,-4.4*u+Math.sin(run*4)*.1*u,-4.1*u,-4.1*u);g.lineTo(-4.1*u,-3.6*u);g.quadraticCurveTo(-4.7*u,-3.8*u+Math.sin(run*4)*.1*u,-5.2*u,-3.65*u);g.fill();g.fillStyle=rc;g.beginPath();g.arc(-.85*u,-2.75*u,.32*u,Math.PI,0);g.fill();g.restore();
+  // 물
+  k=g.createLinearGradient(0,y0,0,h);k.addColorStop(0,'#4f9d92ee');k.addColorStop(.45,'#1d6a68f4');k.addColorStop(1,'#0c3f42');g.fillStyle=k;g.beginPath();g.moveTo(0,h);for(let x=0;x<=w+6;x+=6)g.lineTo(x,y0-wy(x));g.lineTo(w,h);g.fill();
+  if(nt||dk){g.fillStyle=nt?'#03121cb0':'#1a2a4a40';g.beginPath();g.moveTo(0,h);for(let x=0;x<=w+6;x+=6)g.lineTo(x,y0-wy(x));g.lineTo(w,h);g.fill()}if(!nt){g.fillStyle='#ffffff14';for(let i=0;i<4;i++){const x=w*(.1+i*.27)+Math.sin(run*.3+i)*14;g.beginPath();g.moveTo(x,y0+4);g.lineTo(x+26,y0+4);g.lineTo(x-20,h*.8);g.lineTo(x-90,h*.8);g.fill()}}
+  g.fillStyle='#a9d8cf88';for(const f of fishes){f[0]=(f[0]+dt*.022)%1.2;const x=f[0]*w*1.1-30+(f[2]%3)*9,y=y0+(h-y0)*(.34+f[1])+Math.sin(run*2+f[2])*3;g.beginPath();g.ellipse(x,y,6,2.4,0,0,7);g.moveTo(x-5,y);g.lineTo(x-10,y-3);g.lineTo(x-10,y+3);g.fill()}
+  g.strokeStyle='#e3f5ee';g.lineWidth=2;g.beginPath();for(let x=0;x<=w+6;x+=6)g[x?'lineTo':'moveTo'](x,y0-wy(x));g.stroke();
+  const f=FLOOD[0]*A[0]+FLOOD[1]*A[1],bvA=sim.bv[0]*A[0]+sim.bv[1]*A[1];
+  g.strokeStyle='#cfeee466';g.lineWidth=2;for(const p of parts){const z=-p[1]*e.H,v=e.um*f*e.prof(z)-bvA;p[0]+=v*sc*dt/w;if(p[0]<0||p[0]>1){p[0]=(p[0]+1)%1;p[1]=Math.random()*.96+.02}g.beginPath();g.moveTo(p[0]*w,Y(z));g.lineTo(p[0]*w-Math.max(-26,Math.min(26,v*22))-1,Y(z));g.stroke()}
+  // 수심 눈금
+  g.fillStyle='#e9f7f2';const st=e.H>32?10:5;for(let d=st;d<e.H-1;d+=st){g.globalAlpha=.85;g.fillRect(0,Y(-d),9,2);g.fillText(d+'m',13,Y(-d)+5);g.globalAlpha=1}
+  // 바닥
+  const gx=x=>{const s=camX+(x-w/2)/sc;return ground(S,e.H,sim.bx+A[0]*s,sim.by+A[1]*s)};
+  g.fillStyle=S.bed=='rock'?'#4c4a40':'#8b7750';g.beginPath();g.moveTo(0,h);for(let x=0;x<=w+4;x+=4)g.lineTo(x,Y(gx(x)));g.lineTo(w,h);g.fill();g.strokeStyle=S.bed=='rock'?'#88866f':'#c4ac79';g.lineWidth=3;g.beginPath();for(let x=0;x<=w+4;x+=4)g[x?'lineTo':'moveTo'](x,Y(gx(x)));g.stroke();
+  const wb=sim.bx*A[0]+sim.by*A[1],s0=camX+wb-w/2/sc;for(let s=Math.ceil(s0/3)*3;s<s0+w/sc;s+=3){const x=(s-s0)*sc,y=Y(gx(x));if(S.bed=='rock'){g.fillStyle='#69685a';g.beginPath();g.ellipse(x,y+2,sc*.7,sc*.45,0,Math.PI,0);g.fill()}else{g.fillStyle='#6b5a3a';g.fillRect(x,y+7,sc*.8,2)}if(Math.round(s/3)%4==0){g.strokeStyle='#3f7a4c';g.lineWidth=3;for(const o of[-5,0,5]){g.beginPath();g.moveTo(x+o,y+2);g.quadraticCurveTo(x+o+Math.sin(run+s+o)*6,y-9,x+o+Math.sin(run*1.2+s)*9,y-19-o);g.stroke()}}}
+  // 줄
+  const tp=[X(0),Y(sim.P[0][2])],hx=X(0)-1.7*sc,hy=by-1.9*sc;g.strokeStyle='#1c2426';g.lineWidth=3;g.beginPath();g.moveTo(hx,hy);g.quadraticCurveTo(X(0)-.5*sc,Math.min(hy,Y(2.5+sim.heave+sim.jz)),...tp);g.stroke();
+  g.strokeStyle='#fff5c2';g.lineWidth=2;g.beginPath();sim.P.forEach((p,i)=>{if(sim.L<3.5&&i&&i<N)return;g[i?'lineTo':'moveTo'](X(pr(p)),Y(p[2]))});g.stroke();
+  const b=sim.P[N];rig(g,X(pr(b)),Y(b[2]),1.15,hooked);
+  if(sim.contact){g.strokeStyle='#ff5a1f';g.lineWidth=3;g.beginPath();g.arc(X(pr(b)),Y(b[2]),15,Math.PI*1.15,Math.PI*1.85);g.stroke()}
+  // 이름 붙이기
+  g.textAlign='right';const wc=nt?'#fff':'#0c2b2a';g.fillStyle=wc;const wa=(e.wv[0]*A[0]+e.wv[1]*A[1])*S.wind;if(S.wind)g.fillText('바람 '+S.wind+'m/s',w-10,18);arrow(g,w-55-wa*2.2,30,wa*4.4,0,wc);
+  g.fillStyle='#fff';g.fillText('조류 '+Math.abs(e.um).toFixed(1)+'m/s',w-10,y0+S.wave*.4*sc+20);for(const q of[.12,.45,.78])arrow(g,w-55-e.um*f*17,Y(-e.H*q)+(q<.2?24:0),e.um*f*e.prof(-e.H*q)*34,0,'#bff0e0');g.textAlign='left'}
+function landed(){if(land<=0)return;const g=cv.sea.getContext('2d'),w=cv.sea.clientWidth,h=cv.sea.clientHeight,k=Math.min(w/95,h/75);g.fillStyle='#ffd23f';g.beginPath();g.arc(w/2,h*.45,k*31,0,7);g.fill();g.save();g.translate(w/2+(kind=='gap'?k*3:kind=='u'||kind=='gw'?-k*6:0),h*.45);squid(g,k*sizeK()*(kind=='ju'?1.15:kind=='gap'?.8:kind=='nak'?1:.95));g.restore()}
+function zoom(){
+  const[g,w,h]=ctx('zoom'),A=axis(),b=sim.P[N],k=h/2.1,g0=ground(S,e.H,b[0],b[1]),near=sim.alt<1.55,yb=h-32,X=s=>w/2+s*k,Y=z=>yb-(z-g0)*k;
+  g.fillStyle='#14595a';g.fillRect(0,0,w,h);const G=x=>{const s=(x-w/2)/k;return ground(S,e.H,b[0]+A[0]*s,b[1]+A[1]*s)};
+  g.fillStyle=S.bed=='rock'?'#4c4a40':'#8b7750';g.beginPath();g.moveTo(0,h);for(let x=0;x<=w+4;x+=4)g.lineTo(x,Y(G(x)));g.lineTo(w,h);g.fill();
+  g.strokeStyle='#ffffff55';g.fillStyle='#e9f7f2';g.lineWidth=1;for(const c of[50,100]){g.beginPath();g.moveTo(38,Y(g0+c/100));g.lineTo(w,Y(g0+c/100));g.stroke();g.fillText(c+'cm',4,Y(g0+c/100)+5)}
+  if(near){const pr=p=>(p[0]-b[0])*A[0]+(p[1]-b[1])*A[1];g.strokeStyle='#fff5c2';g.lineWidth=2;g.beginPath();g.moveTo(X(0),Y(b[2]));for(let i=N-1;i>N-7;i--)g.lineTo(X(pr(sim.P[i])),Y(sim.P[i][2]));g.stroke();rig(g,X(0),Y(b[2]),2.1,hooked||bite);}
+  g.fillStyle='#fff';g.fillText(near?'바닥 확대':'바닥 확대 · 봉돌이 '+sim.alt.toFixed(1)+'m 위',8,17)}
+function topv(){
+  const[g,w,h]=ctx('top'),cx=w/2,cy=h/2+10,b=sim.P[N],dx=b[0]-sim.bx,dy=b[1]-sim.by,R=Math.min(w,h)/2-22,k=Math.min(R/Math.max(6,Math.hypot(dx,dy)),8);
+  g.fillStyle='#1d6a68';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.fillText('위에서 본 모습',8,17);g.textAlign='center';g.fillText('북',cx+R+9,cy-R+8);arrow(g,cx+R+9,cy-R+32,0,-18,'#fff',2);
+  arrow(g,cx,cy,FLOOD[0]*e.um*42,-FLOOD[1]*e.um*42,'#9ff0d8',4);arrow(g,cx-e.wv[0]*S.wind*4.5,cy+e.wv[1]*S.wind*4.5,e.wv[0]*S.wind*3.4,-e.wv[1]*S.wind*3.4,'#fff',3);
+  g.strokeStyle='#ffd23f';g.lineWidth=2.5;g.beginPath();sim.P.forEach((p,i)=>g[i?'lineTo':'moveTo'](cx+(p[0]-sim.bx)*k,cy-(p[1]-sim.by)*k));g.stroke();g.fillStyle='#ffd23f';g.beginPath();g.arc(cx+dx*k,cy-dy*k,4,0,7);g.fill();g.fillStyle='#ff5a1f';g.beginPath();g.arc(cx,cy,5.5,0,7);g.fill();
+  g.textAlign='left';let x=8;for(const[c,s]of[['#9ff0d8','조류'],['#fff','바람'],['#ffd23f','줄']]){g.fillStyle=c;g.fillText(s,x,h-7);x+=g.measureText(s).width+9}}
+function drawTide(){
+  const[g,w,h]=ctx('tide'),b=base0(S.date),I=ink(),X=t=>t/24*w,Y=c=>h-46-(c+30)/1000*(h-68);
+  g.fillStyle='#1d6a68';g.beginPath();g.moveTo(0,h-20);const q=[];for(let t=0;t<=24.01;t+=.1){const c=tide(b+t);q.push([t,c]);g.lineTo(X(t),Y(c))}g.lineTo(w,h-20);g.fill();
+  g.fillStyle=I;g.textAlign='center';for(let t=6;t<24;t+=6)g.fillText(t+'시',X(t),h-4);
+  for(let i=1;i<q.length-1;i++){const[t,c]=q[i],hi=c>q[i-1][1]&&c>=q[i+1][1],lo=c<q[i-1][1]&&c<=q[i+1][1];if(hi||lo){const m=Math.round(t*60),x=Math.max(38,Math.min(w-38,X(t)));g.fillStyle=hi?I:'#fff';g.fillText((hi?'만조 ':'간조 ')+Math.floor(m/60)+':'+pad(m%60),x,hi?Y(c)-7:h-27)}}
+  const x=X(S.hour);g.strokeStyle='#ff5a1f';g.lineWidth=3;g.beginPath();g.moveTo(x,4);g.lineTo(x,h-20);g.stroke();g.fillStyle='#ff5a1f';g.beginPath();g.arc(x,Y(tide(b+S.hour)),7,0,7);g.fill();g.textAlign='left'}
+function drawCmp(){
+  const[g,w,h]=ctx('cmp'),ds=[10,20,30],cw=w/3,A=axis();g.fillStyle='#1d6a68';g.fillRect(0,0,w,h);
+  const rs=ds.map(d=>{const E=env({...S,depth:d-(tide(t0)-MSL)/100},t0);return[steady(E),E]}),mx=Math.max(8,...rs.map(([r])=>Math.min(45,r.back)));
+  const k=Math.min((h-52)/30,(cw-34)/mx);let out='';
+  rs.forEach(([r],i)=>{const d=ds[i],end=r.pts[0],s=end[0]*A[0]+end[1]*A[1],sg=Math.sign(s)||1,hz=p=>Math.hypot(p[0],p[1])*sg,x0=cw*i+(sg>0?16:cw-16),y0=26,yb=y0+d*k;
+    g.fillStyle='#8b7750';g.fillRect(cw*i+3,yb,cw-6,h-yb);g.fillStyle='#eef3e6';g.fillRect(cw*i+3,0,cw-6,y0);g.fillStyle='#0c2b2a';g.textAlign='center';g.fillText('수심 '+d+'m',cw*i+cw/2,18);
+    g.save();g.beginPath();g.rect(cw*i+3,0,cw-6,h);g.clip();g.strokeStyle='#fff5c2';g.lineWidth=2.5;g.beginPath();r.pts.forEach((p,j)=>g[j?'lineTo':'moveTo'](x0+hz(p)*k,y0-p[2]*k));g.stroke();if(r.ok)rig(g,x0+hz(end)*k,yb,1,false);g.restore();
+    const h2=recommend({...S,depth:d-(tide(t0)-MSL)/100},t0);
+    out+=`<div>줄 각도<b>${r.ok?Math.round(r.ang)+'°':'못 닿음'}</b>${r.ok?`줄 ${r.L.toFixed(0)}m 필요<br>${r.back.toFixed(0)}m 밀림<br>`:''}권장 ${h2?h2+'호':'80호 초과'}</div>`});g.textAlign='left';$('rec').innerHTML=out}
+function nums(){const c=hist.length?hist.reduce((a,b)=>a+b,0)/hist.length*100:0,b=sim.P[N];
+  $('nums').innerHTML=[['나간 줄',Math.max(0,sim.L-2.2).toFixed(1)+'m'],['줄 각도',Math.round(sim.angle())+'°'],['바닥 닿은 비율',Math.round(c)+'%'],...S.mode=='game'?[]:[['지금 수심',e.H.toFixed(1)+'m'],['밀린 거리',Math.hypot(b[0]-sim.bx,b[1]-sim.by).toFixed(1)+'m'],['봉돌 이동',Math.round(sim.drag*100)+'cm/s']]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
+function advice(){
+  if(sim.mode=='free')return touched?'바닥에 닿은 뒤에도 줄이 계속 나가요. 멈춰 주세요':'내려가는 중… 줄 '+Math.max(0,sim.L-2.2).toFixed(0)+'m';
+  if(sim.L<4)return S.mode=='game'&&!playing?'줄 내리기를 누르면 5분 출조 시작!':'줄 내리기를 눌러 채비를 내리세요';
+  if(hooked)return'걸었어요! 릴을 누르세요';
+  const c=hist.length?hist.reduce((a,b)=>a+b,0)/hist.length:0,a=sim.angle();
+  if(S.fish!='ju'&&sim.alt>.05&&sim.alt<1)return'바닥에서 '+Math.round(sim.alt*100)+'cm. 갑오징어 높이예요';
+  if(c>.5&&sim.drag>.75)return'바닥은 닿는데 배에 질질 끌려가요';
+  if(c>.8)return a>45?'닿긴 하지만 줄이 많이 누웠어요. 봉돌을 올려 보세요':S.fish=='gap'?'바닥 확인! 초릿대를 누르고 있으면 갑오징어 높이로 떠요':'바닥을 잘 읽고 있어요';
+  if(c>.15)return'파도와 조류에 떴다 닿았다 해요';
+  return'채비가 '+sim.alt.toFixed(1)+'m 떠 있어요. 줄을 더 주세요'}
+function game(dt){
+  if(sim.contact&&!touched){touched=true;if(sim.mode=='free'){feel([35],.4);say('바닥! 줄 '+(sim.L-2.2).toFixed(1)+'m 나갔어요',1);if(S.auto){sim.mode='hold';sim.L+=.5;$('free').classList.remove('on')}}}
+  if(sim.alt>1)touched=false;
+  const lk=bite?'bite':hooked?'fight':'';if((document.body.dataset.lock||'')!=lk){if(lk)document.body.dataset.lock=lk;else delete document.body.dataset.lock}
+  const gm=S.mode=='game';
+  if(gm&&playing){left-=dt;if(sim.L>4&&sim.mode!='free'&&!hooked&&!sim.reel){stat[0]+=dt;stat[1]+=dt*sim.angle();stat[2]+=sim.contact?dt:0}if(left<=0&&!hooked&&!bite){finish();return}}
+  if(sim.reel){rh+=dt;sim.reel=GR[S.gr]*(hooked?RPS:Math.min(2.2,.9+Math.max(0,rh-.4)*2))}else rh=0;
+  // 밑걸림
+  if(snag>0){snag-=dt;sim.extra=5;if(sim.reel)sim.reel=.01;if(tug>=3){snag=0;sim.extra=0;feel([60,40,120],.7);say('빠졌어요!',1,1.5)}else if(snag<=0){sim.extra=0;combo=0;sim.reset();sim.mode='hold';say('채비를 잃었어요. 새 채비로 다시 내리세요',0,3)}return void(shk*=Math.exp(-dt*7),land-=dt)}
+  if(S.bed=='rock'&&!hooked&&!bite&&sim.L>4&&sim.contact&&sim.mode!='free'&&Math.random()<dt*.035*Math.min(1.5,sim.drag+.15)){snag=7;tug=0;feel([200],.8);say('밑걸림! 초릿대를 톡톡 세 번',1,7)}
+  const free=!hooked&&!bite&&sim.L>4&&sim.mode!='free'&&!sim.reel,low=sim.alt<.05;
+  const cj=S.fish!='gap'&&sim.alt<(S.fish=='both'?.05:.1)&&sim.drag<1.6,cg=S.fish!='ju'&&!low&&sim.alt<1,ok=free&&(cj||cg);
+  dwell=ok?dwell+dt:Math.max(0,dwell-dt*.25);
+  if(ok&&dwell>(sn().bite>1.5?.6:1.2)&&Math.random()<dt*(gm?.3:.14)*sn().bite*Math.max(.4,1-sim.drag/1.8)){kind=cj?'ju':'gap';kind=pick(kind);
+    const p=SP[kind],[lo,hi]=sn()[kind]||[p[1],p[2]];q=Math.min(1,Math.random()**2.2+(gm&&PT[S.pt].big||0)*Math.random());g0=lo+(hi-lo)*q;cnt=(kind=='ju'||kind=='gap')&&Math.random()<.16*(S.egi-1)*Math.min(2,sn().bite)?2:1;bite=3;strike=0;pulse=0;$('strike').hidden=false;say(p[4]>.6?'초릿대가 스윽 들어가요!':'무언가 묵직하게 올라탔어요!',1,3)}
+  const F=(SP[kind][4]+q*.45)*(kind in S?sn().f:1);
+  if(bite){bite-=dt;pulse-=dt;sim.extra=(.6+F*.5)*(1+.8*Math.sin(run*20));if(pulse<=0){pulse=.75;feel(F<.7?[70,60,110]:[40,50,40,50,160],.7)}
+    if(strike){perf=bite>1.9;te=perf?52:36;sur=surT=slackT=0;bite=null;hooked=true;pulse=.5;feel(perf?[60,30,200]:[180],1);slip=perf?.5:.38;slipV=.9;slipCd=2.4;ph0=sim.heave;dragSnd(slip+.08,perf?95:80,45,.9);$('strike').hidden=true;$('gauge').hidden=false;$('msg').hidden=true}
+    else if(bite<=0){bite=null;sim.extra=0;dwell=0;combo=0;$('strike').hidden=true;say('놓쳤어요. 더 빨리 챔질해 봐요',0,2)}}
+  if(hooked){ // 줄 텐션 줄다리기
+    surT-=dt;if(surT<=0){surT=1.3+Math.random()*1.7;sur=(Math.random()*1.7-.6)*F}
+    // 너울에 배가 들릴 때 무게가 실리면 드랙이 풀린다: 파도가 클수록 자주, 길게
+    const hv=Math.max(-1.6,Math.min(1.6,(sim.heave-ph0)/Math.max(.004,dt)));ph0=sim.heave;slipCd-=dt;
+    if(slip<=0&&slipCd<=0&&te>40&&hv>.16*S.wave+.01&&Math.random()<dt*(1.2+S.wave*1.6+F)){const m=Math.min(1,.2+S.wave*.3+F*.25);slip=.22+m*.65;slipV=.35+m*.55;slipCd=4.6+Math.random()*3-Math.min(1.4,S.wave*.7);dragSnd(slip,32+m*22,20+m*10,.45+m*.4);if(!calm.matches)shk=Math.max(shk,2+m*4)}
+    if(slip>0){slip-=dt;sim.L+=(slipV+(sim.reel||0))*dt}
+    {const go=slip>0?30:sim.reel?62+F*8+(S.gr-4.9)*4+(1-S.pe)*8+sur*34+hv*7*Math.min(1,S.wave):-14+sur*10;te+=(go-te)*(1-Math.exp(-dt*(go>te?.55:.42)))}te=Math.max(0,Math.min(100,te));slackT=te<=0?slackT+dt:0;
+    $('g-b').style.left=te+'%';$('g-t').textContent=(perf?'완벽! ':'')+(slip>0?'드랙이 풀려요! ':'')+(te>76?'너무 팽팽! 손 떼세요':te<28?'느슨해요! 감으세요':'좋아요 · '+Math.max(0,sim.L-2.2).toFixed(0)+'m · '+Math.ceil(Math.max(0,sim.L-3)/GR[S.gr])+'바퀴 남음');
+    sim.extra=.5+F*.5+te/160;if(sim.reel||te>76){pulse-=dt;if(pulse<=0){pulse=te>76?.32:F<.6?.5:.28+Math.random()*.4;feel(te>76?[90]:F<.6?[45]:[30,40,80],te>76?.7:.4)}}
+    const lost=te>=100?(kind=='ju'||kind=='gap'||kind=='nak'?'다리만 남기고 떨어졌어요. 텐션이 너무 셌어요':'줄이 못 버티고 터졌어요'):slackT>1.3?'줄이 느슨해져 빠졌어요. 멈추지 말고 감으세요':'';
+    const end=()=>{hooked=false;slip=0;dwell=0;sim.extra=0;$('gauge').hidden=true;$('msg').hidden=false};
+    if(lost){end();combo=0;feel([200],.6);say(lost,0,3)}
+    else if(sim.L<=3){end();combo++;let hn=0;const p=SP[kind],d=S.dex[kind]||[0,0],rec=g0>d[1];S.dex[kind]=[d[0]+cnt,Math.max(d[1],g0)];if(kind in S)S[kind]+=cnt;const pt=Math.round(p[3]*(.7+q*1.3)*cnt*(perf?1.3:1)*(gm?sn().cs:1)*(1+Math.min(5,combo-1)*.1)/10)*10;if(gm&&playing){score+=pt;hn=kind in S?Math.round(sn().n[kind=='ju'?0:1]*cnt*(perf?1.15:1)*(.8+Math.random()*.4)):1;hn=Math.max(cnt,hn);bag.push([kind,hn,g0])}
+      land=2.6;sim.reel=0;$('reel').classList.remove('on');feel([60,50,60,50,220],1);store();drawDex();say(p[0]+(cnt>1?' 쌍걸이!':'')+' '+wt(g0)+(hn>cnt?' · 이 시간대 '+hn+'마리':'')+(gm?' · +'+pt+'점':'')+(rec?d[0]?' · 신기록!':' · 도감 등록!':''),1,3)}}
+  shk*=Math.exp(-dt*7);land-=dt}
+let slow=0,adv='';
+function frame(n){
+  const dt=Math.min(.05,(n-last)/1000||.016);last=n;run+=dt;acc=Math.min(.06,acc+dt);
+  if(S.mode!='free');else if(S.fast){S.hour+=dt/60;if(S.hour>=24){S.hour-=24;const d=shift(S.date,1);if(d<='2027-12-31')S.date=d}}else S.hour=Math.min(23.999,S.hour+dt/3600);
+  calc();while(acc>=1/120){sim.step(S,e,1/120);acc-=1/120}
+  if(!isFinite(sim.P[N][2])||!isFinite(sim.L)){sim.bx=sim.by=0;sim.bv=[...e.boat];sim.reset()}
+  game(dt);sea(dt);landed();zoom();topv();drawReel(dt);drawRod(dt);msgT-=dt;slow+=dt;
+  {const o=sim.mode=='free',t=o?'줄 멈추기':'줄 내리기';if($('free-t').textContent!=t){$('free-t').textContent=t;$('free').classList.toggle('on',o)}}
+  if(slow>.25){slow=0;hud();hist.push(sim.contact?1:0);if(hist.length>60)hist.shift();nums();if(msgT<=0){const a=advice();if(a!=adv||$('msg').className){$('msg').textContent=adv=a;$('msg').className=''}}if(S.fast&&S.mode=='free'&&document.activeElement!=$('date')&&document.activeElement!=$('time'))ui()}
+  requestAnimationFrame(frame)}
+// 조작
+const drop=()=>{strike=1;if(hooked||bite||snag>0)return;if(S.mode=='game'&&!playing){fresh();playing=true}if(sim.mode=='free')sim.mode='hold';else{sim.mode='free';sim.s=.4;hist=[];if(sim.alt>1)touched=false}};
+// 터치는 누르는 순간 처리하고, 키보드는 click(detail 0)으로 처리
+$('free').addEventListener('pointerdown',ev=>{if(ev.button)return;wake();drop()});$('free').addEventListener('click',ev=>{if(!ev.detail){wake();drop()}});
+const hit=()=>{if(!bite)return;wake();strike=1};
+$('strike').addEventListener('pointerdown',ev=>{if(ev.button||!bite)return;hit();sim.reel=1;sim.mode='hold';$('reel').classList.add('on')}); // 누른 채로 있으면 그대로 감기
+$('strike').addEventListener('click',ev=>{if(!ev.detail)hit()});
+const letGo=()=>{sim.reel=sim.jig=0;$('reel').classList.remove('on');$('jig').classList.remove('on')};
+for(const x of['pointerup','pointercancel','touchend','touchcancel'])addEventListener(x,ev=>{if(ev.touches&&ev.touches.length)return;if(x!='pointercancel'&&x!='touchcancel')wake();letGo()});addEventListener('blur',letGo);
+// 길게 눌러도 글자 선택·번역 메뉴·확대가 뜨지 않게
+document.addEventListener('touchstart',ev=>{if(ev.cancelable&&(document.body.dataset.lock||ev.target.closest?.('#stage,#act,#ins')))ev.preventDefault()},{passive:false});
+document.addEventListener('touchmove',ev=>{if(ev.cancelable&&document.body.dataset.lock)ev.preventDefault()},{passive:false});
+for(const x of['selectstart','contextmenu','dblclick','gesturestart'])document.addEventListener(x,ev=>{if(!ev.target.closest?.('input'))ev.preventDefault()});
+for(const k of['reel','jig']){const b=$(k),on=ev=>{ev.preventDefault();wake();strike=1;if(k=='jig')tug++;if(land>0&&land<2.3)land=0;sim[k]=1;b.classList.add('on');if(k=='reel'){sim.mode='hold';$('free').classList.remove('on')}},off=()=>{sim[k]=0;b.classList.remove('on')};
+  b.addEventListener('pointerdown',ev=>{try{b.setPointerCapture(ev.pointerId)}catch(x){}on(ev)});for(const x of['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(x,off);b.addEventListener('contextmenu',ev=>ev.preventDefault());
+  b.addEventListener('keydown',ev=>{if(ev.key==' '||ev.key=='Enter')on(ev)});b.addEventListener('keyup',off)}
+for(const k of['spot','depth','wind','wave','ho'])$(k).addEventListener('input',()=>{S[k]=+$(k).value;hist=[];upd()});
+for(const k of['auto','fast','snd'])$(k).addEventListener('change',()=>{S[k]=$(k).checked;upd()});
+document.querySelectorAll('.seg[data-k]').forEach(d=>d.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const k=d.dataset.k,v=b.dataset.v;if(k=='mode'){if(v==S.mode)return;if(S.mode=='free')for(const x of FK)S.keep[x]=S[x];if(v=='sea'){S.mode=v;setSea()}else if(v=='game'){S.mode=v;setPt(S.pt)}else{Object.assign(S,S.keep);S.mode=v;fresh()}return upd()}if(k=='mon'&&playing)return;S[k]=isNaN(+v)?v:+v;hist=[];upd()}));
+$('date').addEventListener('change',()=>{const v=$('date').value;if(v>='2026-01-01'&&v<='2027-12-31')S.date=v;upd()});
+$('time').addEventListener('change',()=>{const v=$('time').value.split(':');if(v.length>1)S.hour=+v[0]+v[1]/60;upd()});
+$('quick').addEventListener('click',ev=>{const q=ev.target.dataset.q;if(!q)return;if(q=='now')[S.date,S.hour]=kst();else{let d=S.date;for(let i=1;i<20;i++){const x=shift(S.date,i);if(x>'2027-12-31')break;if(mul(x)==(q=='7'?'7물':'조금')){d=x;break}}S.date=d}upd()});
+{const c=$('tide');let dn=0;const mv=ev=>{const r=c.getBoundingClientRect();S.hour=Math.max(0,Math.min(23.98,(ev.clientX-r.left)/r.width*24));upd()};c.addEventListener('pointerdown',ev=>{dn=1;mv(ev)});c.addEventListener('pointermove',ev=>{if(dn)mv(ev)});for(const x of['pointerup','pointercancel','pointerleave'])c.addEventListener(x,()=>dn=0)}
+$('pts').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;setPt(+b.dataset.i);upd();scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})});
+$('bt').addEventListener('click',ev=>{const t=ev.target.dataset.t;if(t){bTab=t;drawRank()}});
+const ask=()=>{$('w-e').textContent='';$('w-n').value=Q.me;$('w-p').value='';$('who').showModal()};$('me-b').onclick=ask;$('name').onclick=ask;$('w-x').onclick=()=>$('who').close();
+$('w-f').addEventListener('submit',async ev=>{ev.preventDefault();const m=await join($('w-n').value,$('w-p').value);if(m){$('w-e').textContent=m;return}$('who').close();drawRank();if($('dlg').open){$('name').hidden=true;$('d-r').textContent=placeText();send()}});
+$('again').onclick=()=>$('dlg').close();$('next').onclick=()=>{$('dlg').close();setPt(S.pt+1);upd()};
+const ro=new ResizeObserver(()=>{if(e){drawDex();if(S.mode=='free'){drawTide();drawCmp()}}});ro.observe($('dex'));ro.observe($('tide'));
+const start=d=>{let p=d&&d.S;if(!p)try{p=JSON.parse(localStorage.getItem(KEY));if(p){delete p.date;delete p.hour}}catch(x){}if(p&&p.v!=2){p.v=2;p.fish='both'}if(p)for(const k in S)if(typeof p[k]==typeof S[k])S[k]=p[k];if(!Object.keys(S.keep).length)for(const x of FK)S.keep[x]=S[x];S.keep.date=kst()[0];S.keep.hour=kst()[1];if(S.keep.date>'2027-12-31')S.keep.date='2027-10-01';if(S.mode=='sea'&&!S.sea.r)S.mode='game';if(readSea());else if(S.mode=='sea')setSea();else if(S.mode=='game')setPt(S.pt);else{Object.assign(S,{date:S.keep.date,hour:S.keep.hour});fresh()}upd(0);pull();requestAnimationFrame(frame)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(start):start(hot?.data);
+addEventListener('hashchange',()=>{if(readSea())upd()});window.__drag=dragSnd;window.__pick=pick;window.__rk=()=>Q;window.__sn=SN;window.__g=()=>({te,slip,bite,hooked,snag,score,left,kind,set:(a)=>{if('left'in a)left=a.left;if('kind'in a){kind=a.kind;land=a.land}}});window.__s=sim;window.__S=S;
+}</script></body></html>

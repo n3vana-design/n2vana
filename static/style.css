@@ -3643,6 +3643,10 @@ a.chip:hover {
     white-space: nowrap;
   }
 
+  .hero-actions-sub .btn-gold.hero-rig {
+    grid-column: 1 / -1;
+  }
+
   .issue-inner {
     padding-top: 12px;
     padding-bottom: 14px;

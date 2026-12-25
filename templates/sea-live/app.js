@@ -443,6 +443,21 @@
   var FLOW_NONE_GENERIC = '조류 관측소 미제공 · 이 권역은 오늘 조류 유속·유향 자료가 없어 [빈칸]으로 표시합니다. 물때와 간조·만조 시각만 보여 줍니다.';
   function stationName(s) { return String(s || '').replace(/\s*\([^)]*\)\s*$/, '').trim(); }
   function stationCode(s) { return String(s || '').replace(/\s*\(([^)]*)\)\s*$/, ' $1').trim(); }
+  /* 채비 시뮬레이터로 지금 화면 값을 넘깁니다. 받은 값만 싣고, 없는 값은 빼서 시뮬레이터가 '자료 없음'으로 보여 주게 합니다. */
+  var simLv = null;
+  function simLink(r, f) {
+    var a = $('simgo'), q = ['sea', r.id], say = [r.short ? r.short.split('·')[0] : ''], P = function (k, v, d) { v = num(v); if (v !== null && v >= 0) { q.push(k + Math.round(v * d)); } };
+    a.hidden = mode === 'hae';
+    P('h', r.wave_m, 10); P('w', r.wind_ms, 10); P('a', r.wind_deg, 1);
+    if (f && num(f.kn) !== null && num(f.deg) !== null) { P('k', f.kn, 10); P('b', f.deg, 1); q.push('s' + seg4); say.push(['들물1', '썰물1', '들물2', '썰물2'][seg4]); }
+    if (r.tide_name === '조금') { q.push('m0'); } else if (r.tide_name === '무시') { q.push('m16'); } else { P('m', r.tide_no, 1); }
+    if (simLv !== null) { q.push('v' + simLv); }
+    if (r.time) { q.push('t' + String(r.time).replace(/\D/g, '').slice(0, 12)); }
+    if (num(r.wave_m) !== null) { say.push('파고 ' + num(r.wave_m).toFixed(1) + 'm'); }
+    if (num(r.wind_ms) !== null) { say.push('바람 ' + num(r.wind_ms).toFixed(1) + 'm/s'); }
+    a.href = 'rig-sim.html#' + q.join('-'); $('simgo-t').textContent = say.filter(Boolean).join(' · ') + ' 그대로';
+  }
+
   function drawTide() {
     var id = here(), r = region(id), tn = num(r.tide_no), nm = r.tide_name || '', sys7 = r.tide_system !== '8물때식', pos, dots = '';
     if (nm === '조금') { pos = 0; } else if (nm === '무시') { pos = 1; } else if (tn !== null && tn % 1 === 0 && tn >= 1 && tn <= (sys7 ? 13 : 14)) { pos = sys7 ? tn + 1 : tn; } else { pos = -1; }
@@ -486,6 +501,7 @@
       ? '자료: 물때·간조·만조는 국립해양조사원 조석예보(' + esc(stationCode(r.tide_station)) + '), 유속·유향·최강유속 시각은 조류예보 최강창낙조 및 전류(' + esc(stationCode(r.flow_station)) + ')' + (hv === null ? '' : ', 실측 표층 흐름은 ' + esc(hf.name || 'HF레이더') + ' 최신 관측') + '입니다.'
       : '자료: 물때·간조·만조는 국립해양조사원 조석예보(' + esc(stationCode(r.tide_station)) + ')입니다. ' + esc(FLOW_NONE[id] || FLOW_NONE_GENERIC);
     press($('tabs'), String(seg4));
+    simLink(r, f);
   }
   $('uwbox').innerHTML = underwater();
   // 화면 밖에서는 멈춰 배터리를 아낍니다
@@ -575,7 +591,7 @@
     else if (best === 1) { head = '무리하지 말 것'; }
     else { head = '오늘은 보류'; }
     var when = !k ? '자료 시각 ' + BLANK : n === 0 ? '오늘 ' + k.getUTCHours() + '시 자료' + (r.alert === '' || r.alert ? '' : ' · 특보 ' + BLANK + ' 직접 확인') : '아래는 ' + md(k) + ' ' + k.getUTCHours() + '시' + (n > 0 ? '(' + n + '일 전)' : '') + ' 자료로 본 결과입니다';
-    $('verdict').className = 'lv-' + LV[best][0];
+    $('verdict').className = 'lv-' + LV[best][0]; simLv = best;
     $('verdict').innerHTML = '<strong>' + signal(best) + '<span>' + head + '</span></strong><span class="w">' + when + '</span>';
     var dg = num(r.wind_deg);
     $('bigt').innerHTML = bigTherm(t);

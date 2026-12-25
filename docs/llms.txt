@@ -12,6 +12,7 @@
 
 ## 주요 섹션
 - [실시간 바다 상황](https://www.n2vana.com/sea-live.html): 윈디 바람·파고·너울·수온 지도와 4권역 표층수온, 공식 교차검증 링크
+- [낚시 게임 · 채비 시뮬레이터](https://www.n2vana.com/rig-sim.html): 주꾸미·갑오징어 선상 채비 시뮬레이터. 수심·바람·파도·조류·봉돌에 따라 줄이 뻗는 모양과 바닥 찍힘을 계산하고, 5분 출조 미니게임으로 기록을 겨룹니다
 - [조행기](https://www.n2vana.com/category/trips.html): 무늬오징어·피문어·갑오징어 조행기. 직접 다녀온 바다의 조과와 현장 이야기를 담습니다. (글 8편)
 - [채비·노하우](https://www.n2vana.com/category/tackle.html): 드랙 세팅과 채비, 장비 관리, 현장에서 통한 공략법을 정리합니다. (글 13편)
 - [장비 리뷰](https://www.n2vana.com/category/gear.html): 로드·릴·합사·에기. 직접 써보고 남기는 장비 이야기. (글 6편)
