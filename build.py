@@ -1180,6 +1180,105 @@ def page_shell(
 # 홈
 # ---------------------------------------------------------------------------
 HOME_HERO_OVERLINE = "CEPHALOPOD FIELD ARCHIVE · EST. 2026"
+HERO_SEA_REGIONS = (("west", "서해"), ("east", "동해"), ("south", "남해"), ("jeju", "제주"))
+
+
+def _hero_num(v) -> float | None:
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return None
+    return float(v) if v == v else None
+
+
+def _hero_tide_label(r: dict) -> str:
+    lab = r.get("tide_label") or r.get("tide_name")
+    if lab:
+        return str(lab)
+    n = _hero_num(r.get("tide_no"))
+    return f"{int(n)}물" if n is not None else ""
+
+
+def _hero_signal(r: dict) -> tuple[str, str]:
+    """메인 요약 카드의 대표 신호등. sea-live 신호등과 같은 기준(파고·바람)으로 굵게 나눕니다."""
+    h, w = _hero_num(r.get("wave_m")), _hero_num(r.get("wind_ms"))
+    if r.get("alert"):
+        return "0", "특보 발효"
+    if h is None and w is None:
+        return "na", "자료 없음"
+    if (h is not None and h >= 1.5) or (w is not None and w >= 8):
+        return "0", "출조 보류"
+    if (h is not None and h > 1) or (w is not None and w > 5):
+        return "1", "출조 보통"
+    if h is None or w is None:
+        return "na", "자료 없음"
+    return "2", "출조 좋음"
+
+
+def _hero_stamp(updated_at: str) -> str:
+    m = re.match(r"\d{4}-(\d{2})-(\d{2})T(\d{2}):(\d{2})", str(updated_at or ""))
+    return f"{m.group(1)}.{m.group(2)} {m.group(3)}:{m.group(4)} 기준" if m else "갱신 시각 확인 중"
+
+
+def _hero_val(v, unit: str) -> str:
+    n = _hero_num(v)
+    return '<span class="blank">[빈칸]</span>' if n is None else f"{n:.1f}<small>{unit}</small>"
+
+
+def hero_sea_card_html(snapshot: dict) -> str:
+    """홈 히어로의 '오늘 바다 상황' 라이브 요약 카드. 우선 서해 값을 빌드 시점 스냅샷으로
+    그려 두고(JS 없이도 보임), static/hero-home.js 가 sea-now.json 을 다시 읽어 4권역을 갈아 끼웁니다."""
+    regions = [r for r in (snapshot.get("regions") or []) if isinstance(r, dict)]
+    r = next((x for x in regions if x.get("id") == "west"), {})
+    lv, badge = _hero_signal(r)
+    tide = esc(_hero_tide_label(r)) or '<span class="blank">[빈칸]</span>'
+    lows = [str(x) for x in (r.get("low_tide") or []) if x]
+    low = esc(" · ".join(lows)) if lows else '<span class="blank">[빈칸]</span>'
+    tabs = "".join(
+        f'<button type="button" data-r="{rid}" aria-pressed="{"true" if rid == "west" else "false"}">{label}</button>'
+        for rid, label in HERO_SEA_REGIONS
+    )
+    return f'''      <aside class="hero-sea" id="hero-sea" aria-label="오늘 바다 상황 실시간 요약">
+        <div class="hs-top">
+          <p class="hs-kicker"><span class="hs-live" aria-hidden="true"></span>오늘 바다 상황</p>
+          <div class="hs-tabs" id="hs-tabs" role="group" aria-label="권역 선택">{tabs}</div>
+        </div>
+        <div class="hs-head">
+          <strong class="hs-name" id="hs-name">{esc(str(r.get("name") or "서해·인천/영종"))}</strong>
+          <span class="hs-badge hs-lv-{lv}" id="hs-badge">{esc(badge)}</span>
+        </div>
+        <dl class="hs-grid">
+          <div><dt>물때</dt><dd id="hs-tide">{tide}</dd></div>
+          <div><dt>수온</dt><dd id="hs-sst">{_hero_val(r.get("sst_c"), "℃")}</dd></div>
+          <div><dt>파고</dt><dd id="hs-wave">{_hero_val(r.get("wave_m"), "m")}</dd></div>
+          <div><dt>바람</dt><dd id="hs-wind">{_hero_val(r.get("wind_ms"), "m/s")}</dd></div>
+        </dl>
+        <p class="hs-sub"><span>간조 <b id="hs-low">{low}</b></span><span id="hs-winddir">풍향 {esc(str(r.get("wind_dir") or ""))}</span></p>
+        <div class="hs-foot">
+          <a class="hs-cta" id="hs-cta" href="sea-live.html?r=west"><span class="hs-cta-dot" aria-hidden="true"></span>오늘 바다 상황 자세히 보기 <span aria-hidden="true">→</span></a>
+          <div class="hs-meta">
+            <p class="hs-stamp" id="hs-stamp">{esc(_hero_stamp(snapshot.get("updated_at", "")))} · Open-Meteo · 해양조사원</p>
+            <button type="button" class="hs-install" id="hs-install" hidden><span aria-hidden="true">☆</span> 홈 화면에 추가</button>
+          </div>
+        </div>
+      </aside>'''
+
+
+def hero_install_dialog_html() -> str:
+    """iOS 사파리처럼 자동 설치 프롬프트가 없는 환경에서 '홈 화면에 추가' 안내를 띄우는 바텀시트."""
+    return '''  <dialog class="install-sheet" id="install-sheet" aria-labelledby="install-title">
+    <div class="is-head">
+      <div>
+        <p class="is-eyebrow">MWORADO · 뭐라도 바다</p>
+        <h2 id="install-title">홈 화면에 추가</h2>
+      </div>
+      <button type="button" class="is-close" id="install-close" aria-label="닫기">×</button>
+    </div>
+    <ol class="is-steps" id="install-steps">
+      <li><span class="is-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></span><span><b>아래 공유(↑) 버튼</b>을 누르고<small>사파리 하단 가운데의 공유 버튼</small></span></li>
+      <li><span class="is-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/><rect x="4" y="4" width="16" height="16" rx="3.5"/></svg></span><span><b>홈 화면에 추가</b>를 누르면 끝<small>목록을 내려 '홈 화면에 추가' 선택</small></span></li>
+    </ol>
+    <p class="is-note">데스크톱에서는 <kbd>Ctrl</kbd>+<kbd>D</kbd> / <kbd>⌘</kbd>+<kbd>D</kbd></p>
+    <button type="button" class="is-ok" id="install-ok">닫기</button>
+  </dialog>'''
 
 
 def home_hero_html(posts: list[dict]) -> str:
@@ -1192,14 +1291,18 @@ def home_hero_html(posts: list[dict]) -> str:
             f'      <img src="{esc(img)}" alt="" width="966" height="688" fetchpriority="high" decoding="async">\n'
             '    </div>\n'
         )
-    return f"""  <section class="home-hero">
+    snapshot = load_sea_now()
+    sea_card = hero_sea_card_html(snapshot)
+    sea_json = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f"""  <section class="home-hero has-sea">
 {media}    <div class="hero-veil" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <p class="hero-eyebrow">{HOME_HERO_OVERLINE}</p>
       <h1 class="hero-title">{esc(CONFIG['name'])}</h1>
       <p class="hero-sub">{esc(CONFIG['subtitle'])}</p>
+{sea_card}
       <div class="hero-actions">
-        <a class="btn-gold btn-sea" href="sea-live.html"><span class="btn-sea-dot" aria-hidden="true"></span>오늘 바다 상황</a>
+        <a class="btn-gold btn-sea" id="hero-sea-btn" href="sea-live.html"><span class="btn-sea-dot" aria-hidden="true"></span>오늘 바다 상황</a>
         <div class="hero-actions-sub">
           <a class="btn-gold is-line" href="#latest">최신 조행기 보기</a>
           <a class="btn-gold is-line" href="category/gear.html">장비 아카이브</a>
@@ -1207,7 +1310,10 @@ def home_hero_html(posts: list[dict]) -> str:
       </div>
     </div>
     <p class="hero-side" aria-hidden="true">Vol. 01 — 2026</p>
-  </section>"""
+  </section>
+{hero_install_dialog_html()}
+  <script type="application/json" id="hero-sea-data">{sea_json}</script>
+  <script src="static/hero-home.js" defer></script>"""
 
 
 def archive_bar_html(posts: list[dict], rel: str) -> str:
@@ -2114,6 +2220,7 @@ def verify_output() -> tuple[int, list[str]]:
         "robots.txt", "ads.txt", "llms.txt", "sitemap.xml", "feed.xml", "rss.xml",
         "search.html", "search-index.json",
         "static/style.css",
+        "static/hero-home.js", "static/manifest.webmanifest", "static/icon-192.png",
         "static/og/default.png", "static/icon-512.png",
         "favicon.ico", "favicon.svg", "apple-touch-icon.png",
         "category/trips.html", "category/tackle.html", "category/gear.html",

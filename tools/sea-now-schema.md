@@ -77,4 +77,6 @@ python3 build.py                  # docs/static/data/sea-now.json 복사 + 페�
 | `regions[].alert` | 발효 중인 기상특보 이름. 확인 결과 없으면 `""` |
 | `regions[].tide_no` / `.tide_name` | 물때 숫자 1~13 / 조금인 날만 `"조금"` |
 | `regions[].low_tide` | 간조 시각 배열 `["HH:MM", …]` |
-| `regions[].tide_flows` | 서해만. 들물1·썰물1·들물2·썰물2 순서로 `{ "kn", "deg", "peak" }` |
+| `regions[].tide_flows` | 서해·남해·제주(조류예보 지점이 있는 권역). 들물1·썰물1·들물2·썰물2 순서로 `{ "kn", "deg", "peak" }`. 동해(강릉)는 국립해양조사원 조류예보 지점이 없어 넣지 않는다 |
+| `regions[].flow_station` | 조류예보 지점명 (예: `인천대교 (16LTC01)`, `비진도남측 (16LTC10)`, `제주항 (02JJ-1)`) |
+| `regions[].obs_flow` | 서해(west)만. 인천항 HF레이더 실측 최신 관측 |

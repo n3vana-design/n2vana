@@ -44,7 +44,7 @@
       "tide_label": "8물",          # 화면에 그대로 쓰는 이름
       "low_tide": ["11:33"],        # 오늘 간조 시각 (1분 조위 시계열에서 찾음)
       "high_tide": ["05:18", "17:54"],
-      "tide_flows": [               # 서해(west)만. [들물1, 썰물1, 들물2, 썰물2]
+      "tide_flows": [               # 조류예보 지점이 있는 권역(west·south·jeju). [들물1, 썰물1, 들물2, 썰물2]
         { "kn": 1.4, "deg": 41.8, "peak": "01:53" }, null, null, null
       ],
       "flow_station": "인천대교 (16LTC01)",
@@ -96,7 +96,15 @@ TIDE_POINTS = {
 TIDE_SYSTEM = {"west": "7물때식", "east": "8물때식", "south": "8물때식", "jeju": "8물때식"}
 TIDE_7 = ["7물", "8물", "9물", "10물", "11물", "12물", "13물", "조금", "무시", "1물", "2물", "3물", "4물", "5물", "6물"]
 TIDE_8 = ["8물", "9물", "10물", "11물", "12물", "13물", "14물", "조금", "1물", "2물", "3물", "4물", "5물", "6물", "7물"]
-FLOW_POINT = {"obs_code": "16LTC01", "name": "인천대교"}
+# 조류예보 최강창낙조 및 전류(crntFcstFldEbb) 예보지점.
+# 국립해양조사원 오픈API 활용가이드(data.go.kr 15156025)의 예보지점 목록에서 권역 대표 좌표에
+# 가장 가까운 곳을 골랐다. 동해(강릉) 연안은 이 서비스의 예보지점이 없다(가장 북쪽이 울산신항·해운대).
+# → east 는 일부러 비워 두고, 화면은 '조류 관측소 미제공'으로 [빈칸]을 보여 준다.
+FLOW_POINTS = {
+    "west": {"obs_code": "16LTC01", "name": "인천대교"},
+    "south": {"obs_code": "16LTC10", "name": "비진도남측"},
+    "jeju": {"obs_code": "02JJ-1", "name": "제주항"},
+}
 HF_POINT = {"obs_code": "HF_0069", "name": "인천항 HF레이더", "ref_lat": 37.3979, "ref_lon": 126.5486}
 CM_PER_KNOT = 51.444  # 1노트 = 51.444 cm/s
 TIDE_KEYS = ("tide_station", "tide_date", "tide_system", "lunar_day", "tide_no", "tide_name", "tide_label",
@@ -535,13 +543,13 @@ def fetch_obs_flow(point: dict, key: str) -> dict | None:
 
 
 def collect_tides(now: dt.datetime, key: str) -> dict[str, dict]:
-    """4권역 조석(물때·간조·고조)과 서해 조류·실측 유속을 모아 region id 별 dict 로 돌려준다.
-    권역 하나가 실패해도 나머지는 채운다."""
+    """4권역 조석(물때·간조·고조)과 조류예보 지점이 있는 권역의 조류·서해 실측 유속을
+    모아 region id 별 dict 로 돌려준다. 권역 하나가 실패해도 나머지는 채운다."""
     today = now.date()
     iso = today.isoformat()
     compact = today.strftime("%Y%m%d")
     out: dict[str, dict] = {}
-    series_w: list[tuple[str, float]] = []
+    series_by_region: dict[str, list[tuple[str, float]]] = {}
     for region in REGIONS:
         rid = region["id"]
         pt = TIDE_POINTS[rid]
@@ -554,25 +562,32 @@ def collect_tides(now: dt.datetime, key: str) -> dict[str, dict]:
         }
         try:
             series = fetch_tide_series(pt["obs_code"], compact, key)
-            if rid == "west":
-                series_w = series
+            series_by_region[rid] = series
             ext = find_extrema(series)
             info["low_tide"] = [e["time"] for e in ext if e["type"] == "저"]
             info["high_tide"] = [e["time"] for e in ext if e["type"] == "고"]
         except Exception as exc:  # noqa: BLE001
             print(f"[warn] tide {rid}: {exc}", file=sys.stderr)
         out[rid] = info
-    try:
-        ebb_items = fetch_ebb_day(FLOW_POINT["obs_code"], iso, key)
-        if ebb_items and series_w:
-            flows = build_tide_flows(ebb_items, series_w)
+    # 조류예보 지점이 있는 권역만 최강창낙조 및 전류를 받아 들물·썰물 자리에 넣는다
+    for rid, point in FLOW_POINTS.items():
+        series = series_by_region.get(rid) or []
+        if not series:
+            print(f"[warn] flow {rid}: 조위 시계열이 없어 들물·썰물을 가르지 못해 건너뜁니다", file=sys.stderr)
+            continue
+        try:
+            ebb_items = fetch_ebb_day(point["obs_code"], iso, key)
+            if not ebb_items:
+                print(f"[warn] flow {rid}: 오늘 최강창낙조 자료 없음 ({point['obs_code']})", file=sys.stderr)
+                continue
+            flows = build_tide_flows(ebb_items, series)
             if flows:
-                out["west"]["tide_flows"] = flows
-                out["west"]["flow_station"] = f"{FLOW_POINT['name']} ({FLOW_POINT['obs_code']})"
-        elif not ebb_items:
-            print("[warn] flow: 오늘 최강창낙조 자료 없음", file=sys.stderr)
-    except Exception as exc:  # noqa: BLE001
-        print(f"[warn] flow: {exc}", file=sys.stderr)
+                out[rid]["tide_flows"] = flows
+                out[rid]["flow_station"] = f"{point['name']} ({point['obs_code']})"
+            else:
+                print(f"[warn] flow {rid}: 최강유속 자료에서 들물·썰물 구간을 찾지 못했습니다", file=sys.stderr)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[warn] flow {rid}: {exc}", file=sys.stderr)
     try:
         obs = fetch_obs_flow(HF_POINT, key)
         if obs:
