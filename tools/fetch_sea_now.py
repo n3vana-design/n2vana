@@ -1,22 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""실시간 바다 상황(sea-live.html) 상단 수온 카드용 데이터 수집 스크립트.
+"""실시간 바다 상황(sea-live.html) 데이터 수집 스크립트.
 
-API 키 없이 Open-Meteo 공개 API(무료·비상업/비키)로 4권역의 표층수온·파고·바람을
-받아서 static/data/sea-now.json 을 다시 씁니다. 표준 라이브러리만 사용합니다.
+■ 수온·파고·바람: 환경변수 없이 Open-Meteo 공개 API(무료·비상업/비키)로 4권역의
+  표층수온·파고·바람을 받아 옵니다.
+■ 조석·조류: 환경변수 DATA_GO_KR_KEY(공공데이터포털 일반 인증키)가 있을 때만
+  국립해양조사원 오픈API에서 조석예보(시계열)·조류예보 최강창낙조 및 전류·
+  해수유동 관측소 실측 유향·유속을 받아 옵니다. 키가 없으면 조석·조류 항목은
+  비워 두거나(같은 날 기존 값이 있으면 그대로 유지) 페이지가 [빈칸]으로 보입니다.
 
-    python3 tools/fetch_sea_now.py
-    python3 build.py   # JSON → docs/static/data/sea-now.json 으로 복사되고 카드 초기값에 반영
+    DATA_GO_KR_KEY=... python3 tools/fetch_sea_now.py
+    python3 build.py   # JSON → docs/static/data/sea-now.json 으로 복사되고 초기값에 반영
 
 ■ static/data/sea-now.json 스키마 (schema_version 1)
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T23:25:00+09:00",   # 이 JSON 을 만든 시각 (ISO 8601, +09:00)
+  "updated_at": "2026-12-25T18:40:00+09:00",   # 이 JSON 을 만든 시각 (ISO 8601, +09:00)
   "source": {
     "name": "Open-Meteo 해양·기상 모델",
     "sst_note": "표층수온·파고: Open-Meteo Marine API (모델 예측값, 관측소 실측 아님)",
     "wind_note": "바람: Open-Meteo Forecast API (10m 풍속)",
-    "docs": "https://open-meteo.com/en/docs/marine-weather-api"
+    "docs": "https://open-meteo.com/en/docs/marine-weather-api",
+    "tide_note": "조석·조류: 국립해양조사원 오픈API(공공데이터포털) 예보",
+    "tide_docs": "https://www.data.go.kr/data/15156022/openapi.do"
   },
   "regions": [
     {
@@ -25,30 +31,41 @@ API 키 없이 Open-Meteo 공개 API(무료·비상업/비키)로 4권역의 표
       "short": "서해·영종",           # Windy 지역 버튼·좁은 화면용
       "label_en": "WEST",
       "lat": 37.45, "lon": 126.45,  # 대표 좌표 (Open-Meteo 가 격자에 맞춰 스냅한 값)
-      "sst_c": 6.7,                 # 표층수온 ℃ (해당 정시)
-      "wave_m": 0.2,                # 유의파고 m
-      "wind_ms": 5.6,               # 10m 풍속 m/s
-      "wind_deg": 194,              # 풍향 도 (0=북, 90=동)
-      "wind_dir": "남풍",
-      "time": "2026-12-22T23:00+09:00", # 수온·파고 기준 시각
-      "daily": [                        # 오늘부터 16일. 수온·파고는 8일까지, 그 뒤와 빈 값은 null
-        { "date": "2026-12-22", "sst_c": 6.8, "wave_max_m": 0.4, "wind_max_ms": 6.1 }
+      "sst_c": 6.7, "wave_m": 0.2, "wind_ms": 5.6, "wind_deg": 194, "wind_dir": "남풍",
+      "time": "2026-12-25T18:00+09:00",
+      "daily": [...], "sst_history": [...],
+      # ── 조석·조류 (DATA_GO_KR_KEY 있을 때만. 없으면 null/빈 배열) ──
+      "tide_station": "소무의도 (DT_0093)",
+      "tide_date": "2026-12-25",
+      "tide_system": "7물때식",     # west=서해 7물때식, east/south/jeju=8물때식
+      "lunar_day": 17,              # 음력 날짜
+      "tide_no": 8,                 # 물때 숫자(1~13 또는 1~14). 조금·무시는 null
+      "tide_name": "",              # "조금" | "무시" | ""
+      "tide_label": "8물",          # 화면에 그대로 쓰는 이름
+      "low_tide": ["11:33"],        # 오늘 간조 시각 (1분 조위 시계열에서 찾음)
+      "high_tide": ["05:18", "17:54"],
+      "tide_flows": [               # 서해(west)만. [들물1, 썰물1, 들물2, 썰물2]
+        { "kn": 1.4, "deg": 41.8, "peak": "01:53" }, null, null, null
       ],
-      "sst_history": [                  # 그제·어제·오늘 하루 평균 수온
-        { "date": "2026-12-20", "sst_c": 7.0 }
-      ]                                 # daily 의 sst_c 도 하루 평균, wave_max_m·wind_max_ms 하루 최대
+      "flow_station": "인천대교 (16LTC01)",
+      "obs_flow": {                 # 서해(west)만. HF레이더 실측(최신 관측 시각)
+        "name": "인천항 HF레이더", "time": "16:00", "dir_deg": 81.4, "speed_kn": 1.2,
+        "lat": 37.386, "lon": 126.537
+      }
     }
   ]
 }
 
 값이 없거나 API 호출이 실패하면 해당 값을 null 로 두고, 페이지는 숫자 대신
-"실시간 수온 확인 ↗" 링크만 보여 주도록 설계되어 있습니다(가짜 숫자 금지).
+[빈칸]을 보여 줍니다(가짜 숫자 금지).
 """
 
 from __future__ import annotations
 
 import datetime as dt
 import json
+import math
+import os
 import sys
 import time
 import urllib.parse
@@ -63,6 +80,24 @@ TIMEOUT = 30
 HISTORY_DAYS = 2  # 최근 3일 수온 차트용: 그제·어제
 MARINE_DAYS = 8   # 수온·파고: Open-Meteo Marine API 의 최대 일수
 WIND_DAYS = 16    # 바람: Open-Meteo Forecast API 의 최대 일수
+
+# 조석·조류: 공공데이터포털 국립해양조사원 오픈API (자료 출처 표시: 공공누리 제1유형)
+TIDE_API = "https://apis.data.go.kr/1192136"
+TIDE_POINTS = {
+    "west": {"obs_code": "DT_0093", "name": "소무의도"},
+    "east": {"obs_code": "SO_0733", "name": "강릉항"},
+    "south": {"obs_code": "DT_0014", "name": "통영"},
+    "jeju": {"obs_code": "DT_0004", "name": "제주"},
+}
+# 서해 물때·조류: 서해안은 7물때식(조금 다음 날 '무시'), 동해·남해·제주는 8물때식
+TIDE_SYSTEM = {"west": "7물때식", "east": "8물때식", "south": "8물때식", "jeju": "8물때식"}
+TIDE_7 = ["7물", "8물", "9물", "10물", "11물", "12물", "13물", "조금", "무시", "1물", "2물", "3물", "4물", "5물", "6물"]
+TIDE_8 = ["8물", "9물", "10물", "11물", "12물", "13물", "14물", "조금", "1물", "2물", "3물", "4물", "5물", "6물", "7물"]
+FLOW_POINT = {"obs_code": "16LTC01", "name": "인천대교"}
+HF_POINT = {"obs_code": "HF_0069", "name": "인천항 HF레이더", "ref_lat": 37.3979, "ref_lon": 126.5486}
+CM_PER_KNOT = 51.444  # 1노트 = 51.444 cm/s
+TIDE_KEYS = ("tide_station", "tide_date", "tide_system", "lunar_day", "tide_no", "tide_name", "tide_label",
+             "low_tide", "high_tide", "tide_flows", "flow_station", "obs_flow")
 
 REGIONS = [
     {"id": "west", "name": "서해·인천/영종", "short": "서해·영종", "label_en": "WEST", "lat": 37.45, "lon": 126.45},
@@ -196,12 +231,368 @@ def fetch_region(region: dict, now: dt.datetime) -> dict:
     return out
 
 
+# ─────────────────────────── 조석·조류 (국립해양조사원) ───────────────────────────
+
+def tide_get(service: str, op: str, params: dict, key: str) -> tuple[list[dict], int]:
+    """국립해양조사원 오픈API 한 페이지. (items, totalCount) 를 돌려준다. 일시적인 504 는 다시 시도."""
+    q = dict(params)
+    q.update({"serviceKey": key, "type": "json"})
+    url = f"{TIDE_API}/{service}/{op}?" + urllib.parse.urlencode(q)
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (n2vana sea-live fetch)"})
+    last: Exception | None = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as res:
+                data = json.loads(res.read().decode("utf-8"))
+            break
+        except Exception as exc:  # noqa: BLE001 — 504 Gateway Timeout 등은 잠시 뒤 다시
+            last = exc
+            if attempt == 3:
+                raise
+            time.sleep(2 + 3 * attempt)
+    else:  # pragma: no cover
+        raise RuntimeError(f"tide api failed: {last}")
+    head = data.get("header") or {}
+    code = head.get("resultCode")
+    if code != "00":
+        if code == "03":  # NODATA
+            return [], 0
+        raise RuntimeError(f"{service}: {code} {head.get('resultMsg')}")
+    body = data.get("body") or {}
+    items = (body.get("items") or {}).get("item", [])
+    if isinstance(items, dict):
+        items = [items]
+    try:
+        total = int(body.get("totalCount") or len(items))
+    except (TypeError, ValueError):
+        total = len(items)
+    return items or [], total
+
+
+def fetch_tide_series(obs_code: str, date_compact: str, key: str) -> list[tuple[str, float]]:
+    """하루 1분 간격 조위(cm) 시계열 → [(HH:MM, cm), …]. 최대 1440행이라 300행씩 나눠 받는다."""
+    iso = f"{date_compact[:4]}-{date_compact[4:6]}-{date_compact[6:]}"
+    rows: list[dict] = []
+    total = None
+    for page in range(1, 8):
+        items, total = tide_get("tideFcstTime", "GetTideFcstTimeApiService", {
+            "obsCode": obs_code, "reqDate": date_compact, "min": 1,
+            "numOfRows": 300, "pageNo": page, "include": "predcDt,tdlvHgt",
+        }, key)
+        rows.extend(items)
+        if total is not None and len(rows) >= total:
+            break
+        if not items:
+            break
+    out: list[tuple[str, float]] = []
+    for r in rows:
+        t = str(r.get("predcDt") or "")
+        if not t.startswith(iso):
+            continue
+        try:
+            v = float(r.get("tdlvHgt"))
+        except (TypeError, ValueError):
+            continue
+        out.append((t[11:16], v))
+    out.sort()
+    return out
+
+
+def find_extrema(series: list[tuple[str, float]], window: int = 60, prominence: float = 6.0,
+                 smooth: int = 15) -> list[dict]:
+    """조위 시계열에서 고조·저조를 찾는다.
+
+    동해처럼 조차가 작은 지점은 1분 값이 0.01cm 단위로 계단처럼 끊겨 있어서
+    ±15분 이동평균으로 누른 뒤 ±60분 구간의 최소·최대만 후보로 삼고,
+    앞 극값과의 차이(prominence, cm)가 작은 후보는 버린다. 양 끝(00:00·23:59)은 제외.
+    """
+    n = len(series)
+    if n < 3:
+        return []
+    v = [p[1] for p in series]
+    sm: list[float] = []
+    for i in range(n):
+        a = max(0, i - smooth)
+        b = min(n, i + smooth + 1)
+        sm.append(sum(v[a:b]) / (b - a))
+    cand: list[tuple[int, str]] = []
+    for i in range(1, n - 1):
+        a = max(0, i - window)
+        b = min(n, i + window + 1)
+        seg = sm[a:b]
+        if sm[i] <= min(seg) + 1e-9:
+            cand.append((i, "저"))
+        elif sm[i] >= max(seg) - 1e-9:
+            cand.append((i, "고"))
+    merged: list[tuple[int, str]] = []
+    for i, t in cand:
+        if merged and merged[-1][1] == t:
+            pi = merged[-1][0]
+            if (t == "저" and sm[i] < sm[pi]) or (t == "고" and sm[i] > sm[pi]):
+                merged[-1] = (i, t)
+        else:
+            merged.append((i, t))
+    res: list[tuple[int, str]] = []
+    for i, t in merged:
+        if res and res[-1][1] == t:
+            continue
+        if res:
+            j, pt = res[-1]
+            if pt == "저" and sm[i] - sm[j] < prominence:
+                continue
+            if pt == "고" and sm[j] - sm[i] < prominence:
+                continue
+        res.append((i, t))
+    return [{"type": t, "time": series[i][0], "cm": round(series[i][1], 1)} for i, t in res]
+
+
+def _new_moon_jde(k: int) -> float:
+    """Meeus 『Astronomical Algorithms』 49장 삭(신월) 시각(JDE). 1900~2100년대에 1분 안팎 정확."""
+    T = k / 1236.85
+    jde = (2451550.09766 + 29.530588861 * k + 0.00015437 * T ** 2 - 0.000000150 * T ** 3
+           + 0.00000000073 * T ** 4)
+    E = 1 - 0.002516 * T - 0.0000074 * T ** 2
+    M = math.radians((2.5534 + 29.10535670 * k - 0.0000014 * T ** 2 - 0.00000011 * T ** 3) % 360)
+    Mp = math.radians((201.5643 + 385.81693528 * k + 0.0107582 * T ** 2 + 0.00001238 * T ** 3
+                       - 0.000000058 * T ** 4) % 360)
+    F = math.radians((160.7108 + 390.67050284 * k - 0.0016118 * T ** 2 - 0.00000227 * T ** 3
+                      + 0.000000011 * T ** 4) % 360)
+    Om = math.radians((124.7746 - 1.56375588 * k + 0.0020672 * T ** 2 + 0.00000215 * T ** 3) % 360)
+    c = (-0.40720 * math.sin(Mp) + 0.17241 * E * math.sin(M) + 0.01608 * math.sin(2 * Mp)
+         + 0.01039 * math.sin(2 * F) + 0.00739 * E * math.sin(Mp - M) - 0.00514 * E * math.sin(Mp + M)
+         + 0.00208 * E * E * math.sin(2 * M) - 0.00111 * math.sin(Mp - 2 * F) - 0.00057 * math.sin(Mp + 2 * F)
+         + 0.00056 * E * math.sin(2 * Mp + M) - 0.00042 * math.sin(3 * Mp) + 0.00042 * E * math.sin(M + 2 * F)
+         + 0.00038 * E * math.sin(M - 2 * F) - 0.00024 * E * math.sin(2 * Mp - M) - 0.00017 * math.sin(Om)
+         - 0.00007 * math.sin(Mp + 2 * M) + 0.00004 * math.sin(2 * Mp - 2 * F) + 0.00004 * math.sin(3 * M)
+         + 0.00003 * math.sin(Mp + M - 2 * F) + 0.00003 * math.sin(2 * Mp + 2 * F)
+         - 0.00003 * math.sin(Mp + M + 2 * F) + 0.00003 * math.sin(Mp - M + 2 * F)
+         - 0.00002 * math.sin(Mp - M - 2 * F) - 0.00002 * math.sin(3 * Mp + M) + 0.00002 * math.sin(4 * Mp))
+    return jde + c
+
+
+def new_moon_kst_date(k: int) -> dt.date:
+    """삭이 드는 한국 날짜. 그날을 음력 1일로 센다."""
+    jd_utc = _new_moon_jde(k) - 69.184 / 86400.0  # TT → UT (ΔT 2026년 무렵 ≈ 69초)
+    ts = (jd_utc - 2440587.5) * 86400.0
+    return (dt.datetime.fromtimestamp(ts, tz=dt.timezone.utc) + dt.timedelta(hours=9)).date()
+
+
+def lunar_day(day: dt.date) -> int:
+    """양력 날짜 → 음력 날짜(1~30). 음력 달 길이는 삭(신월) 사이 날짜 차이로 정한다."""
+    k0 = int((day.year + (day.month - 0.5) / 12 - 2000) * 12.3685) - 2
+    last: dt.date | None = None
+    for k in range(k0, k0 + 7):
+        nm = new_moon_kst_date(k)
+        if nm <= day:
+            last = nm
+        else:
+            break
+    if last is None:
+        raise RuntimeError("new moon not found")
+    return (day - last).days + 1
+
+
+def tide_day(day: dt.date, system: str) -> dict:
+    """음력 날짜로 물때를 정한다.
+    서해 7물때식: 음력 8·23일 조금, 9·24일 무시, 10·25일부터 1물 … 7·22일 13물.
+    동해·남해·제주 8물때식: 음력 8·23일 조금, 9·24일부터 1물 … 7·22일 14물."""
+    ld = lunar_day(day)
+    label = (TIDE_7 if system == "7물때식" else TIDE_8)[(ld - 1) % 15]
+    if label in ("조금", "무시"):
+        return {"lunar_day": ld, "tide_no": None, "tide_name": label, "tide_label": label}
+    return {"lunar_day": ld, "tide_no": int(label.replace("물", "")), "tide_name": "", "tide_label": label}
+
+
+def _ebb_page(obs_code: str, page: int, key: str) -> tuple[list[dict], int]:
+    return tide_get("crntFcstFldEbb", "GetCrntFcstFldEbbApiService", {
+        "obsCode": obs_code, "numOfRows": 300, "pageNo": page,
+    }, key)
+
+
+def fetch_ebb_day(obs_code: str, iso: str, key: str) -> list[dict]:
+    """조류예보 최강창낙조 및 전류에서 특정 날짜의 항목만 꺼낸다.
+    응답이 날짜순으로 수천 건이라 페이지를 이분 탐색해 그날이 있는 쪽을 찾는다."""
+    items, total = _ebb_page(obs_code, 1, key)
+    if not items:
+        return []
+    pages = max(1, math.ceil(total / 300))
+    lo, hi = 1, pages
+    hit: tuple[int, list[dict]] | None = None
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        its = items if mid == 1 else _ebb_page(obs_code, mid, key)[0]
+        if not its:
+            hi = mid - 1
+            continue
+        a, b = str(its[0].get("predcDt", ""))[:10], str(its[-1].get("predcDt", ""))[:10]
+        if iso < a:
+            hi = mid - 1
+        elif iso > b:
+            lo = mid + 1
+        else:
+            hit = (mid, its)
+            break
+    if not hit:
+        return []
+    pg, its = hit
+    res = [x for x in its if str(x.get("predcDt", ""))[:10] == iso]
+    if pg > 1:
+        res = [x for x in _ebb_page(obs_code, pg - 1, key)[0] if str(x.get("predcDt", ""))[:10] == iso] + res
+    if pg < pages:
+        res += [x for x in _ebb_page(obs_code, pg + 1, key)[0] if str(x.get("predcDt", ""))[:10] == iso]
+    res.sort(key=lambda x: str(x.get("predcDt", "")))
+    return res
+
+
+def build_tide_flows(items: list[dict], series: list[tuple[str, float]]) -> list[dict | None]:
+    """오늘의 최강 유속 항목(창조·낙조)을 [들물1, 썰물1, 들물2, 썰물2] 자리에 넣는다.
+    들어오는지(들물) 빠지는지(썰물)는 같은 날 조위가 오르는 중인지 내리는 중인지로 가른다.
+    유속 0 인 항목(전류 시각)은 최강 유속이 아니므로 뺀다."""
+    vals = {t: v for t, v in series}
+    order = [t for t, _ in series]
+    idx = {t: i for i, t in enumerate(order)}
+
+    def trend(hm: str) -> int:
+        if hm not in idx:
+            return 0
+        i = idx[hm]
+        a = vals[order[max(0, i - 10)]]
+        b = vals[order[min(len(order) - 1, i + 10)]]
+        return 1 if b > a else -1 if b < a else 0
+
+    floods: list[dict] = []
+    ebbs: list[dict] = []
+    for it in items:
+        try:
+            crsp = float(it.get("crsp"))
+            crdir = float(it.get("crdir"))
+        except (TypeError, ValueError):
+            continue
+        if crsp <= 0:
+            continue
+        hm = str(it.get("predcDt", ""))[11:16]
+        entry = {"kn": round(crsp / CM_PER_KNOT, 1), "deg": round(crdir, 1), "peak": hm}
+        tr = trend(hm)
+        if tr > 0:
+            floods.append(entry)
+        elif tr < 0:
+            ebbs.append(entry)
+    slots = [floods[0] if len(floods) > 0 else None, ebbs[0] if len(ebbs) > 0 else None,
+             floods[1] if len(floods) > 1 else None, ebbs[1] if len(ebbs) > 1 else None]
+    return slots if any(slots) else []
+
+
+def fetch_obs_flow(point: dict, key: str) -> dict | None:
+    """해수유동(HF레이더) 관측소 실측 표층 유향·유속. 가장 최근 관측 시각 자료 중
+    기준 좌표(인천대교)와 가장 가까운 격자점 하나를 고른다."""
+    rows: list[dict] = []
+    total = None
+    for page in range(1, 5):
+        items, total = tide_get("hfCurrent", "GetHFCurrentApiService", {
+            "obsCode": point["obs_code"], "numOfRows": 300, "pageNo": page,
+        }, key)
+        rows.extend(items)
+        if total is not None and len(rows) >= total:
+            break
+        if not items:
+            break
+    if not rows:
+        return None
+    latest = max(str(x.get("obsrvnDt", "")) for x in rows)
+    ok = []
+    for x in rows:
+        if str(x.get("obsrvnDt", "")) != latest:
+            continue
+        try:
+            ok.append((float(x["lat"]), float(x["lot"]), float(x["crdir"]), float(x["crsp"])))
+        except (KeyError, TypeError, ValueError):
+            continue
+    if not ok:
+        return None
+    kx = math.cos(math.radians(point["ref_lat"]))
+    lat, lon, deg, spd = min(ok, key=lambda p: (p[0] - point["ref_lat"]) ** 2 + ((p[1] - point["ref_lon"]) * kx) ** 2)
+    return {
+        "name": point["name"], "time": latest[11:16],
+        "dir_deg": round(deg, 1), "speed_kn": round(spd / CM_PER_KNOT, 1),
+        "lat": round(lat, 3), "lon": round(lon, 3),
+    }
+
+
+def collect_tides(now: dt.datetime, key: str) -> dict[str, dict]:
+    """4권역 조석(물때·간조·고조)과 서해 조류·실측 유속을 모아 region id 별 dict 로 돌려준다.
+    권역 하나가 실패해도 나머지는 채운다."""
+    today = now.date()
+    iso = today.isoformat()
+    compact = today.strftime("%Y%m%d")
+    out: dict[str, dict] = {}
+    series_w: list[tuple[str, float]] = []
+    for region in REGIONS:
+        rid = region["id"]
+        pt = TIDE_POINTS[rid]
+        info: dict = {
+            "tide_station": f"{pt['name']} ({pt['obs_code']})",
+            "tide_date": iso,
+            "tide_system": TIDE_SYSTEM[rid],
+            **tide_day(today, TIDE_SYSTEM[rid]),
+            "low_tide": [], "high_tide": [],
+        }
+        try:
+            series = fetch_tide_series(pt["obs_code"], compact, key)
+            if rid == "west":
+                series_w = series
+            ext = find_extrema(series)
+            info["low_tide"] = [e["time"] for e in ext if e["type"] == "저"]
+            info["high_tide"] = [e["time"] for e in ext if e["type"] == "고"]
+        except Exception as exc:  # noqa: BLE001
+            print(f"[warn] tide {rid}: {exc}", file=sys.stderr)
+        out[rid] = info
+    try:
+        ebb_items = fetch_ebb_day(FLOW_POINT["obs_code"], iso, key)
+        if ebb_items and series_w:
+            flows = build_tide_flows(ebb_items, series_w)
+            if flows:
+                out["west"]["tide_flows"] = flows
+                out["west"]["flow_station"] = f"{FLOW_POINT['name']} ({FLOW_POINT['obs_code']})"
+        elif not ebb_items:
+            print("[warn] flow: 오늘 최강창낙조 자료 없음", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[warn] flow: {exc}", file=sys.stderr)
+    try:
+        obs = fetch_obs_flow(HF_POINT, key)
+        if obs:
+            out["west"]["obs_flow"] = obs
+    except Exception as exc:  # noqa: BLE001
+        print(f"[warn] hfCurrent: {exc}", file=sys.stderr)
+    return out
+
+
+def carried_tides(today_iso: str) -> dict[str, dict]:
+    """키가 없을 때: 기존 sea-now.json 에 오늘 날짜 조석 값이 남아 있으면 그대로 이어 쓴다."""
+    out: dict[str, dict] = {}
+    try:
+        prev = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return out
+    for r in prev.get("regions", []) or []:
+        if r.get("tide_date") == today_iso:
+            out[r.get("id", "")] = {k: r.get(k) for k in TIDE_KEYS if k in r}
+    return out
+
+
 def main() -> None:
     now = dt.datetime.now(TZ).replace(microsecond=0)
     regions = [fetch_region(r, now) for r in REGIONS]
     if all(r["sst_c"] is None and r["wave_m"] is None and r["wind_ms"] is None for r in regions):
         # 전부 실패했는데 저장하면 빈 값에 새 시각이 찍힌다. 기존 파일을 그대로 두고 실패로 끝낸다.
         raise SystemExit("[error] 네 권역 값을 하나도 받지 못해 sea-now.json 을 바꾸지 않았습니다.")
+    key = (os.environ.get("DATA_GO_KR_KEY") or "").strip()
+    if key:
+        tides = collect_tides(now, key)
+    else:
+        print("[info] DATA_GO_KR_KEY 없음 → 조석·조류는 건너뛰고(오늘 날짜 기존 값 있으면 유지) 수온·파고·바람만 갱신합니다.", file=sys.stderr)
+        tides = carried_tides(now.date().isoformat())
+    for r in regions:
+        r.update(tides.get(r["id"], {}))
     data = {
         "schema_version": 1,
         "updated_at": now.isoformat(),
@@ -210,6 +601,8 @@ def main() -> None:
             "sst_note": "표층수온·파고: Open-Meteo Marine API (모델 예측값, 관측소 실측 아님)",
             "wind_note": "바람: Open-Meteo Forecast API (10m 풍속)",
             "docs": "https://open-meteo.com/en/docs/marine-weather-api",
+            "tide_note": "조석·조류: 국립해양조사원 오픈API(공공데이터포털) 조석예보(시계열)·조류예보 최강창낙조 및 전류·해수유동 관측소 실측 유향·유속",
+            "tide_docs": "https://www.data.go.kr/data/15156022/openapi.do",
         },
         "regions": regions,
     }
@@ -217,7 +610,8 @@ def main() -> None:
     OUT_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"saved {OUT_PATH.relative_to(ROOT)} · {now.isoformat()}")
     for r in regions:
-        print(f"  {r['id']:5} {r['sst_c']}℃  wave {r['wave_m']}m  wind {r['wind_ms']}m/s {r['wind_dir']}")
+        print(f"  {r['id']:5} {r['sst_c']}℃  wave {r['wave_m']}m  wind {r['wind_ms']}m/s {r['wind_dir']}"
+              f"  | 물때 {r.get('tide_label', '-')} 간조 {r.get('low_tide')}")
 
 
 if __name__ == "__main__":

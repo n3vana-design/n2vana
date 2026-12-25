@@ -6,10 +6,14 @@
        daily        [{ "date": "YYYY-MM-DD", "sst_c": 하루 평균, "wave_max_m": 하루 최대, "wind_max_ms": 하루 최대 }]  오늘부터 16개. 9일째부터는 바람만 있음
        sst_history  [{ "date": "YYYY-MM-DD", "sst_c": 숫자|null }]  오래된 날짜부터 3개
        alert        특보 이름, 발효 중인 특보가 없으면 ""
-       tide_name    "조금" 일 때만 넣음(그 밖에는 tide_no 1~13)
-       tide_flows   서해(west)만. [들물1, 썰물1, 들물2, 썰물2] 순서로 4개
+       tide_name    "조금" 또는 서해 7물때식의 "무시". 그 밖에는 "" 이고 tide_no(서해 1~13, 8물때식 1~14)가 있음
+       tide_label   화면에 쓰는 물때 이름("8물"·"조금"·"무시")
+       tide_system  "7물때식"(서해) | "8물때식"(동해·남해·제주) · lunar_day · tide_date "YYYY-MM-DD"
+       tide_station 조석예보 지점명(예: "소무의도 (DT_0093)")
+       tide_flows   서해(west)만. [들물1, 썰물1, 들물2, 썰물2] 순서로 4개(없는 자리는 null)
                     { "kn": 유속(노트), "deg": 흘러가는 쪽 방위(0 북, 90 동), "peak": "HH:MM" 최강유속 시각 }
-       tide_no      물때 숫자,  low_tide  ["HH:MM", …] */
+       obs_flow     서해(west)만. HF레이더 실측 { "name", "time": "HH:MM", "dir_deg", "speed_kn", "lat", "lon" }
+       tide_no      물때 숫자,  low_tide·high_tide  ["HH:MM", …] 오늘 간조·만조 시각 */
   var SHOW_SAMPLE = false;  // 실제 서비스에서는 샘플 숫자를 보여 주지 않습니다. sst_history 가 없거나 비면 [빈칸]
   var SAMPLE = [{ d: '그제', v: 10.0 }, { d: '어제', v: 9.6 }, { d: '오늘', v: 9.1 }];
   var BLANK = '<span class="blank">[빈칸]</span>';
@@ -423,12 +427,15 @@
       '<path class="sand" d="M0 168V161Q40 155 80 160T170 160 260 160 360 158V168Z"/><g class="dt"><path d="M0 161Q40 155 80 160T170 160 260 160 360 158" fill="none" stroke="#8fdccb" stroke-opacity=".3" stroke-width=".9"/><path d="' + gr + '" stroke="#e8d3a4" stroke-opacity=".6" stroke-width=".9" stroke-linecap="round"/>' + pb + '<rect width="360" height="168" fill="url(#uw-v)"/></g></g></svg><svg viewBox="0 0 360 168"><g class="flip"><g class="dt">' + cs + ri + '</g>' +
       put(288, 147, 'abalone', abal, 8) + put(82, 130, 'conch', conch, -12, '<g class="fx dt"><g class="sp"><path d="M-13-4Q-13-11-7-15M-16-6Q-16-10-13-13M13-6Q12 0 8 4"/></g></g>') + put(110, 124, 'octo', octo, 0, fx(15, 35)) + put(266, 125, 'squid', squid, 0, fx(13, 49)) + '<g class="dt">' + bb + '</g></g></svg></div>';
   }
-  /* 물때 배지와 구간별 조류. 물때로 유속을 추정하지 않습니다. */
+  /* 물때 배지와 구간별 조류. 물때로 유속을 추정하지 않습니다.
+     물때 칸 15개: 서해 7물때식 [조금, 무시, 1물 … 13물], 8물때식 [조금, 1물 … 14물] */
   var FC = ['#58c7e8', '#2fd6b4', '#b7dc5a', '#ffc247', '#ff7a45'], DIR8 = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'], seg4 = 0;
   function drawTide() {
-    var r = region('west'), tn = num(r.tide_no), jo = r.tide_name === '조금', pos = jo ? 0 : tn !== null && tn >= 1 && tn <= 13 && tn % 1 === 0 ? tn : -1, dots = '';
-    for (var i = 0; i < 14; i++) { dots += '<u' + (i === pos ? ' class="on"' : '') + '></u>'; }
-    $('mul').className = 'mul' + (pos < 0 ? ' none' : ''); $('mul-v').innerHTML = pos < 0 ? '물때 ' + BLANK : pos ? pos + '물' : '조금'; $('mul-d').innerHTML = dots;
+    var r = region('west'), tn = num(r.tide_no), nm = r.tide_name || '', sys7 = r.tide_system !== '8물때식', pos, dots = '';
+    if (nm === '조금') { pos = 0; } else if (nm === '무시') { pos = 1; } else if (tn !== null && tn % 1 === 0 && tn >= 1 && tn <= (sys7 ? 13 : 14)) { pos = sys7 ? tn + 1 : tn; } else { pos = -1; }
+    for (var i = 0; i < 15; i++) { dots += '<u' + (i === pos ? ' class="on"' : '') + '></u>'; }
+    var label = r.tide_label || (nm === '조금' || nm === '무시' ? nm : tn !== null ? tn + '물' : '');
+    $('mul').className = 'mul' + (pos < 0 ? ' none' : ''); $('mul-v').innerHTML = pos < 0 ? '물때 ' + BLANK : esc(label); $('mul-d').innerHTML = dots;
     var f = (Array.isArray(r.tide_flows) ? r.tide_flows[seg4] : null) || {}, v = num(f.kn), deg = num(f.deg), st;
     if (v !== null && v < 0) { v = null; }
     st = v === null ? 0 : Math.min(5, Math.floor(v / 0.5 + 1e-6) + 1);
@@ -436,6 +443,8 @@
     $('fl-d').innerHTML = deg === null ? BLANK : DIR8[Math.round(((deg % 360) + 360) % 360 / 45) % 8] + '쪽<svg viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(' + deg + 'deg)"><path d="M8 1l5 13-5-3-5 3z"/></svg>';
     var sv = $('uwbox').firstChild; sv.setAttribute('class', 'uw s' + st + (seg4 % 2 ? ' ebb' : '')); sv.setAttribute('aria-label', st ? '조류 ' + st + '단계 바닷속 그림' : '조류 자료 빈칸');
     $('steps').querySelectorAll('li').forEach(function (e, i) { e.className = i + 1 === st ? 'on now' : i + 1 < st ? 'on' : ''; e.style.setProperty('--k', FC[Math.max(0, st - 1)]); if (i + 1 === st) { e.setAttribute('aria-current', 'true'); } else { e.removeAttribute('aria-current'); } });
+    var hf = r.obs_flow || {}, hv = num(hf.speed_kn), hd = num(hf.dir_deg);
+    $('hf-obs').innerHTML = hv === null ? '실측 표층 흐름(HF레이더) ' + BLANK : esc((hf.name || 'HF레이더') + ' ' + (hf.time || '') + ' 관측') + ' · 실측 표층 흐름 ' + hv.toFixed(1) + '노트 · ' + (hd === null ? BLANK : DIR8[Math.round(((hd % 360) + 360) % 360 / 45) % 8] + '쪽');
     press($('tabs'), String(seg4));
   }
   $('uwbox').innerHTML = underwater();
@@ -529,7 +538,7 @@
     drawSea(h); drawFlag(w);
 
     $('d-alert').innerHTML = r.alert === '' ? '없음' : r.alert ? esc(r.alert) : BLANK;
-    $('d-tide').innerHTML = r.tide_name === '조금' ? '조금' : num(r.tide_no) === null ? BLANK : num(r.tide_no) + '물';
+    $('d-tide').innerHTML = r.tide_label ? esc(r.tide_label) : r.tide_name === '조금' || r.tide_name === '무시' ? esc(r.tide_name) : num(r.tide_no) === null ? BLANK : num(r.tide_no) + '물';
     $('d-low').innerHTML = Array.isArray(r.low_tide) && r.low_tide.length ? r.low_tide.map(esc).join('<br>') : BLANK;
   }
 
