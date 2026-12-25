@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T16:18:23+09:00",
+  "updated_at": "2026-12-25T16:33:58+09:00",
   "source": {
     "name": "Open-Meteo 해양·기상 모델",
     "sst_note": "표층수온·파고: Open-Meteo Marine API (모델 예측값, 관측소 실측 아님)",
@@ -17,7 +17,7 @@
       "lon": 126.458,
       "sst_c": 9.2,
       "wave_m": 1.0,
-      "wind_ms": 15.5,
+      "wind_ms": 15.4,
       "wind_deg": 319,
       "wind_dir": "북서풍",
       "time": "2026-12-25T16:00:00+09:00",
@@ -143,8 +143,8 @@
       "lon": 129.125,
       "sst_c": 9.0,
       "wave_m": 1.28,
-      "wind_ms": 15.5,
-      "wind_deg": 295,
+      "wind_ms": 15.7,
+      "wind_deg": 297,
       "wind_dir": "북서풍",
       "time": "2026-12-25T16:00:00+09:00",
       "daily": [
@@ -269,8 +269,8 @@
       "lon": 128.375,
       "sst_c": 14.1,
       "wave_m": 0.66,
-      "wind_ms": 16.0,
-      "wind_deg": 306,
+      "wind_ms": 15.9,
+      "wind_deg": 308,
       "wind_dir": "북서풍",
       "time": "2026-12-25T16:00:00+09:00",
       "daily": [
@@ -395,8 +395,8 @@
       "lon": 126.375,
       "sst_c": 17.9,
       "wave_m": 2.26,
-      "wind_ms": 13.9,
-      "wind_deg": 321,
+      "wind_ms": 14.0,
+      "wind_deg": 322,
       "wind_dir": "북서풍",
       "time": "2026-12-25T16:00:00+09:00",
       "daily": [
