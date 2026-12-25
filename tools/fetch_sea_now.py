@@ -576,7 +576,17 @@ def collect_tides(now: dt.datetime, key: str) -> dict[str, dict]:
             print(f"[warn] flow {rid}: 조위 시계열이 없어 들물·썰물을 가르지 못해 건너뜁니다", file=sys.stderr)
             continue
         try:
-            ebb_items = fetch_ebb_day(point["obs_code"], iso, key)
+            # GitHub Actions 러너에서는 data.go.kr 이 간간이 연결을 끊어('Remote end closed connection') 최강창낙조만
+            # 통째로 빠지는 날이 있다. 조류예보는 권역마다 이 호출 하나로 끝나므로 한 번 더 시도한다.
+            ebb_items = []
+            for attempt in range(2):
+                try:
+                    ebb_items = fetch_ebb_day(point["obs_code"], iso, key)
+                    break
+                except Exception:
+                    if attempt == 1:
+                        raise
+                    time.sleep(3)
             if not ebb_items:
                 print(f"[warn] flow {rid}: 오늘 최강창낙조 자료 없음 ({point['obs_code']})", file=sys.stderr)
                 continue
