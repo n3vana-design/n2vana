@@ -428,23 +428,51 @@
       put(288, 147, 'abalone', abal, 8) + put(82, 130, 'conch', conch, -12, '<g class="fx dt"><g class="sp"><path d="M-13-4Q-13-11-7-15M-16-6Q-16-10-13-13M13-6Q12 0 8 4"/></g></g>') + put(110, 124, 'octo', octo, 0, fx(15, 35)) + put(266, 125, 'squid', squid, 0, fx(13, 49)) + '<g class="dt">' + bb + '</g></g></svg></div>';
   }
   /* 물때 배지와 구간별 조류. 물때로 유속을 추정하지 않습니다.
-     물때 칸 15개: 서해 7물때식 [조금, 무시, 1물 … 13물], 8물때식 [조금, 1물 … 14물] */
+     물때 칸 15개: 서해 7물때식 [조금, 무시, 1물 … 13물], 8물때식 [조금, 1물 … 14물]
+     조류(tide_flows·obs_flow)는 서해만 있어, 자료가 없는 권역(동해·남해·제주)은 물때와 간조·만조만 보여 줍니다. */
   var FC = ['#58c7e8', '#2fd6b4', '#b7dc5a', '#ffc247', '#ff7a45'], DIR8 = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'], seg4 = 0;
+  var FLOW_NONE = {
+    east: '동해는 조차가 작아 조류 유속·유향 자료를 싣지 않습니다. 물때와 간조·만조 시각만 보여 줍니다.',
+    south: '남해 권역은 조류 유속·유향 자료를 아직 싣지 않습니다. 물때와 간조·만조 시각만 보여 줍니다.',
+    jeju: '제주 권역은 조류 유속·유향 자료를 아직 싣지 않습니다. 물때와 간조·만조 시각만 보여 줍니다.'
+  };
+  function stationName(s) { return String(s || '').replace(/\s*\([^)]*\)\s*$/, '').trim(); }
+  function stationCode(s) { return String(s || '').replace(/\s*\(([^)]*)\)\s*$/, ' $1').trim(); }
   function drawTide() {
-    var r = region('west'), tn = num(r.tide_no), nm = r.tide_name || '', sys7 = r.tide_system !== '8물때식', pos, dots = '';
+    var id = here(), r = region(id), tn = num(r.tide_no), nm = r.tide_name || '', sys7 = r.tide_system !== '8물때식', pos, dots = '';
     if (nm === '조금') { pos = 0; } else if (nm === '무시') { pos = 1; } else if (tn !== null && tn % 1 === 0 && tn >= 1 && tn <= (sys7 ? 13 : 14)) { pos = sys7 ? tn + 1 : tn; } else { pos = -1; }
     for (var i = 0; i < 15; i++) { dots += '<u' + (i === pos ? ' class="on"' : '') + '></u>'; }
     var label = r.tide_label || (nm === '조금' || nm === '무시' ? nm : tn !== null ? tn + '물' : '');
     $('mul').className = 'mul' + (pos < 0 ? ' none' : ''); $('mul-v').innerHTML = pos < 0 ? '물때 ' + BLANK : esc(label); $('mul-d').innerHTML = dots;
-    var f = (Array.isArray(r.tide_flows) ? r.tide_flows[seg4] : null) || {}, v = num(f.kn), deg = num(f.deg), st;
+
+    var flows = Array.isArray(r.tide_flows) && r.tide_flows.some(function (x) { return x && num(x.kn) !== null; }) ? r.tide_flows : null;
+    var ts = stationName(r.tide_station), fs = stationName(r.flow_station);
+    $('tide-basis').textContent = flows
+      ? (ts || '조석') + ' 조석' + (fs ? ' · ' + fs + ' 조류 기준' : ' · 조류 기준')
+      : (ts || '조석') + ' 조석 기준';
+
+    // 조류 자료가 있는 권역(서해)만 구간 탭·단계·유속 칸을 보여 주고, 없으면 간조·만조 시각으로 바꿔 답니다
+    $('tabs').hidden = !flows; $('steps').hidden = !flows; $('vals-flow').hidden = !flows;
+    $('vals-tide').hidden = !!flows; $('flow-note').hidden = !!flows; $('hf-obs').hidden = !flows;
+    document.querySelectorAll('.only-west').forEach(function (e) { e.hidden = !flows; });
+    document.querySelectorAll('.only-region').forEach(function (e) { e.hidden = !!flows; });
+
+    var f = (flows ? flows[seg4] : null) || {}, v = num(f.kn), deg = num(f.deg), st;
     if (v !== null && v < 0) { v = null; }
     st = v === null ? 0 : Math.min(5, Math.floor(v / 0.5 + 1e-6) + 1);
     $('fl-v').innerHTML = v === null ? BLANK : v.toFixed(1) + '노트'; $('fl-t').innerHTML = f.peak ? esc(f.peak) : BLANK;
     $('fl-d').innerHTML = deg === null ? BLANK : DIR8[Math.round(((deg % 360) + 360) % 360 / 45) % 8] + '쪽<svg viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(' + deg + 'deg)"><path d="M8 1l5 13-5-3-5 3z"/></svg>';
-    var sv = $('uwbox').firstChild; sv.setAttribute('class', 'uw s' + st + (seg4 % 2 ? ' ebb' : '')); sv.setAttribute('aria-label', st ? '조류 ' + st + '단계 바닷속 그림' : '조류 자료 빈칸');
-    $('steps').querySelectorAll('li').forEach(function (e, i) { e.className = i + 1 === st ? 'on now' : i + 1 < st ? 'on' : ''; e.style.setProperty('--k', FC[Math.max(0, st - 1)]); if (i + 1 === st) { e.setAttribute('aria-current', 'true'); } else { e.removeAttribute('aria-current'); } });
+    var sv = $('uwbox').firstChild; sv.setAttribute('class', 'uw s' + st + (flows && seg4 % 2 ? ' ebb' : '')); sv.setAttribute('aria-label', st ? '조류 ' + st + '단계 바닷속 그림' : '조류 자료 없음');
+    $('steps').querySelectorAll('li').forEach(function (e, i) { var on = !!flows; e.className = on && i + 1 === st ? 'on now' : on && i + 1 < st ? 'on' : ''; if (on) { e.style.setProperty('--k', FC[Math.max(0, st - 1)]); } else { e.style.removeProperty('--k'); } if (on && i + 1 === st) { e.setAttribute('aria-current', 'true'); } else { e.removeAttribute('aria-current'); } });
     var hf = r.obs_flow || {}, hv = num(hf.speed_kn), hd = num(hf.dir_deg);
-    $('hf-obs').innerHTML = hv === null ? '실측 표층 흐름(HF레이더) ' + BLANK : esc((hf.name || 'HF레이더') + ' ' + (hf.time || '') + ' 관측') + ' · 실측 표층 흐름 ' + hv.toFixed(1) + '노트 · ' + (hd === null ? BLANK : DIR8[Math.round(((hd % 360) + 360) % 360 / 45) % 8] + '쪽');
+    $('hf-obs').innerHTML = hv === null ? (flows ? '실측 표층 흐름(HF레이더) ' + BLANK : '') : esc((hf.name || 'HF레이더') + ' ' + (hf.time || '') + ' 관측') + ' · 실측 표층 흐름 ' + hv.toFixed(1) + '노트 · ' + (hd === null ? BLANK : DIR8[Math.round(((hd % 360) + 360) % 360 / 45) % 8] + '쪽');
+
+    var join = function (a) { return Array.isArray(a) && a.length ? a.map(esc).join(' · ') : BLANK; };
+    $('tt-low').innerHTML = join(r.low_tide); $('tt-high').innerHTML = join(r.high_tide);
+    $('flow-note').textContent = flows ? '' : (FLOW_NONE[id] || '이 권역은 조류 유속·유향 자료를 싣지 않습니다. 물때와 간조·만조 시각만 보여 줍니다.');
+    $('rule-tide-src').innerHTML = flows
+      ? '자료: 물때·간조·만조는 국립해양조사원 조석예보(' + esc(stationCode(r.tide_station)) + '), 유속·유향·최강유속 시각은 조류예보 최강창낙조 및 전류(' + esc(stationCode(r.flow_station)) + '), 실측 표층 흐름은 인천항 해수유동 관측소(HF레이더 HF_0069) 최신 관측입니다.'
+      : '자료: 물때·간조·만조는 국립해양조사원 조석예보(' + esc(stationCode(r.tide_station)) + ')입니다. 조류 유속·유향과 실측 표층 흐름은 서해(인천대교·인천항 HF레이더)만 싣습니다.';
     press($('tabs'), String(seg4));
   }
   $('uwbox').innerHTML = underwater();

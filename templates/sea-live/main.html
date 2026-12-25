@@ -25,7 +25,7 @@
         </div>
       </div>
       <div class="wrap tide">
-        <div class="tide-top"><h2>오늘 물때와 조류</h2><span>소무의도 조석 · 인천대교 조류 기준</span></div>
+        <div class="tide-top"><h2>오늘 물때와 조류</h2><span id="tide-basis">소무의도 조석 · 인천대교 조류 기준</span></div>
         <div class="mul" id="mul"><b id="mul-v"></b><i id="mul-d" aria-hidden="true"></i></div>
         <div class="tide-grid">
           <div>
@@ -39,21 +39,27 @@
             <ol class="steps" id="steps"><li>1단계<br>~0.5</li><li>2단계<br>~1.0</li><li>3단계<br>~1.5</li><li>4단계<br>~2.0</li><li>5단계<br>2.0~</li></ol>
           </div>
           <div>
-            <dl class="vals">
+            <dl class="vals" id="vals-flow">
               <div><dt>유속</dt><dd id="fl-v"></dd></div>
               <div><dt>유향</dt><dd id="fl-d"></dd></div>
               <div><dt>최강유속 시각</dt><dd id="fl-t"></dd></div>
             </dl>
+            <dl class="vals two" id="vals-tide" hidden>
+              <div><dt>간조</dt><dd id="tt-low"></dd></div>
+              <div><dt>만조</dt><dd id="tt-high"></dd></div>
+            </dl>
             <p class="note" id="hf-obs"></p>
-            <details class="rule">
+            <p class="note" id="flow-note" hidden></p>
+            <details class="rule" id="rule-tide">
               <summary>물때와 조류는 이렇게 봅니다</summary>
               <ul>
                 <li>물때는 하루 전체의 힘을 나타내는 이름입니다. 물때로 유속을 짐작하거나 계산하지 않습니다.</li>
-                <li>서해 물때는 7물때식(조금 다음 날 무시)이라 같은 날 동해·남해보다 번호가 하나 작습니다. 조금·무시 전후는 물살이 가장 약한 때입니다.</li>
-                <li>조류는 들물·썰물 구간마다 받은 유속만 표시합니다. 자료가 없으면 <span class="blank">[빈칸]</span>이고 그림도 회색으로 멈춥니다.</li>
-                <li>단계는 0.5노트 간격으로 나눈 표시이며 공식 등급이 아닙니다. 신호등에는 쓰지 않습니다.</li>
-                <li>그림은 구분하기 쉽게 들물은 오른쪽, 썰물은 왼쪽으로 흐릅니다. 실제 방향은 유향을 보세요.</li>
-                <li>자료: 물때·간조·만조는 국립해양조사원 조석예보(소무의도 DT_0093), 유속·유향·최강유속 시각은 조류예보 최강창낙조 및 전류(인천대교 16LTC01), 실측 표층 흐름은 인천항 해수유동 관측소(HF레이더 HF_0069) 최신 관측입니다.</li>
+                <li class="only-west">서해 물때는 7물때식(조금 다음 날 무시)이라 같은 날 동해·남해보다 번호가 하나 작습니다. 조금·무시 전후는 물살이 가장 약한 때입니다.</li>
+                <li class="only-west">조류는 들물·썰물 구간마다 받은 유속만 표시합니다. 자료가 없으면 <span class="blank">[빈칸]</span>이고 그림도 회색으로 멈춥니다.</li>
+                <li class="only-region" hidden>이 권역은 조류 유속·유향 자료를 싣지 않아 바닷속 그림이 회색으로 멈춰 있습니다. 물때와 간조·만조 시각만 보여 줍니다.</li>
+                <li class="only-west">단계는 0.5노트 간격으로 나눈 표시이며 공식 등급이 아닙니다. 신호등에는 쓰지 않습니다.</li>
+                <li class="only-west">그림은 구분하기 쉽게 들물은 오른쪽, 썰물은 왼쪽으로 흐릅니다. 실제 방향은 유향을 보세요.</li>
+                <li id="rule-tide-src">자료: 물때·간조·만조는 국립해양조사원 조석예보(소무의도 DT_0093), 유속·유향·최강유속 시각은 조류예보 최강창낙조 및 전류(인천대교 16LTC01), 실측 표층 흐름은 인천항 해수유동 관측소(HF레이더 HF_0069) 최신 관측입니다.</li>
               </ul>
             </details>
           </div>
