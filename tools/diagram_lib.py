@@ -276,7 +276,7 @@ class Canvas:
         return cy
 
     # 조합 컴포넌트 ----------------------------------------------------
-    def frame(self, kicker: str, title: str, sub: str = "", footer_note: str = "두족류 낚시 실전 노트") -> None:
+    def frame(self, kicker: str, title: str, sub: str = "", footer_note: str = "실시간 바다·물때·조류 · 낚시·해루질 가이드") -> None:
         """상단 브랜드·제목, 하단 푸터. 콘텐츠 영역은 y=164..622."""
         # 좌상단 브랜드
         self.ellipse(60, 32, 70, 42, fill=GOLD)
@@ -292,7 +292,7 @@ class Canvas:
             self.text(60, 118, sub, 15.5, MUTED, anchor="la", max_w=1080)
         # 하단 푸터
         self.line(60, 634, 1140, 634, (255, 255, 255, 22), 1)
-        self.text(60, 642, "n2vana.com", 11.5, GOLD_DIM, anchor="la", tracking=0.6)
+        self.text(60, 642, "www.n2vana.com", 11.5, GOLD_DIM, anchor="la", tracking=0.6)
         self.text(1140, 642, footer_note, 11.5, MUTED_2, anchor="ra")
 
     def card(

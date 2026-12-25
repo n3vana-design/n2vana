@@ -18,8 +18,8 @@
        image: "/static/assets/images/....jpg"   # 선택 — og:image·목록 썸네일
        ---
 
-이 사이트는 GitHub Pages 의 프로젝트 주소(https://n3vana-design.github.io/n2vana/) 처럼
-하위 경로에 배포될 수 있으므로, 생성되는 모든 내부 링크는 상대 경로여야 합니다.
+이 사이트는 https://www.n2vana.com 루트 도메인으로 배포하지만, GitHub Pages 의 프로젝트
+주소처럼 하위 경로에 배포될 수도 있으므로 생성되는 모든 내부 링크는 상대 경로여야 합니다.
 """
 
 from __future__ import annotations
@@ -724,6 +724,17 @@ def default_og_path() -> str:
     return "/static/og/default.png"
 
 
+# 공유 카드(og:image)는 파일 이름이 같으면 메신저가 옛 그림을 계속 보여 준다.
+# 그림을 바꿀 때마다 이 값을 올려 og:image·twitter:image 주소에 ?v= 를 새로 붙인다.
+OG_IMAGE_VERSION = "2"
+
+
+def og_cache_bust(url: str) -> str:
+    if not url or re.search(r"[?&]v=", url):
+        return url
+    return f"{url}{'&' if '?' in url else '?'}v={OG_IMAGE_VERSION}"
+
+
 def post_thumb_path(post: dict) -> str:
     image = str(post.get("image", "")).strip()
     if image:
@@ -1117,7 +1128,7 @@ def page_shell(
     robots: str = "",
 ) -> str:
     rel = rel_prefix(path)
-    og_image = og_image or absolute_asset(default_og_path())
+    og_image = og_cache_bust(og_image or absolute_asset(default_og_path()))
     ext = posixpath.splitext(urlparse(og_image).path)[1].lower()
     og_image_type = {
         ".jpg": "image/jpeg",

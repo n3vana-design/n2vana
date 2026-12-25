@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="104" fill="#0B1F2A"/>
-  <circle cx="256" cy="256" r="188" fill="none" stroke="#2FB5A8" stroke-width="16"/>
-  <path d="M96 356c26-20 52-20 78 0s52 20 78 0 52-20 78 0 52 20 78 0" fill="none" stroke="#2FB5A8" stroke-width="14" stroke-linecap="round"/>
-  <text x="256" y="292" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="200" font-weight="800" fill="#FFFFFF">뭐</text>
+  <rect width="512" height="512" rx="74" fill="#06080d"/>
+  <rect x="6" y="6" width="500" height="500" rx="68" fill="none" stroke="#d8b979" stroke-width="10"/>
+  <circle cx="256" cy="256" r="170" fill="none" stroke="#d8b979" stroke-width="14"/>
+  <path d="M112 356c24-18 48-18 72 0s48 18 72 0 48-18 72 0 48 18 72 0" fill="none" stroke="#d8b979" stroke-width="12" stroke-linecap="round"/>
+  <text x="256" y="292" text-anchor="middle" font-family="'Noto Serif KR','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',serif" font-size="200" font-weight="600" fill="#f3efe6">뭐</text>
 </svg>
