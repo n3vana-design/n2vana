@@ -1,0 +1,78 @@
+name: Update sea-live
+
+# 6시간마다 수온·파고·바람 예보를 받아 sea-live.html 을 다시 만들고 배포합니다.
+on:
+  schedule:
+    # UTC 기준. 한국 시간 05:17, 11:17, 17:17, 23:17
+    - cron: '17 2,8,14,20 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: update-sea-live
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch forecast
+        run: python3 tools/fetch_sea_now.py
+
+      - name: Build and push
+        id: push
+        run: |
+          cp static/data/sea-now.json "$RUNNER_TEMP/sea-now.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 그사이 다른 커밋이 올라왔으면 최신 상태에서 다시 만들어 올립니다
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/sea-now.json" static/data/sea-now.json
+            python3 build.py
+            git add static/data/sea-now.json docs/static/data/sea-now.json docs/sea-live.html
+            if git diff --cached --quiet; then
+              echo "바뀐 내용이 없습니다"
+              exit 0
+            fi
+            git commit -q -m "Update sea-live forecast"
+            if git push origin HEAD:main; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+
+      # GITHUB_TOKEN 으로 올린 커밋은 Pages 배포를 시작하지 않아서 직접 요청합니다
+      - name: Request Pages build
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # 409 는 다른 Pages 빌드가 이미 진행 중이라는 뜻이라 그 빌드에 맡기고 성공으로 봅니다
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds")
+          echo "Pages build request: HTTP $code"
+          case "$code" in
+            201|202|409) exit 0 ;;
+            *) exit 1 ;;
+          esac
