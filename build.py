@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""뭐라도 — 바다낚시·해루질 실전 노트 정적 사이트 생성기 (표준 라이브러리만 사용).
+"""뭐라도 — 실시간 바다·물때·조류 · 낚시·해루질 가이드 정적 사이트 생성기 (표준 라이브러리만 사용).
 
 사용법
     python3 build.py            # posts/*.md, pages/*.md 를 읽어 docs/ 를 새로 만듭니다.
@@ -1136,8 +1136,8 @@ def page_shell(
         head_extras.append(head_extra)
     head_extra = "\n".join(head_extras)
     footer_note = (
-        "두족류 낚시와 해루질, 수산물 손질을 직접 다녀오며 남기는 실전 노트입니다. 물때·금어기·수온 같은 공개 자료와 "
-        "현장 경험을 구분해 적고, 가격·규정은 바뀔 수 있으니 출조 전에 다시 확인하세요."
+        "실시간 바다·물때·조류 · 낚시·해루질 가이드입니다. 직접 다녀오며 남기는 조행기와 채비·장비, 수산물 손질 기록을 "
+        "싣고, 물때·금어기·수온 같은 공개 자료와 현장 경험을 구분해 적습니다. 가격·규정은 바뀔 수 있으니 출조 전에 다시 확인하세요."
     )
     return render_template(
         "base.html",
@@ -1218,6 +1218,18 @@ def _hero_stamp(updated_at: str) -> str:
     return f"{m.group(1)}.{m.group(2)} {m.group(3)}:{m.group(4)} 기준" if m else "갱신 시각 확인 중"
 
 
+def _hero_air_text(r: dict) -> str:
+    """홈 요약 카드의 기온·체감온도 문구. 둘 다 없으면 빈 문자열(카드에서 숨김)."""
+    a, f = _hero_num(r.get("air_temp_c")), _hero_num(r.get("feels_like_c"))
+    if a is not None and f is not None:
+        return f"기온 {a:.1f}℃ (체감 {f:.1f}℃)"
+    if a is not None:
+        return f"기온 {a:.1f}℃"
+    if f is not None:
+        return f"체감 {f:.1f}℃"
+    return ""
+
+
 def _hero_val(v, unit: str) -> str:
     n = _hero_num(v)
     return '<span class="blank">[빈칸]</span>' if n is None else f"{n:.1f}<small>{unit}</small>"
@@ -1232,6 +1244,8 @@ def hero_sea_card_html(snapshot: dict) -> str:
     tide = esc(_hero_tide_label(r)) or '<span class="blank">[빈칸]</span>'
     lows = [str(x) for x in (r.get("low_tide") or []) if x]
     low = esc(" · ".join(lows)) if lows else '<span class="blank">[빈칸]</span>'
+    air = _hero_air_text(r)
+    air_html = f'<span id="hs-air">{esc(air)}</span>' if air else '<span id="hs-air" hidden></span>'
     tabs = "".join(
         f'<button type="button" data-r="{rid}" aria-pressed="{"true" if rid == "west" else "false"}">{label}</button>'
         for rid, label in HERO_SEA_REGIONS
@@ -1251,7 +1265,7 @@ def hero_sea_card_html(snapshot: dict) -> str:
           <div><dt>파고</dt><dd id="hs-wave">{_hero_val(r.get("wave_m"), "m")}</dd></div>
           <div><dt>바람</dt><dd id="hs-wind">{_hero_val(r.get("wind_ms"), "m/s")}</dd></div>
         </dl>
-        <p class="hs-sub"><span>간조 <b id="hs-low">{low}</b></span><span id="hs-winddir">풍향 {esc(str(r.get("wind_dir") or ""))}</span></p>
+        <p class="hs-sub"><span>간조 <b id="hs-low">{low}</b></span><span id="hs-winddir">풍향 {esc(str(r.get("wind_dir") or ""))}</span>{air_html}</p>
         <div class="hs-foot">
           <a class="hs-cta" id="hs-cta" href="sea-live.html?r=west"><span class="hs-cta-dot" aria-hidden="true"></span>오늘 바다 상황 자세히 보기 <span aria-hidden="true">→</span></a>
           <div class="hs-meta">
@@ -1322,7 +1336,7 @@ def archive_bar_html(posts: list[dict], rel: str) -> str:
       <p class="issue-line">
         <span class="issue-vol">Vol. 01</span>
         <span class="issue-sep" aria-hidden="true"></span>
-        <span class="issue-txt">2026 바다낚시·해루질 필드 아카이브 — 전체 {len(posts)}편</span>
+        <span class="issue-txt">2026 낚시·해루질 필드 아카이브 — 전체 {len(posts)}편</span>
       </p>
       <form class="line-search" action="{rel}search.html" method="get" role="search">
         <label class="sr-only" for="q-home">검색</label>
@@ -1836,7 +1850,7 @@ def build_search_index(posts: list[dict]) -> str:
 
 def build_search() -> str:
     title = "뭐라도 통합검색"
-    desc = "두족류 낚시와 해루질 글을 제목·요약·태그로 한 번에 찾습니다."
+    desc = "낚시·해루질 글을 제목·요약·태그로 한 번에 찾습니다."
     body = f"""  <div class="wrap page-wrap">
     <header class="page-head">
       <p class="eyebrow">검색</p>
@@ -1986,8 +2000,9 @@ def llms_txt(posts: list[dict]) -> str:
         "",
         f"> {CONFIG['subtitle']}. 직접 다녀온 조행기, 채비·노하우, 장비 리뷰, 바다·날씨, 어종별 노트를 정리합니다.",
         "",
-        "뭐라도는 무늬오징어·문어(피문어·돌문어)·갑오징어·주꾸미 같은 두족류 낚시와 해루질, 수산물 손질을 다루는 한국어 낚시 전문 사이트입니다. "
-        "조행기와 채비·장비 이야기, 직접 겪은 경험과 공개 자료를 바탕으로 정리합니다.",
+        "뭐라도는 실시간 바다·물때·조류와 낚시·해루질 가이드를 다루는 한국어 낚시 전문 사이트입니다. "
+        "수온·파고·바람·기온 같은 오늘 바다 상황과 무늬오징어·문어(피문어·돌문어)·갑오징어·주꾸미 같은 두족류 조행기, "
+        "해루질, 수산물 손질을 직접 겪은 경험과 공개 자료를 바탕으로 정리합니다.",
         "",
         f"- 운영: {CONFIG['author']}",
         f"- 기본 언어: 한국어 ({BASE_URL}/)",

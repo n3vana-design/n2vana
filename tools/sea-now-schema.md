@@ -5,6 +5,7 @@
 
 - 표층수온(`sst_c`), 유의파고(`wave_m`): Open-Meteo Marine API — 해양모델 예측값(관측소 실측 아님)
 - 바람(`wind_ms`, `wind_deg`, `wind_dir`): Open-Meteo Forecast API — 10m 풍속(km/h → m/s 변환)
+- 기온(`air_temp_c`), 체감온도(`feels_like_c`): Open-Meteo Forecast API — 현재 2m 기온·체감온도(℃, 소수 1자리)
 
 값을 못 받으면 숫자를 지어내지 않고 `null`로 둡니다. 페이지는 값이 `null`이면 `[빈칸]`으로
 표시합니다. 네 권역이 전부 실패하면 파일을 바꾸지 않고 오류로 끝냅니다.
@@ -28,7 +29,7 @@ python3 build.py                  # docs/static/data/sea-now.json 복사 + 페�
   "source": {
     "name": "Open-Meteo 해양·기상 모델",
     "sst_note": "표층수온·파고: Open-Meteo Marine API (모델 예측값, 관측소 실측 아님)",
-    "wind_note": "바람: Open-Meteo Forecast API (10m 풍속)",
+    "wind_note": "바람·기온: Open-Meteo Forecast API (10m 풍속, 2m 기온·체감온도)",
     "docs": "https://open-meteo.com/en/docs/marine-weather-api"
   },
   "regions": [
@@ -44,6 +45,8 @@ python3 build.py                  # docs/static/data/sea-now.json 복사 + 페�
       "wind_ms": 5.6,
       "wind_deg": 194,
       "wind_dir": "남풍",
+      "air_temp_c": -6.2,
+      "feels_like_c": -17.5,
       "time": "2026-12-22T23:00:00+09:00"
     }
   ]
@@ -63,6 +66,8 @@ python3 build.py                  # docs/static/data/sea-now.json 복사 + 페�
 | `regions[].wave_m` | number \| null | 유의파고 m |
 | `regions[].wind_ms` | number \| null | 10m 풍속 m/s |
 | `regions[].wind_deg` / `.wind_dir` | number \| string \| null | 풍향 도(0=북)·한글 이름 |
+| `regions[].air_temp_c` | number \| null | 현재 기온 ℃ (소수 1자리) |
+| `regions[].feels_like_c` | number \| null | 현재 체감온도 ℃ (소수 1자리) |
 | `regions[].time` | string | 수온·파고 기준 시각(ISO 8601) |
 | `regions[].daily[]` | array | 오늘부터 16일. `date`, `sst_c`(하루 평균), `wave_max_m`·`wind_max_ms`(하루 최대). 수온·파고는 8일까지 |
 | `regions[].sst_history[]` | array | 그제·어제·오늘. `date`, `sst_c`(하루 평균) |

@@ -39,7 +39,7 @@
 :root{--bg:#090c12;--bg-deep:#06080d;--surface:#101520;--surface-2:#161d2b;--ink:#f3efe6;--ink-soft:#ddd7cb;--muted:#a7b0be;--gold:#d8b979;--gold-bright:#e8d09c;--line:rgba(216,185,121,.22);--line-strong:rgba(216,185,121,.46);--line-white:rgba(255,255,255,.1);
 --serif:"Noto Serif KR","Nanum Myeongjo",Batang,Georgia,serif;--display:"Playfair Display","Cormorant Garamond","Noto Serif KR",Georgia,serif;--accent:"Cormorant Garamond","Playfair Display",Georgia,serif;--sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Roboto,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--header-h:60px;--pad:18px}
 *,*::before,*::after{box-sizing:border-box}
-html{color-scheme:dark;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+html{color-scheme:dark;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr-h, calc(var(--header-h) + 1px)) + 56px)}
 /* 글자 14px · 줄간격 1.65 아래로 내리는 선언은 두지 않습니다 */
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
@@ -51,7 +51,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
 .blank{color:var(--gold-bright);font-weight:600;white-space:nowrap}
 
 /* 머리말 */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(9,12,18,.94);border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:50;background:#090c12;border-bottom:1px solid var(--line)}
 .header-inner{display:flex;align-items:center;gap:14px;min-height:var(--header-h)}
 .brand{display:inline-flex;align-items:center;gap:10px;min-width:0}
 .brand-mark{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:2px;color:var(--gold-bright);font-family:var(--serif);font-weight:700;font-size:17px}
@@ -97,6 +97,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
 .sigbox::after{z-index:1;width:74px;height:74px;background:radial-gradient(circle,rgba(255,255,255,.42),rgba(var(--g),.4) 24%,rgba(var(--g),.1) 56%,transparent 70%);mix-blend-mode:screen}
 .sigbox.l0{--y:19.5%}.sigbox.l1{--y:50%}.sigbox.l2{--y:80.5%}
 @keyframes hum{from{opacity:.82}to{opacity:1}}
+/* 권역 탭 바: 머리말 바로 아래에 붙어 스크롤해도 글자가 잘리지 않습니다.
+   top 은 실제 머리말 높이(--hdr-h, app.js 가 실측)로 맞추고, 모르면 헤더 높이+1px(아래 경계선)을 씁니다. */
+.regbar{position:sticky;top:var(--hdr-h,calc(var(--header-h) + 1px));z-index:40;background:linear-gradient(180deg,#050b16 0%,#070d17 100%);box-shadow:0 10px 18px -12px rgba(0,0,0,.85)}
+.regbar .seg{margin-top:0}
+.now .hero,.now .tide,.now .board,.sec{scroll-margin-top:calc(var(--hdr-h,calc(var(--header-h) + 1px)) + 56px)}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);margin:0 -8px;border-bottom:1px solid rgba(243,239,230,.18)}
 .seg button{min-height:46px;padding:0;border:0;background:none;color:#c3cad4;font-size:17px;cursor:pointer}
 .seg button[aria-pressed=true]{color:#fff;font-weight:700;box-shadow:inset 0 -3px #37e0c8}
@@ -116,6 +121,13 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
 .dials dd{font-family:var(--display);font-size:30px;font-weight:600;white-space:nowrap}
 .dials dd small{margin-left:2px;font-family:var(--sans);font-size:14px;font-weight:400;color:var(--ink-soft)}.dials .blank{font-family:var(--sans);font-size:17px}
 .dials svg{display:inline-block;width:16px;height:16px;margin-left:5px;vertical-align:-2px;fill:var(--gold-bright)}
+/* 기온·체감온도: 수온·파고·바람 줄 아래 2칸 */
+.air{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px;padding-bottom:14px;text-shadow:0 1px 10px rgba(6,8,13,.85)}
+.air div{display:flex;align-items:baseline;gap:8px;min-width:0;padding:6px 12px;border:1px solid rgba(243,239,230,.14);border-radius:3px;background:rgba(4,12,20,.4)}
+.air dt{flex:none;font-size:14px;color:var(--gold-bright);white-space:nowrap}
+.air dd{font-family:var(--display);font-size:22px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.air dd small{margin-left:1px;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--ink-soft)}
+.air dd .blank{font-family:var(--sans);font-size:15px}
 
 .sum{width:100%;margin-top:6px;border-collapse:collapse}
 .sum th,.sum td{padding:9px 0 5px;vertical-align:middle;text-align:left;font-weight:400}
@@ -311,11 +323,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
 
 @media(max-width:960px){
 .nav-toggle{display:inline-flex}.header-tools{margin-left:auto}
-.nav{position:fixed;top:var(--header-h);left:0;right:0;flex-direction:column;gap:0;max-height:calc(100vh - var(--header-h));overflow-y:auto;padding:4px var(--pad) 20px;background:#090c12;border-bottom:1px solid var(--line);visibility:hidden;opacity:0}
+.nav{position:fixed;top:var(--hdr-h,calc(var(--header-h) + 1px));left:0;right:0;flex-direction:column;gap:0;max-height:calc(100vh - var(--header-h));overflow-y:auto;padding:4px var(--pad) 20px;background:#090c12;border-bottom:1px solid var(--line);visibility:hidden;opacity:0}
 .nav.is-open{visibility:visible;opacity:1}
 .nav a{padding:12px 0;border-bottom:1px solid var(--line-white);font-size:16px}
 .nav a[aria-current]{box-shadow:none}}
-@media(max-width:350px){.dials dd{font-size:25px}.dials dt svg{display:none}.dialrow{gap:4px}.tool-btn span{display:none}}
+@media(max-width:350px){.dials dd{font-size:25px}.dials dt svg{display:none}.dialrow{gap:4px}.tool-btn span{display:none}.air{gap:6px}.air div{gap:6px;padding:6px 8px}.air dd{font-size:20px}}
 @media(min-width:760px){
 :root{--pad:32px;--header-h:72px}.site-header .brand-ko{display:block}
 .now h1{margin-top:44px;font-size:18px}#verdict strong{font-size:60px;gap:20px}.sigbox{width:43px;height:106px}#verdict span.w{font-size:16px}.dialrow{max-width:640px;gap:22px;margin-top:46px;padding-bottom:28px}.fbox{font-size:16px}.dials dd{font-size:42px}.seg{margin:0}.lt{flex-direction:row;gap:4px;margin:0}.lt .lamp{margin:0}.sum td.fx{width:120px}.sec{margin-top:64px}.sec h2{font-size:32px}
@@ -323,7 +335,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
 .checks{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.guide{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
 .sum .why{font-size:15px}.windy iframe{height:540px}
 .footer-top{grid-template-columns:repeat(3,1fr)}.footer-col:last-child{grid-column:auto}.footer-col:last-child ul{display:block}}
-@media(min-width:760px){.tide{padding-top:34px}.tide h2{font-size:27px}}
+@media(min-width:760px){.tide{padding-top:34px}.tide h2{font-size:27px}.air{max-width:420px;padding-bottom:24px}.air dt{font-size:15px}.air dd{font-size:26px}}
 @media(min-width:961px){.tide-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:0 56px}.tide .vals{margin-top:12px}.mul{max-width:640px}.board{display:grid;grid-template-columns:1.5fr 1fr;gap:0 56px;margin-top:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sigbox::before{animation:none}}
   </style>
@@ -355,7 +367,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
         <span class="brand-mark" aria-hidden="true">뭐</span>
         <span class="brand-text">
           <strong class="brand-en">MWORADO</strong>
-          <small class="brand-ko">뭐라도 · 바다낚시·해루질 실전 노트</small>
+          <small class="brand-ko">뭐라도 · 실시간 바다·물때·조류 · 낚시·해루질 가이드</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="주요 메뉴">
@@ -376,18 +388,22 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
   </header>
 
   <main id="main">
+    <div class="regbar" id="regbar">
+      <div class="wrap">
+        <div class="seg" id="seg" role="group" aria-label="권역 선택">
+          <button type="button" data-id="west" aria-pressed="true">서해</button>
+          <button type="button" data-id="east" aria-pressed="false">동해</button>
+          <button type="button" data-id="south" aria-pressed="false">남해</button>
+          <button type="button" data-id="jeju" aria-pressed="false">제주</button>
+        </div>
+      </div>
+    </div>
     <section class="now" aria-labelledby="now-title">
       <div class="hero">
         <canvas class="sea" id="sea" aria-hidden="true"></canvas>
         <canvas id="flag" aria-hidden="true"></canvas>
         <p class="fbox" id="fbox"><span id="bft"></span></p>
         <div class="wrap">
-          <div class="seg" id="seg" role="group" aria-label="권역 선택">
-            <button type="button" data-id="west" aria-pressed="true">서해</button>
-            <button type="button" data-id="east" aria-pressed="false">동해</button>
-            <button type="button" data-id="south" aria-pressed="false">남해</button>
-            <button type="button" data-id="jeju" aria-pressed="false">제주</button>
-          </div>
           <div class="cat" id="cat" role="group" aria-label="두족류·어류·해루질 전환">
             <button type="button" data-id="ceph" aria-pressed="true">두족류</button>
             <button type="button" data-id="fin" aria-pressed="false">어류</button>
@@ -399,6 +415,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
             <div class="bigt" id="bigt"></div>
             <dl class="dials" id="dials"></dl>
           </div>
+          <dl class="air" id="air" aria-label="기온과 체감온도">
+            <div><dt>기온</dt><dd id="air-t"></dd></div>
+            <div><dt>체감</dt><dd id="air-f"></dd></div>
+          </dl>
         </div>
       </div>
       <div class="wrap tide">
@@ -562,9 +582,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
         <div class="footer-brand">
           <span class="brand-text">
             <strong class="brand-en">MWORADO</strong>
-            <small class="brand-ko">뭐라도 · 바다낚시·해루질 실전 노트</small>
+            <small class="brand-ko">뭐라도 · 실시간 바다·물때·조류 · 낚시·해루질 가이드</small>
           </span>
-          <p class="footer-desc">무늬오징어·문어·갑오징어·주꾸미 같은 두족류 낚시 조행기와 채비·장비 이야기, 갯벌 해루질 현장 기록, 직접 챙긴 수산물 손질·요리까지 바다에서 겪은 실전 노하우를 정리합니다.</p>
+          <p class="footer-desc">실시간 바다 상황(물때·조류·수온·파고·바람·기온)과 무늬오징어·문어·갑오징어·주꾸미 같은 두족류 낚시·해루질 조행기, 채비·장비 이야기, 수산물 손질·요리까지 바다에서 겪은 실전 노하우를 정리합니다.</p>
         </div>
       <div class="footer-col">
         <h4>카테고리</h4>
@@ -580,17 +600,17 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
       </div>
       </div>
       <div class="footer-legal">
-        <p>두족류 낚시와 해루질, 수산물 손질을 직접 다녀오며 남기는 실전 노트입니다. 물때·금어기·수온 같은 공개 자료와 현장 경험을 구분해 적고, 가격·규정은 바뀔 수 있으니 출조 전에 다시 확인하세요.</p>
+        <p>실시간 바다·물때·조류 · 낚시·해루질 가이드입니다. 직접 다녀오며 남기는 조행기와 채비·장비, 수산물 손질 기록을 싣고, 물때·금어기·수온 같은 공개 자료와 현장 경험을 구분해 적습니다. 가격·규정은 바뀔 수 있으니 출조 전에 다시 확인하세요.</p>
         <p>글마다 발행일과 수정일을 표시합니다. · © 2026 뭐라도. All rights reserved.</p>
       </div>
     </div>
   </footer>
-  <script type="application/json" id="sea-now-fallback">{"schema_version":1,"updated_at":"2026-12-25T20:42:00+09:00","source":{"name":"Open-Meteo 해양·기상 모델","sst_note":"표층수온·파고: Open-Meteo Marine API (모델 예측값, 관측소 실측 아님)","wind_note":"바람: Open-Meteo Forecast API (10m 풍속)","docs":"https://open-meteo.com/en/docs/marine-weather-api","tide_note":"조석·조류: 국립해양조사원 오픈API(공공데이터포털) 조석예보(시계열)·조류예보 최강창낙조 및 전류·해수유동 관측소 실측 유향·유속","tide_docs":"https://www.data.go.kr/data/15156022/openapi.do"},"regions":[{"id":"west","name":"서해·인천/영종","short":"서해·영종","label_en":"WEST","lat":37.458,"lon":126.458,"sst_c":8.8,"wave_m":1.0,"wind_ms":14.1,"wind_deg":332,"wind_dir":"북서풍","time":"2026-12-25T20:00:00+09:00","daily":[{"date":"2026-12-25","sst_c":8.6,"wave_max_m":1.02,"wind_max_ms":15.8},{"date":"2026-12-26","sst_c":7.2,"wave_max_m":0.9,"wind_max_ms":14.2},{"date":"2026-12-27","sst_c":6.1,"wave_max_m":0.94,"wind_max_ms":13.6},{"date":"2026-12-28","sst_c":5.6,"wave_max_m":1.0,"wind_max_ms":12.2},{"date":"2026-12-29","sst_c":5.1,"wave_max_m":0.36,"wind_max_ms":6.2},{"date":"2026-12-30","sst_c":4.8,"wave_max_m":0.3,"wind_max_ms":3.9},{"date":"2026-12-31","sst_c":4.8,"wave_max_m":0.78,"wind_max_ms":10.3},{"date":"2027-01-01","sst_c":5.2,"wave_max_m":1.28,"wind_max_ms":15.4},{"date":"2027-01-02","sst_c":null,"wave_max_m":null,"wind_max_ms":13.5},{"date":"2027-01-03","sst_c":null,"wave_max_m":null,"wind_max_ms":6.5},{"date":"2027-01-04","sst_c":null,"wave_max_m":null,"wind_max_ms":3.6},{"date":"2027-01-05","sst_c":null,"wave_max_m":null,"wind_max_ms":7.2},{"date":"2027-01-06","sst_c":null,"wave_max_m":null,"wind_max_ms":7.3},{"date":"2027-01-07","sst_c":null,"wave_max_m":null,"wind_max_ms":5.8},{"date":"2027-01-08","sst_c":null,"wave_max_m":null,"wind_max_ms":9.1},{"date":"2027-01-09","sst_c":null,"wave_max_m":null,"wind_max_ms":8.4}],"sst_history":[{"date":"2026-12-23","sst_c":7.6},{"date":"2026-12-24","sst_c":8.0},{"date":"2026-12-25","sst_c":8.6}],"tide_station":"소무의도 (DT_0093)","tide_date":"2026-12-25","tide_system":"7물때식","lunar_day":17,"tide_no":8,"tide_name":"","tide_label":"8물","low_tide":["11:33"],"high_tide":["05:18","17:54"],"tide_flows":[{"kn":1.4,"deg":41.8,"peak":"01:53"},{"kn":1.7,"deg":216.1,"peak":"08:48"},{"kn":1.8,"deg":45.2,"peak":"13:59"},{"kn":1.6,"deg":217.1,"peak":"22:15"}],"flow_station":"인천대교 (16LTC01)","obs_flow":{"name":"인천항 HF레이더","time":"18:00","dir_deg":54.4,"speed_kn":0.5,"lat":37.395,"lon":126.548}},{"id":"east","name":"동해·강릉","short":"동해·강릉","label_en":"EAST","lat":37.792,"lon":129.125,"sst_c":9.0,"wave_m":2.24,"wind_ms":11.9,"wind_deg":290,"wind_dir":"서풍","time":"2026-12-25T20:00:00+09:00","daily":[{"date":"2026-12-25","sst_c":8.8,"wave_max_m":2.94,"wind_max_ms":16.0},{"date":"2026-12-26","sst_c":9.2,"wave_max_m":3.28,"wind_max_ms":11.4},{"date":"2026-12-27","sst_c":9.3,"wave_max_m":1.92,"wind_max_ms":9.5},{"date":"2026-12-28","sst_c":9.5,"wave_max_m":0.7,"wind_max_ms":8.3},{"date":"2026-12-29","sst_c":9.8,"wave_max_m":0.8,"wind_max_ms":3.6},{"date":"2026-12-30","sst_c":10.4,"wave_max_m":0.72,"wind_max_ms":3.6},{"date":"2026-12-31","sst_c":11.4,"wave_max_m":0.66,"wind_max_ms":2.9},{"date":"2027-01-01","sst_c":12.0,"wave_max_m":2.16,"wind_max_ms":15.1},{"date":"2027-01-02","sst_c":null,"wave_max_m":null,"wind_max_ms":8.3},{"date":"2027-01-03","sst_c":null,"wave_max_m":null,"wind_max_ms":5.2},{"date":"2027-01-04","sst_c":null,"wave_max_m":null,"wind_max_ms":2.4},{"date":"2027-01-05","sst_c":null,"wave_max_m":null,"wind_max_ms":3.3},{"date":"2027-01-06","sst_c":null,"wave_max_m":null,"wind_max_ms":3.9},{"date":"2027-01-07","sst_c":null,"wave_max_m":null,"wind_max_ms":3.1},{"date":"2027-01-08","sst_c":null,"wave_max_m":null,"wind_max_ms":5.1},{"date":"2027-01-09","sst_c":null,"wave_max_m":null,"wind_max_ms":5.2}],"sst_history":[{"date":"2026-12-23","sst_c":8.6},{"date":"2026-12-24","sst_c":8.7},{"date":"2026-12-25","sst_c":8.8}],"tide_station":"강릉항 (SO_0733)","tide_date":"2026-12-25","tide_system":"8물때식","lunar_day":17,"tide_no":9,"tide_name":"","tide_label":"9물","low_tide":["10:24"],"high_tide":["02:31","17:35"]},{"id":"south","name":"남해·거제/여수","short":"남해·거제","label_en":"SOUTH","lat":34.792,"lon":128.375,"sst_c":14.0,"wave_m":0.7,"wind_ms":14.2,"wind_deg":327,"wind_dir":"북서풍","time":"2026-12-25T20:00:00+09:00","daily":[{"date":"2026-12-25","sst_c":14.1,"wave_max_m":0.7,"wind_max_ms":15.7},{"date":"2026-12-26","sst_c":13.8,"wave_max_m":0.56,"wind_max_ms":11.5},{"date":"2026-12-27","sst_c":13.4,"wave_max_m":0.52,"wind_max_ms":10.5},{"date":"2026-12-28","sst_c":13.5,"wave_max_m":0.76,"wind_max_ms":11.1},{"date":"2026-12-29","sst_c":13.4,"wave_max_m":0.44,"wind_max_ms":4.9},{"date":"2026-12-30","sst_c":13.3,"wave_max_m":0.34,"wind_max_ms":4.2},{"date":"2026-12-31","sst_c":13.2,"wave_max_m":0.2,"wind_max_ms":6.4},{"date":"2027-01-01","sst_c":13.0,"wave_max_m":0.86,"wind_max_ms":12.9},{"date":"2027-01-02","sst_c":null,"wave_max_m":null,"wind_max_ms":7.9},{"date":"2027-01-03","sst_c":null,"wave_max_m":null,"wind_max_ms":5.6},{"date":"2027-01-04","sst_c":null,"wave_max_m":null,"wind_max_ms":3.1},{"date":"2027-01-05","sst_c":null,"wave_max_m":null,"wind_max_ms":4.6},{"date":"2027-01-06","sst_c":null,"wave_max_m":null,"wind_max_ms":4.8},{"date":"2027-01-07","sst_c":null,"wave_max_m":null,"wind_max_ms":7.3},{"date":"2027-01-08","sst_c":null,"wave_max_m":null,"wind_max_ms":6.1},{"date":"2027-01-09","sst_c":null,"wave_max_m":null,"wind_max_ms":6.1}],"sst_history":[{"date":"2026-12-23","sst_c":14.3},{"date":"2026-12-24","sst_c":14.1},{"date":"2026-12-25","sst_c":14.1}],"tide_station":"통영 (DT_0014)","tide_date":"2026-12-25","tide_system":"8물때식","lunar_day":17,"tide_no":9,"tide_name":"","tide_label":"9물","low_tide":["03:11","15:56"],"high_tide":["09:56","21:57"],"tide_flows":[{"kn":2.3,"deg":265.5,"peak":"07:22"},{"kn":2.0,"deg":91.5,"peak":"13:54"},null,null],"flow_station":"비진도남측 (16LTC10)"},{"id":"jeju","name":"제주","short":"제주","label_en":"JEJU","lat":33.542,"lon":126.375,"sst_c":17.8,"wave_m":2.8,"wind_ms":13.5,"wind_deg":327,"wind_dir":"북서풍","time":"2026-12-25T20:00:00+09:00","daily":[{"date":"2026-12-25","sst_c":17.9,"wave_max_m":2.96,"wind_max_ms":14.4},{"date":"2026-12-26","sst_c":17.7,"wave_max_m":2.96,"wind_max_ms":12.6},{"date":"2026-12-27","sst_c":17.5,"wave_max_m":2.28,"wind_max_ms":10.8},{"date":"2026-12-28","sst_c":17.4,"wave_max_m":1.26,"wind_max_ms":8.2},{"date":"2026-12-29","sst_c":17.4,"wave_max_m":1.12,"wind_max_ms":5.1},{"date":"2026-12-30","sst_c":17.3,"wave_max_m":0.48,"wind_max_ms":3.0},{"date":"2026-12-31","sst_c":17.2,"wave_max_m":0.92,"wind_max_ms":12.3},{"date":"2027-01-01","sst_c":17.1,"wave_max_m":4.02,"wind_max_ms":15.2},{"date":"2027-01-02","sst_c":null,"wave_max_m":null,"wind_max_ms":11.8},{"date":"2027-01-03","sst_c":null,"wave_max_m":null,"wind_max_ms":7.9},{"date":"2027-01-04","sst_c":null,"wave_max_m":null,"wind_max_ms":5.5},{"date":"2027-01-05","sst_c":null,"wave_max_m":null,"wind_max_ms":5.9},{"date":"2027-01-06","sst_c":null,"wave_max_m":null,"wind_max_ms":7.1},{"date":"2027-01-07","sst_c":null,"wave_max_m":null,"wind_max_ms":6.1},{"date":"2027-01-08","sst_c":null,"wave_max_m":null,"wind_max_ms":8.2},{"date":"2027-01-09","sst_c":null,"wave_max_m":null,"wind_max_ms":6.0}],"sst_history":[{"date":"2026-12-23","sst_c":18.0},{"date":"2026-12-24","sst_c":17.9},{"date":"2026-12-25","sst_c":17.9}],"tide_station":"제주 (DT_0004)","tide_date":"2026-12-25","tide_system":"8물때식","lunar_day":17,"tide_no":9,"tide_name":"","tide_label":"9물","low_tide":["05:16","18:18"],"high_tide":["11:47","23:27"],"tide_flows":[{"kn":0.9,"deg":258.7,"peak":"09:48"},{"kn":0.9,"deg":68.6,"peak":"04:07"},{"kn":0.5,"deg":259.8,"peak":"22:28"},{"kn":1.1,"deg":80.0,"peak":"16:39"}],"flow_station":"제주항 (02JJ-1)"}]}</script>
+  <script type="application/json" id="sea-now-fallback">{"schema_version":1,"updated_at":"2026-12-25T21:18:17+09:00","source":{"name":"Open-Meteo 해양·기상 모델","sst_note":"표층수온·파고: Open-Meteo Marine API (모델 예측값, 관측소 실측 아님)","wind_note":"바람·기온: Open-Meteo Forecast API (10m 풍속, 2m 기온·체감온도)","docs":"https://open-meteo.com/en/docs/marine-weather-api","tide_note":"조석·조류: 국립해양조사원 오픈API(공공데이터포털) 조석예보(시계열)·조류예보 최강창낙조 및 전류·해수유동 관측소 실측 유향·유속","tide_docs":"https://www.data.go.kr/data/15156022/openapi.do"},"regions":[{"id":"west","name":"서해·인천/영종","short":"서해·영종","label_en":"WEST","lat":37.458,"lon":126.458,"sst_c":8.6,"wave_m":0.96,"wind_ms":14.6,"wind_deg":332,"wind_dir":"북서풍","air_temp_c":-6.2,"feels_like_c":-17.5,"time":"2026-12-25T21:00:00+09:00","daily":[{"date":"2026-12-25","sst_c":8.6,"wave_max_m":1.02,"wind_max_ms":15.8},{"date":"2026-12-26","sst_c":7.1,"wave_max_m":0.9,"wind_max_ms":14.2},{"date":"2026-12-27","sst_c":6.1,"wave_max_m":0.92,"wind_max_ms":13.6},{"date":"2026-12-28","sst_c":5.6,"wave_max_m":1.04,"wind_max_ms":12.2},{"date":"2026-12-29","sst_c":4.9,"wave_max_m":0.4,"wind_max_ms":6.2},{"date":"2026-12-30","sst_c":4.5,"wave_max_m":0.26,"wind_max_ms":3.9},{"date":"2026-12-31","sst_c":4.6,"wave_max_m":0.84,"wind_max_ms":10.3},{"date":"2027-01-01","sst_c":4.6,"wave_max_m":1.58,"wind_max_ms":15.4},{"date":"2027-01-02","sst_c":null,"wave_max_m":null,"wind_max_ms":13.5},{"date":"2027-01-03","sst_c":null,"wave_max_m":null,"wind_max_ms":6.5},{"date":"2027-01-04","sst_c":null,"wave_max_m":null,"wind_max_ms":3.6},{"date":"2027-01-05","sst_c":null,"wave_max_m":null,"wind_max_ms":7.2},{"date":"2027-01-06","sst_c":null,"wave_max_m":null,"wind_max_ms":7.3},{"date":"2027-01-07","sst_c":null,"wave_max_m":null,"wind_max_ms":5.8},{"date":"2027-01-08","sst_c":null,"wave_max_m":null,"wind_max_ms":9.1},{"date":"2027-01-09","sst_c":null,"wave_max_m":null,"wind_max_ms":8.4}],"sst_history":[{"date":"2026-12-23","sst_c":7.6},{"date":"2026-12-24","sst_c":8.1},{"date":"2026-12-25","sst_c":8.6}],"tide_station":"소무의도 (DT_0093)","tide_date":"2026-12-25","tide_system":"7물때식","lunar_day":17,"tide_no":8,"tide_name":"","tide_label":"8물","low_tide":["11:33"],"high_tide":["05:18","17:54"],"tide_flows":[{"kn":1.4,"deg":41.8,"peak":"01:53"},{"kn":1.7,"deg":216.1,"peak":"08:48"},{"kn":1.8,"deg":45.2,"peak":"13:59"},{"kn":1.6,"deg":217.1,"peak":"22:15"}],"flow_station":"인천대교 (16LTC01)","obs_flow":{"name":"인천항 HF레이더","time":"18:00","dir_deg":54.4,"speed_kn":0.5,"lat":37.395,"lon":126.548}},{"id":"east","name":"동해·강릉","short":"동해·강릉","label_en":"EAST","lat":37.792,"lon":129.125,"sst_c":9.1,"wave_m":2.5,"wind_ms":11.1,"wind_deg":294,"wind_dir":"북서풍","air_temp_c":-1.4,"feels_like_c":-10.5,"time":"2026-12-25T21:00:00+09:00","daily":[{"date":"2026-12-25","sst_c":8.9,"wave_max_m":2.88,"wind_max_ms":16.0},{"date":"2026-12-26","sst_c":9.3,"wave_max_m":3.3,"wind_max_ms":11.4},{"date":"2026-12-27","sst_c":9.4,"wave_max_m":1.88,"wind_max_ms":9.5},{"date":"2026-12-28","sst_c":9.6,"wave_max_m":0.72,"wind_max_ms":8.3},{"date":"2026-12-29","sst_c":9.9,"wave_max_m":0.78,"wind_max_ms":3.4},{"date":"2026-12-30","sst_c":10.9,"wave_max_m":0.76,"wind_max_ms":3.4},{"date":"2026-12-31","sst_c":11.8,"wave_max_m":0.68,"wind_max_ms":2.9},{"date":"2027-01-01","sst_c":11.8,"wave_max_m":2.38,"wind_max_ms":15.1},{"date":"2027-01-02","sst_c":null,"wave_max_m":null,"wind_max_ms":8.3},{"date":"2027-01-03","sst_c":null,"wave_max_m":null,"wind_max_ms":5.2},{"date":"2027-01-04","sst_c":null,"wave_max_m":null,"wind_max_ms":2.4},{"date":"2027-01-05","sst_c":null,"wave_max_m":null,"wind_max_ms":3.3},{"date":"2027-01-06","sst_c":null,"wave_max_m":null,"wind_max_ms":3.9},{"date":"2027-01-07","sst_c":null,"wave_max_m":null,"wind_max_ms":3.1},{"date":"2027-01-08","sst_c":null,"wave_max_m":null,"wind_max_ms":5.1},{"date":"2027-01-09","sst_c":null,"wave_max_m":null,"wind_max_ms":5.2}],"sst_history":[{"date":"2026-12-23","sst_c":8.6},{"date":"2026-12-24","sst_c":8.7},{"date":"2026-12-25","sst_c":8.9}],"tide_station":"강릉항 (SO_0733)","tide_date":"2026-12-25","tide_system":"8물때식","lunar_day":17,"tide_no":9,"tide_name":"","tide_label":"9물","low_tide":["10:24"],"high_tide":["02:31","17:35"]},{"id":"south","name":"남해·거제/여수","short":"남해·거제","label_en":"SOUTH","lat":34.792,"lon":128.375,"sst_c":14.0,"wave_m":0.66,"wind_ms":13.8,"wind_deg":328,"wind_dir":"북서풍","air_temp_c":2.1,"feels_like_c":-7.9,"time":"2026-12-25T21:00:00+09:00","daily":[{"date":"2026-12-25","sst_c":14.1,"wave_max_m":0.74,"wind_max_ms":15.7},{"date":"2026-12-26","sst_c":13.8,"wave_max_m":0.58,"wind_max_ms":11.5},{"date":"2026-12-27","sst_c":13.5,"wave_max_m":0.52,"wind_max_ms":10.5},{"date":"2026-12-28","sst_c":13.4,"wave_max_m":0.72,"wind_max_ms":11.1},{"date":"2026-12-29","sst_c":13.4,"wave_max_m":0.48,"wind_max_ms":4.5},{"date":"2026-12-30","sst_c":13.2,"wave_max_m":0.3,"wind_max_ms":4.4},{"date":"2026-12-31","sst_c":13.2,"wave_max_m":0.64,"wind_max_ms":6.4},{"date":"2027-01-01","sst_c":13.0,"wave_max_m":1.46,"wind_max_ms":12.9},{"date":"2027-01-02","sst_c":null,"wave_max_m":null,"wind_max_ms":7.9},{"date":"2027-01-03","sst_c":null,"wave_max_m":null,"wind_max_ms":5.6},{"date":"2027-01-04","sst_c":null,"wave_max_m":null,"wind_max_ms":3.1},{"date":"2027-01-05","sst_c":null,"wave_max_m":null,"wind_max_ms":4.6},{"date":"2027-01-06","sst_c":null,"wave_max_m":null,"wind_max_ms":4.8},{"date":"2027-01-07","sst_c":null,"wave_max_m":null,"wind_max_ms":7.3},{"date":"2027-01-08","sst_c":null,"wave_max_m":null,"wind_max_ms":6.1},{"date":"2027-01-09","sst_c":null,"wave_max_m":null,"wind_max_ms":6.1}],"sst_history":[{"date":"2026-12-23","sst_c":14.3},{"date":"2026-12-24","sst_c":14.1},{"date":"2026-12-25","sst_c":14.1}],"tide_station":"통영 (DT_0014)","tide_date":"2026-12-25","tide_system":"8물때식","lunar_day":17,"tide_no":9,"tide_name":"","tide_label":"9물","low_tide":["03:11","15:56"],"high_tide":["09:56","21:57"],"tide_flows":[{"kn":2.3,"deg":265.5,"peak":"07:22"},{"kn":2.0,"deg":91.5,"peak":"13:54"},null,null],"flow_station":"비진도남측 (16LTC10)"},{"id":"jeju","name":"제주","short":"제주","label_en":"JEJU","lat":33.542,"lon":126.375,"sst_c":17.8,"wave_m":3.06,"wind_ms":13.1,"wind_deg":329,"wind_dir":"북서풍","air_temp_c":3.1,"feels_like_c":-6.1,"time":"2026-12-25T21:00:00+09:00","daily":[{"date":"2026-12-25","sst_c":17.9,"wave_max_m":3.08,"wind_max_ms":14.4},{"date":"2026-12-26","sst_c":17.7,"wave_max_m":3.08,"wind_max_ms":12.6},{"date":"2026-12-27","sst_c":17.5,"wave_max_m":2.3,"wind_max_ms":10.8},{"date":"2026-12-28","sst_c":17.4,"wave_max_m":1.36,"wind_max_ms":8.2},{"date":"2026-12-29","sst_c":17.4,"wave_max_m":1.18,"wind_max_ms":4.6},{"date":"2026-12-30","sst_c":17.3,"wave_max_m":0.56,"wind_max_ms":3.3},{"date":"2026-12-31","sst_c":17.1,"wave_max_m":2.06,"wind_max_ms":12.3},{"date":"2027-01-01","sst_c":16.9,"wave_max_m":4.8,"wind_max_ms":15.2},{"date":"2027-01-02","sst_c":null,"wave_max_m":null,"wind_max_ms":11.8},{"date":"2027-01-03","sst_c":null,"wave_max_m":null,"wind_max_ms":7.9},{"date":"2027-01-04","sst_c":null,"wave_max_m":null,"wind_max_ms":5.5},{"date":"2027-01-05","sst_c":null,"wave_max_m":null,"wind_max_ms":5.9},{"date":"2027-01-06","sst_c":null,"wave_max_m":null,"wind_max_ms":7.1},{"date":"2027-01-07","sst_c":null,"wave_max_m":null,"wind_max_ms":6.1},{"date":"2027-01-08","sst_c":null,"wave_max_m":null,"wind_max_ms":8.2},{"date":"2027-01-09","sst_c":null,"wave_max_m":null,"wind_max_ms":6.0}],"sst_history":[{"date":"2026-12-23","sst_c":18.0},{"date":"2026-12-24","sst_c":17.9},{"date":"2026-12-25","sst_c":17.9}],"tide_station":"제주 (DT_0004)","tide_date":"2026-12-25","tide_system":"8물때식","lunar_day":17,"tide_no":9,"tide_name":"","tide_label":"9물","low_tide":["05:16","18:18"],"high_tide":["11:47","23:27"],"tide_flows":[{"kn":0.9,"deg":258.7,"peak":"09:48"},{"kn":0.9,"deg":68.6,"peak":"04:07"},{"kn":0.5,"deg":259.8,"peak":"22:28"},{"kn":1.1,"deg":80.0,"peak":"16:39"}],"flow_station":"제주항 (02JJ-1)"}]}</script>
   <script>
 (function () {
   'use strict';
   /* 데이터: static/data/sea-now.json (schema_version 1)
-     기존 키  updated_at, regions[]: id name sst_c wave_m wind_ms wind_dir time
+     기존 키  updated_at, regions[]: id name sst_c wave_m wind_ms wind_dir air_temp_c feels_like_c time
      추가 키(없거나 null 이면 [빈칸])  regions[]:
        daily        [{ "date": "YYYY-MM-DD", "sst_c": 하루 평균, "wave_max_m": 하루 최대, "wind_max_ms": 하루 최대 }]  오늘부터 16개. 9일째부터는 바람만 있음
        sst_history  [{ "date": "YYYY-MM-DD", "sst_c": 숫자|null }]  오래된 날짜부터 3개
@@ -675,6 +695,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function num(v) { return v === null || v === undefined || v === '' || !isFinite(Number(v)) ? null : Number(v); }
+  // 권역 탭 바가 머리말 바로 아래에 붙도록 top(--hdr-h)을 실제 머리말 높이로 맞춥니다
+  function syncHeader() { var hd = document.querySelector('.site-header'); if (hd) { var h = Math.round(hd.getBoundingClientRect().height); if (h > 0) { document.documentElement.style.setProperty('--hdr-h', h + 'px'); } } }
+  syncHeader(); addEventListener('resize', syncHeader); addEventListener('orientationchange', syncHeader);
   function rng(r, u) { return r ? r[0] + '~' + r[1] + u : BLANK; }
   function within(v, r) { return v >= r[0] && v <= r[1]; }
   function kst(iso) { var d = iso ? new Date(iso) : null; return d && !isNaN(d) ? new Date(d.getTime() + 324e5) : null; }
@@ -1167,6 +1190,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
     $('bigt').innerHTML = bigTherm(t);
     $('dials').innerHTML = '<div><dt>수온</dt><dd>' + (t === null ? BLANK : t.toFixed(1) + '<small>℃</small>') + '</dd></div><div><dt>파고</dt><dd>' + (h === null ? BLANK : wave(h).slice(0, -1) + '<small>m</small>') +
       '</dd></div><div><dt>바람 ' + esc(r.wind_dir || '') + (dg === null ? '' : '<svg viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(' + (dg + 180) + 'deg)"><path d="M8 1l5 13-5-3-5 3z"/></svg>') + '</dt><dd>' + (w === null ? BLANK : w.toFixed(1) + '<small>m/s</small>') + '</dd></div>';
+    // 현재 기온·체감온도 (모르는 값은 [빈칸])
+    var at = num(r.air_temp_c), fl = num(r.feels_like_c);
+    $('air-t').innerHTML = at === null ? BLANK : at.toFixed(1) + '<small>℃</small>';
+    $('air-f').innerHTML = fl === null ? BLANK : fl.toFixed(1) + '<small>℃</small>';
     drawSea(h); drawFlag(w);
 
     $('d-alert').innerHTML = r.alert === '' ? '없음' : r.alert ? esc(r.alert) : BLANK;

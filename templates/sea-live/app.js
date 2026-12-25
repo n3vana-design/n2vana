@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   /* 데이터: static/data/sea-now.json (schema_version 1)
-     기존 키  updated_at, regions[]: id name sst_c wave_m wind_ms wind_dir time
+     기존 키  updated_at, regions[]: id name sst_c wave_m wind_ms wind_dir air_temp_c feels_like_c time
      추가 키(없거나 null 이면 [빈칸])  regions[]:
        daily        [{ "date": "YYYY-MM-DD", "sst_c": 하루 평균, "wave_max_m": 하루 최대, "wind_max_ms": 하루 최대 }]  오늘부터 16개. 9일째부터는 바람만 있음
        sst_history  [{ "date": "YYYY-MM-DD", "sst_c": 숫자|null }]  오래된 날짜부터 3개
@@ -86,6 +86,9 @@
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function num(v) { return v === null || v === undefined || v === '' || !isFinite(Number(v)) ? null : Number(v); }
+  // 권역 탭 바가 머리말 바로 아래에 붙도록 top(--hdr-h)을 실제 머리말 높이로 맞춥니다
+  function syncHeader() { var hd = document.querySelector('.site-header'); if (hd) { var h = Math.round(hd.getBoundingClientRect().height); if (h > 0) { document.documentElement.style.setProperty('--hdr-h', h + 'px'); } } }
+  syncHeader(); addEventListener('resize', syncHeader); addEventListener('orientationchange', syncHeader);
   function rng(r, u) { return r ? r[0] + '~' + r[1] + u : BLANK; }
   function within(v, r) { return v >= r[0] && v <= r[1]; }
   function kst(iso) { var d = iso ? new Date(iso) : null; return d && !isNaN(d) ? new Date(d.getTime() + 324e5) : null; }
@@ -578,6 +581,10 @@
     $('bigt').innerHTML = bigTherm(t);
     $('dials').innerHTML = '<div><dt>수온</dt><dd>' + (t === null ? BLANK : t.toFixed(1) + '<small>℃</small>') + '</dd></div><div><dt>파고</dt><dd>' + (h === null ? BLANK : wave(h).slice(0, -1) + '<small>m</small>') +
       '</dd></div><div><dt>바람 ' + esc(r.wind_dir || '') + (dg === null ? '' : '<svg viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(' + (dg + 180) + 'deg)"><path d="M8 1l5 13-5-3-5 3z"/></svg>') + '</dt><dd>' + (w === null ? BLANK : w.toFixed(1) + '<small>m/s</small>') + '</dd></div>';
+    // 현재 기온·체감온도 (모르는 값은 [빈칸])
+    var at = num(r.air_temp_c), fl = num(r.feels_like_c);
+    $('air-t').innerHTML = at === null ? BLANK : at.toFixed(1) + '<small>℃</small>';
+    $('air-f').innerHTML = fl === null ? BLANK : fl.toFixed(1) + '<small>℃</small>';
     drawSea(h); drawFlag(w);
 
     $('d-alert').innerHTML = r.alert === '' ? '없음' : r.alert ? esc(r.alert) : BLANK;

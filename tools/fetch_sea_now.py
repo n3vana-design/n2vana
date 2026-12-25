@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """실시간 바다 상황(sea-live.html) 데이터 수집 스크립트.
 
-■ 수온·파고·바람: 환경변수 없이 Open-Meteo 공개 API(무료·비상업/비키)로 4권역의
-  표층수온·파고·바람을 받아 옵니다.
+■ 수온·파고·바람·기온: 환경변수 없이 Open-Meteo 공개 API(무료·비상업/비키)로 4권역의
+  표층수온·파고·바람·기온·체감온도를 받아 옵니다.
 ■ 조석·조류: 환경변수 DATA_GO_KR_KEY(공공데이터포털 일반 인증키)가 있을 때만
   국립해양조사원 오픈API에서 조석예보(시계열)·조류예보 최강창낙조 및 전류·
   해수유동 관측소 실측 유향·유속을 받아 옵니다. 키가 없으면 조석·조류 항목은
@@ -19,7 +19,7 @@
   "source": {
     "name": "Open-Meteo 해양·기상 모델",
     "sst_note": "표층수온·파고: Open-Meteo Marine API (모델 예측값, 관측소 실측 아님)",
-    "wind_note": "바람: Open-Meteo Forecast API (10m 풍속)",
+    "wind_note": "바람·기온: Open-Meteo Forecast API (10m 풍속, 2m 기온·체감온도)",
     "docs": "https://open-meteo.com/en/docs/marine-weather-api",
     "tide_note": "조석·조류: 국립해양조사원 오픈API(공공데이터포털) 예보",
     "tide_docs": "https://www.data.go.kr/data/15156022/openapi.do"
@@ -32,6 +32,7 @@
       "label_en": "WEST",
       "lat": 37.45, "lon": 126.45,  # 대표 좌표 (Open-Meteo 가 격자에 맞춰 스냅한 값)
       "sst_c": 6.7, "wave_m": 0.2, "wind_ms": 5.6, "wind_deg": 194, "wind_dir": "남풍",
+      "air_temp_c": -1.2, "feels_like_c": -8.5,   # 현재 기온·체감온도 (℃, 소수 1자리. 모르면 null)
       "time": "2026-12-25T18:00+09:00",
       "daily": [...], "sst_history": [...],
       # ── 조석·조류 (DATA_GO_KR_KEY 있을 때만. 없으면 null/빈 배열) ──
@@ -171,7 +172,7 @@ def fetch_region(region: dict, now: dt.datetime) -> dict:
             {
                 "latitude": lat,
                 "longitude": lon,
-                "current": "wind_speed_10m,wind_direction_10m",
+                "current": "wind_speed_10m,wind_direction_10m,temperature_2m,apparent_temperature",
                 "daily": "wind_speed_10m_max",
                 "forecast_days": WIND_DAYS,
                 "timezone": "Asia/Seoul",
@@ -179,7 +180,8 @@ def fetch_region(region: dict, now: dt.datetime) -> dict:
         )
     )
     out = dict(region)
-    out.update({"sst_c": None, "wave_m": None, "wind_ms": None, "wind_deg": None, "wind_dir": "", "time": ""})
+    out.update({"sst_c": None, "wave_m": None, "wind_ms": None, "wind_deg": None, "wind_dir": "",
+                "air_temp_c": None, "feels_like_c": None, "time": ""})
     today = now.date()
     dates = [(today + dt.timedelta(days=i)).isoformat() for i in range(max(MARINE_DAYS, WIND_DAYS))]
     daily = {d: {"date": d, "sst_c": None, "wave_max_m": None, "wind_max_ms": None} for d in dates}
@@ -233,6 +235,10 @@ def fetch_region(region: dict, now: dt.datetime) -> dict:
             deg = round(float(cur["wind_direction_10m"]))
             out["wind_deg"] = deg
             out["wind_dir"] = wind_dir_ko(deg)
+        if cur.get("temperature_2m") is not None:
+            out["air_temp_c"] = round(float(cur["temperature_2m"]), 1)
+        if cur.get("apparent_temperature") is not None:
+            out["feels_like_c"] = round(float(cur["apparent_temperature"]), 1)
         wd = wind.get("daily", {})
         for d, v in zip(wd.get("time", []), wd.get("wind_speed_10m_max", [])):
             if d in daily and v is not None:
@@ -656,7 +662,7 @@ def main() -> None:
         "source": {
             "name": "Open-Meteo 해양·기상 모델",
             "sst_note": "표층수온·파고: Open-Meteo Marine API (모델 예측값, 관측소 실측 아님)",
-            "wind_note": "바람: Open-Meteo Forecast API (10m 풍속)",
+            "wind_note": "바람·기온: Open-Meteo Forecast API (10m 풍속, 2m 기온·체감온도)",
             "docs": "https://open-meteo.com/en/docs/marine-weather-api",
             "tide_note": "조석·조류: 국립해양조사원 오픈API(공공데이터포털) 조석예보(시계열)·조류예보 최강창낙조 및 전류·해수유동 관측소 실측 유향·유속",
             "tide_docs": "https://www.data.go.kr/data/15156022/openapi.do",
@@ -668,6 +674,7 @@ def main() -> None:
     print(f"saved {OUT_PATH.relative_to(ROOT)} · {now.isoformat()}")
     for r in regions:
         print(f"  {r['id']:5} {r['sst_c']}℃  wave {r['wave_m']}m  wind {r['wind_ms']}m/s {r['wind_dir']}"
+              f"  air {r.get('air_temp_c')}℃ (체감 {r.get('feels_like_c')}℃)"
               f"  | 물때 {r.get('tide_label', '-')} 간조 {r.get('low_tide')}")
 
 

@@ -814,6 +814,15 @@ input {
   font-variant-numeric: tabular-nums;
 }
 
+.hs-sub [hidden] {
+  display: none;
+}
+
+.hs-sub #hs-air {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 .hs-cta {
   display: flex;
   align-items: center;

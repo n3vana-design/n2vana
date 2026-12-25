@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>뭐라도 — 바다낚시·해루질 실전 노트</title>
-  <subtitle>무늬오징어·문어·갑오징어·주꾸미 같은 두족류 낚시 조행기와 채비·장비 이야기, 갯벌 해루질 현장 기록, 직접 챙긴 수산물 손질·요리까지 바다에서 겪은 실전 노하우를 정리합니다.</subtitle>
+  <title>뭐라도 — 실시간 바다·물때·조류 · 낚시·해루질 가이드</title>
+  <subtitle>실시간 바다 상황(물때·조류·수온·파고·바람·기온)과 무늬오징어·문어·갑오징어·주꾸미 같은 두족류 낚시·해루질 조행기, 채비·장비 이야기, 수산물 손질·요리까지 바다에서 겪은 실전 노하우를 정리합니다.</subtitle>
   <link href="https://www.n2vana.com/"/>
   <link rel="self" href="https://www.n2vana.com/feed.xml"/>
   <id>https://www.n2vana.com/</id>

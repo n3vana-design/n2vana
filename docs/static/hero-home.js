@@ -67,6 +67,13 @@
     $('hs-wind').innerHTML = val(r.wind_ms, 'm/s');
     $('hs-low').innerHTML = lows.length ? esc(lows.join(' · ')) : BLANK;
     $('hs-winddir').textContent = r.wind_dir ? ('풍향 ' + r.wind_dir) : '';
+    // 기온·체감온도: 값이 없으면 빈칸 글자 없이 줄에서 숨깁니다
+    var at = num(r.air_temp_c), fl = num(r.feels_like_c), airTxt = '';
+    if (at !== null && fl !== null) { airTxt = '기온 ' + at.toFixed(1) + '℃ (체감 ' + fl.toFixed(1) + '℃)'; }
+    else if (at !== null) { airTxt = '기온 ' + at.toFixed(1) + '℃'; }
+    else if (fl !== null) { airTxt = '체감 ' + fl.toFixed(1) + '℃'; }
+    var airEl = $('hs-air');
+    if (airEl) { airEl.textContent = airTxt; airEl.hidden = !airTxt; }
     $('hs-cta').setAttribute('href', 'sea-live.html?r=' + cur);
     $('hs-stamp').textContent = stamp(DATA && DATA.updated_at) + ' · Open-Meteo · 해양조사원';
     for (i = 0; i < tabs.length; i++) { tabs[i].setAttribute('aria-pressed', String(tabs[i].getAttribute('data-r') === cur)); }

@@ -1,16 +1,20 @@
   <main id="main">
+    <div class="regbar" id="regbar">
+      <div class="wrap">
+        <div class="seg" id="seg" role="group" aria-label="권역 선택">
+          <button type="button" data-id="west" aria-pressed="true">서해</button>
+          <button type="button" data-id="east" aria-pressed="false">동해</button>
+          <button type="button" data-id="south" aria-pressed="false">남해</button>
+          <button type="button" data-id="jeju" aria-pressed="false">제주</button>
+        </div>
+      </div>
+    </div>
     <section class="now" aria-labelledby="now-title">
       <div class="hero">
         <canvas class="sea" id="sea" aria-hidden="true"></canvas>
         <canvas id="flag" aria-hidden="true"></canvas>
         <p class="fbox" id="fbox"><span id="bft"></span></p>
         <div class="wrap">
-          <div class="seg" id="seg" role="group" aria-label="권역 선택">
-            <button type="button" data-id="west" aria-pressed="true">서해</button>
-            <button type="button" data-id="east" aria-pressed="false">동해</button>
-            <button type="button" data-id="south" aria-pressed="false">남해</button>
-            <button type="button" data-id="jeju" aria-pressed="false">제주</button>
-          </div>
           <div class="cat" id="cat" role="group" aria-label="두족류·어류·해루질 전환">
             <button type="button" data-id="ceph" aria-pressed="true">두족류</button>
             <button type="button" data-id="fin" aria-pressed="false">어류</button>
@@ -22,6 +26,10 @@
             <div class="bigt" id="bigt"></div>
             <dl class="dials" id="dials"></dl>
           </div>
+          <dl class="air" id="air" aria-label="기온과 체감온도">
+            <div><dt>기온</dt><dd id="air-t"></dd></div>
+            <div><dt>체감</dt><dd id="air-f"></dd></div>
+          </dl>
         </div>
       </div>
       <div class="wrap tide">
