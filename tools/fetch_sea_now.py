@@ -30,7 +30,13 @@ API 키 없이 Open-Meteo 공개 API(무료·비상업/비키)로 4권역의 표
       "wind_ms": 5.6,               # 10m 풍속 m/s
       "wind_deg": 194,              # 풍향 도 (0=북, 90=동)
       "wind_dir": "남풍",
-      "time": "2026-12-22T23:00+09:00"  # 수온·파고 기준 시각
+      "time": "2026-12-22T23:00+09:00", # 수온·파고 기준 시각
+      "daily": [                        # 오늘부터 16일. 수온·파고는 8일까지, 그 뒤와 빈 값은 null
+        { "date": "2026-12-22", "sst_c": 6.8, "wave_max_m": 0.4, "wind_max_ms": 6.1 }
+      ],
+      "sst_history": [                  # 그제·어제·오늘 하루 평균 수온
+        { "date": "2026-12-20", "sst_c": 7.0 }
+      ]                                 # daily 의 sst_c 도 하루 평균, wave_max_m·wind_max_ms 하루 최대
     }
   ]
 }
@@ -44,6 +50,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import sys
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -53,6 +60,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "static" / "data" / "sea-now.json"
 TZ = ZoneInfo("Asia/Seoul")
 TIMEOUT = 30
+HISTORY_DAYS = 2  # 최근 3일 수온 차트용: 그제·어제
+MARINE_DAYS = 8   # 수온·파고: Open-Meteo Marine API 의 최대 일수
+WIND_DAYS = 16    # 바람: Open-Meteo Forecast API 의 최대 일수
 
 REGIONS = [
     {"id": "west", "name": "서해·인천/영종", "short": "서해·영종", "label_en": "WEST", "lat": 37.45, "lon": 126.45},
@@ -66,8 +76,15 @@ WIND_DIR_KO = ["북풍", "북동풍", "동풍", "남동풍", "남풍", "남서�
 
 def fetch_json(url: str) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (n2vana sea-live fetch)"})
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as res:
-        return json.loads(res.read().decode("utf-8"))
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as res:
+                return json.loads(res.read().decode("utf-8"))
+        except Exception:  # noqa: BLE001 — 잠깐 끊긴 것이면 다시 시도
+            if attempt == 2:
+                raise
+            time.sleep(3 * (attempt + 1))
+    raise RuntimeError("unreachable")
 
 
 def wind_dir_ko(deg: float | None) -> str:
@@ -75,6 +92,16 @@ def wind_dir_ko(deg: float | None) -> str:
         return ""
     idx = int(((deg % 360) + 22.5) // 45) % 8
     return WIND_DIR_KO[idx]
+
+
+def daily_marine(hourly: dict) -> dict[str, dict]:
+    """시간별 수온·파고를 날짜별 평균 수온과 최대 파고로 묶는다. 빠진 시간은 건너뛴다."""
+    days: dict[str, dict] = {}
+    for key, name in (("sea_surface_temperature", "sst"), ("wave_height", "wave")):
+        for t, v in zip(hourly.get("time", []), hourly.get(key, [])):
+            if v is not None:
+                days.setdefault(t[:10], {}).setdefault(name, []).append(float(v))
+    return days
 
 
 def fetch_region(region: dict, now: dt.datetime) -> dict:
@@ -87,7 +114,8 @@ def fetch_region(region: dict, now: dt.datetime) -> dict:
                 "longitude": lon,
                 "hourly": "sea_surface_temperature,wave_height",
                 "timezone": "Asia/Seoul",
-                "forecast_days": 1,
+                "past_days": HISTORY_DAYS,
+                "forecast_days": MARINE_DAYS,
             }
         )
     )
@@ -98,16 +126,33 @@ def fetch_region(region: dict, now: dt.datetime) -> dict:
                 "latitude": lat,
                 "longitude": lon,
                 "current": "wind_speed_10m,wind_direction_10m",
+                "daily": "wind_speed_10m_max",
+                "forecast_days": WIND_DAYS,
                 "timezone": "Asia/Seoul",
             }
         )
     )
     out = dict(region)
     out.update({"sst_c": None, "wave_m": None, "wind_ms": None, "wind_deg": None, "wind_dir": "", "time": ""})
+    today = now.date()
+    dates = [(today + dt.timedelta(days=i)).isoformat() for i in range(max(MARINE_DAYS, WIND_DAYS))]
+    daily = {d: {"date": d, "sst_c": None, "wave_max_m": None, "wind_max_ms": None} for d in dates}
+    out["daily"] = list(daily.values())
+    past = [(today - dt.timedelta(days=i)).isoformat() for i in range(HISTORY_DAYS, -1, -1)]
+    history = {d: {"date": d, "sst_c": None} for d in past}
+    out["sst_history"] = list(history.values())
     try:
         marine = fetch_json(marine_url)
         hourly = marine.get("hourly", {})
         times = hourly.get("time", [])
+        for d, v in daily_marine(hourly).items():
+            if d in history and v.get("sst"):
+                history[d]["sst_c"] = round(sum(v["sst"]) / len(v["sst"]), 1)
+            if d in daily:
+                if v.get("sst"):
+                    daily[d]["sst_c"] = round(sum(v["sst"]) / len(v["sst"]), 1)
+                if v.get("wave"):
+                    daily[d]["wave_max_m"] = round(max(v["wave"]), 2)
         sst = hourly.get("sea_surface_temperature", [])
         wave = hourly.get("wave_height", [])
         if times:
@@ -142,6 +187,10 @@ def fetch_region(region: dict, now: dt.datetime) -> dict:
             deg = round(float(cur["wind_direction_10m"]))
             out["wind_deg"] = deg
             out["wind_dir"] = wind_dir_ko(deg)
+        wd = wind.get("daily", {})
+        for d, v in zip(wd.get("time", []), wd.get("wind_speed_10m_max", [])):
+            if d in daily and v is not None:
+                daily[d]["wind_max_ms"] = round(float(v) / 3.6, 1)
     except Exception as exc:  # noqa: BLE001
         print(f"[warn] wind {region['id']}: {exc}", file=sys.stderr)
     return out
@@ -150,6 +199,9 @@ def fetch_region(region: dict, now: dt.datetime) -> dict:
 def main() -> None:
     now = dt.datetime.now(TZ).replace(microsecond=0)
     regions = [fetch_region(r, now) for r in REGIONS]
+    if all(r["sst_c"] is None and r["wave_m"] is None and r["wind_ms"] is None for r in regions):
+        # 전부 실패했는데 저장하면 빈 값에 새 시각이 찍힌다. 기존 파일을 그대로 두고 실패로 끝낸다.
+        raise SystemExit("[error] 네 권역 값을 하나도 받지 못해 sea-now.json 을 바꾸지 않았습니다.")
     data = {
         "schema_version": 1,
         "updated_at": now.isoformat(),

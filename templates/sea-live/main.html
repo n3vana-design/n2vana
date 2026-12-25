@@ -1,0 +1,171 @@
+  <main id="main">
+    <section class="now" aria-labelledby="now-title">
+      <div class="hero">
+        <canvas class="sea" id="sea" aria-hidden="true"></canvas>
+        <canvas id="flag" aria-hidden="true"></canvas>
+        <p class="fbox" id="fbox"><span id="bft"></span></p>
+        <div class="wrap">
+          <div class="seg" id="seg" role="group" aria-label="권역 선택">
+            <button type="button" data-id="west" aria-pressed="true">서해</button>
+            <button type="button" data-id="east" aria-pressed="false">동해</button>
+            <button type="button" data-id="south" aria-pressed="false">남해</button>
+            <button type="button" data-id="jeju" aria-pressed="false">제주</button>
+          </div>
+          <div class="cat" id="cat" role="group" aria-label="두족류·어류·해루질 전환">
+            <button type="button" data-id="ceph" aria-pressed="true">두족류</button>
+            <button type="button" data-id="fin" aria-pressed="false">어류</button>
+            <button type="button" data-id="hae" aria-pressed="false">해루질</button>
+          </div>
+          <h1 id="now-title">오늘 바다, 나가도 될까요?</h1>
+          <div id="verdict" aria-live="polite"><strong>불러오는 중</strong></div>
+          <div class="dialrow">
+            <div class="bigt" id="bigt"></div>
+            <dl class="dials" id="dials"></dl>
+          </div>
+        </div>
+      </div>
+      <div class="wrap tide">
+        <div class="tide-top"><h2>오늘 물때와 조류</h2><span>서해·인천/영종 기준</span></div>
+        <div class="mul" id="mul"><b id="mul-v"></b><i id="mul-d" aria-hidden="true"></i></div>
+        <div class="tide-grid">
+          <div>
+            <div class="tabs" id="tabs" role="group" aria-label="들물·썰물 구간 선택">
+              <button type="button" data-id="0" aria-pressed="true">들물1</button>
+              <button type="button" data-id="1" aria-pressed="false">썰물1</button>
+              <button type="button" data-id="2" aria-pressed="false">들물2</button>
+              <button type="button" data-id="3" aria-pressed="false">썰물2</button>
+            </div>
+            <div class="uwbox" id="uwbox"></div>
+            <ol class="steps" id="steps"><li>1단계<br>~0.5</li><li>2단계<br>~1.0</li><li>3단계<br>~1.5</li><li>4단계<br>~2.0</li><li>5단계<br>2.0~</li></ol>
+          </div>
+          <div>
+            <dl class="vals">
+              <div><dt>유속</dt><dd id="fl-v"></dd></div>
+              <div><dt>유향</dt><dd id="fl-d"></dd></div>
+              <div><dt>최강유속 시각</dt><dd id="fl-t"></dd></div>
+            </dl>
+            <details class="rule">
+              <summary>물때와 조류는 이렇게 봅니다</summary>
+              <ul>
+                <li>물때는 하루 전체의 힘을 나타내는 이름입니다. 물때로 유속을 짐작하거나 계산하지 않습니다.</li>
+                <li>조류는 들물·썰물 구간마다 받은 유속만 표시합니다. 자료가 없으면 <span class="blank">[빈칸]</span>이고 그림도 회색으로 멈춥니다.</li>
+                <li>단계는 0.5노트 간격으로 나눈 표시이며 공식 등급이 아닙니다. 신호등에는 쓰지 않습니다.</li>
+                <li>그림은 구분하기 쉽게 들물은 오른쪽, 썰물은 왼쪽으로 흐릅니다. 실제 방향은 유향을 보세요.</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+      <div class="wrap board">
+      <div>
+      <noscript><p class="note">자바스크립트를 켜면 요약표와 지도 전환이 보입니다. 꺼진 상태에서는 아래 공식 사이트 링크를 이용하세요.</p></noscript>
+      <table class="sum">
+        <caption class="sr-only">어종별 출조 요약표</caption>
+        <tbody id="sum"></tbody>
+      </table>
+      <p class="key" id="key"><span><i class="k-a"></i>활성 수온</span><span><i class="k-o"></i>최적 수온</span><span><i class="k-t"></i>자료 수온</span><span><i class="k-n"></i>기준 [빈칸]</span></p>
+      </div>
+      <div>
+      <dl class="today">
+        <div><dt>기상특보</dt><dd id="d-alert"></dd></div>
+        <div><dt>물때</dt><dd id="d-tide"></dd></div>
+        <div><dt>간조 시각</dt><dd id="d-low"></dd></div>
+      </dl>
+      <p class="note">이 표는 기상특보를 반영하지 못할 수 있습니다. 출발 전 <a href="https://www.weather.go.kr/" target="_blank" rel="noopener">기상청 특보</a>를 꼭 확인하세요.</p>
+      <details class="rule" id="rule-hae" hidden>
+        <summary>해루질 신호등은 이렇게 정합니다</summary>
+        <ul>
+          <li>서해·인천/영종 자료로만 봅니다.</li>
+          <li><span data-lamp="0" role="img" aria-label="빨간불"></span> <b>보류</b> · 특보, 금어기, 바람 8m/s 이상, 파고 1.5m 이상, 또는 바람·파고·간조 시각 자료 없음</li>
+          <li><span data-lamp="1" role="img" aria-label="노란불"></span> <b>보통</b> · 위에 걸리지 않지만 오늘 자료가 아니거나, 바람·파고가 주의 단계이거나, 권장 물때가 <span class="blank">[빈칸]</span>이거나 맞지 않음</li>
+          <li><span data-lamp="2" role="img" aria-label="초록불"></span> <b>좋음</b> · 바람 5m/s 이하, 파고 1m 이하이고 오늘 물때가 권장 물때에 듦</li>
+          <li>바람·파고 숫자는 두족류·어류 탭의 배낚시 기준을 빌린 것으로, 갯벌 안전 기준이 아닙니다.</li>
+          <li>금어기·금지체장은 <a class="link" href="https://www.law.go.kr/법령/수산자원관리법시행령" target="_blank" rel="noopener">수산자원관리법 시행령</a> 별표 1·2와 <a class="link" href="https://www.incheon.go.kr/ocean/OC020701" target="_blank" rel="noopener">인천시 안내표</a>에서 옮겼습니다. 시·도 고시로 바뀔 수 있습니다.</li>
+          <li>마을어장 출입·채취 규정 <span class="blank">[빈칸]</span> · 지역 어촌계와 해경 안내를 확인하세요.</li>
+        </ul>
+      </details>
+      <details class="rule" id="rule-fish">
+        <summary>신호등은 이렇게 정합니다</summary>
+        <ul>
+          <li><span data-lamp="2" role="img" aria-label="초록불"></span> <b>좋음</b> · 수온이 최적 범위이고 바람 5m/s 이하, 파고 1m 이하</li>
+          <li><span data-lamp="1" role="img" aria-label="노란불"></span> <b>보통</b> · 수온이 활성 범위이거나 바람 5~8m/s, 파고 1~1.5m</li>
+          <li><span data-lamp="0" role="img" aria-label="빨간불"></span> <b>보류</b> · 수온이 활성 범위 밖이거나 바람 8m/s 이상, 파고 1.5m 이상, 또는 자료 없음</li>
+          <li>수온·바람·파고 가운데 가장 나쁜 항목을 따릅니다. 오늘 자료가 아니거나 수온 기준이 <span class="blank">[빈칸]</span>인 어종에는 <span data-lamp="2" role="img" aria-label="초록불"></span>을 주지 않습니다.</li>
+          <li>바람·파고 기준은 <a class="link" href="posts/2026-07-18-donghae-bigfin-octopus-weather.html">동해 피문어 날씨 글</a>의 값을 모든 어종에 똑같이 적용했습니다. 갯바위·해루질의 안전 기준이 아닙니다.</li>
+          <li>문어는 동해에서 피문어, 나머지 권역에서 돌문어 기준으로 봅니다. 시즌과 금어기는 신호등에 들어 있지 않습니다.</li>
+        </ul>
+      </details>
+      </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+    <section class="sec" aria-labelledby="week-title">
+      <h2 id="week-title">8일 전망</h2>
+      <p class="sec-lead" id="wk-sum"></p>
+      <table class="wk"><caption class="sr-only">날짜별 어종 신호등과 수온·파고·바람</caption><thead id="wk-h"></thead><tbody id="wk-b"></tbody></table>
+      <h3 class="wk-h3">9~16일째 바람</h3>
+      <table class="wk"><caption class="sr-only">9일째부터 16일째까지 하루 최대 바람</caption><thead id="wk-h2"></thead><tbody id="wk-b2"></tbody></table>
+      <p class="note" id="wk-note"></p>
+    </section>
+
+    <section class="sec" aria-labelledby="trend-title">
+      <h2 id="trend-title">최근 3일 수온 변화</h2>
+      <div class="trend">
+        <div class="trend-top"><span id="tr-name"></span><span class="tag" id="tr-tag"></span></div>
+        <div id="chart"></div>
+        <dl class="cmp" id="cmp"></dl>
+        <p class="note" id="tr-note"></p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="regs-title">
+      <h2 id="regs-title">4권역 수온·파고·바람</h2>
+      <p class="sec-lead" id="stamp"></p>
+      <ul class="regs" id="regs"></ul>
+      <p class="note">Open-Meteo 예보모델 값이며 관측소 실측이 아닙니다. 해안 바로 앞은 수심과 조류에 따라 다를 수 있습니다.</p>
+    </section>
+
+    <section class="sec" aria-labelledby="windy-title">
+      <h2 id="windy-title">윈디 바다 지도</h2>
+      <div class="box windy">
+        <div class="bar">
+          <p id="lb-o">보기</p>
+          <div class="btns" id="ov" role="group" aria-labelledby="lb-o">
+            <button type="button" data-id="wind" aria-pressed="true">바람</button>
+            <button type="button" data-id="waves" aria-pressed="false">파고</button>
+            <button type="button" data-id="swell" aria-pressed="false">너울</button>
+            <button type="button" data-id="sst" aria-pressed="false">수온</button>
+          </div>
+          <p id="lb-r">지역</p>
+          <div class="btns r" id="rg" role="group" aria-labelledby="lb-r">
+            <button type="button" data-id="all" aria-pressed="true">전국</button>
+            <button type="button" data-id="west" aria-pressed="false">서해</button>
+            <button type="button" data-id="east" aria-pressed="false">동해</button>
+            <button type="button" data-id="south" aria-pressed="false">남해</button>
+            <button type="button" data-id="jeju" aria-pressed="false">제주</button>
+          </div>
+        </div>
+        <iframe id="windy-frame" title="윈디 실시간 바다 지도 — 바람·파도·너울·수온" src="https://embed.windy.com/embed2.html?lat=36.30&amp;lon=127.80&amp;detailLat=36.30&amp;detailLon=127.80&amp;width=1200&amp;height=560&amp;zoom=6&amp;level=surface&amp;overlay=wind&amp;product=ecmwf&amp;menu=true&amp;message=true&amp;marker=true&amp;calendar=now&amp;pressure=true&amp;type=map&amp;location=coordinates&amp;detail=&amp;metricWind=m%2Fs&amp;metricTemp=%C2%B0C&amp;radarRange=-1" width="1200" height="560" loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="open" id="windy-open" href="https://www.windy.com/" target="_blank" rel="noopener">윈디에서 크게 보기 ↗</a>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="check-title">
+      <h2 id="check-title">출발 전 공식 자료 확인</h2>
+      <ul class="checks">
+        <li><a href="https://www.weather.go.kr/" target="_blank" rel="noopener"><strong>기상청</strong><span>풍랑·강풍 특보와 해상 예보</span></a></li>
+        <li><a href="https://www.khoa.go.kr/oceandata/main.do" target="_blank" rel="noopener"><strong>바다누리 해양정보</strong><span>조위·파고·수온·바람 관측과 예측</span></a></li>
+        <li><a href="https://www.nifs.go.kr/risa/main.do" target="_blank" rel="noopener"><strong>국립수산과학원 실시간 수온</strong><span>연안 관측소 실측 수온과 이상수온 특보</span></a></li>
+        <li><a href="https://www.data.jma.go.jp/waveinf/tile/jp/" target="_blank" rel="noopener"><strong>일본기상청 연안 파고</strong><span>먼바다 너울 확인용, 3시간 간격</span></a></li>
+      </ul>
+    </section>
+
+    <section class="sec" aria-labelledby="guide-title">
+      <h2 id="guide-title">어종별 수온·물때 기준</h2>
+      <p class="sec-lead">온도계 맨 아래 눈금이 0℃, 맨 위가 30℃입니다.</p>
+      <ul class="guide" id="guide"></ul>
+      <p class="note">두족류 수온과 물때는 <a href="posts/2026-08-05-cephalopod-water-temp-and-tide.html">두족류 수온과 물때 총정리</a>, 주꾸미 금어기는 <a href="posts/2026-08-28-webfoot-octopus-season-preview-2026.html">2026년 주꾸미 금어기 글</a>, 나머지 금어기·금지체장은 <a href="https://www.law.go.kr/법령/수산자원관리법시행령" target="_blank" rel="noopener">수산자원관리법 시행령</a> 별표 1·2에서 옮겼습니다. 규정은 해마다 바뀔 수 있으니 출조 전에 다시 확인하세요.</p>
+    </section>
+    </div>
+  </main>

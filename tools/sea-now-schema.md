@@ -1,24 +1,23 @@
 # static/data/sea-now.json 스키마 (실시간 바다 상황 수온 카드)
 
-`sea-live.html` 상단 "대한민국 수온 4권역" 카드가 읽는 파일입니다. 지금은
+`sea-live.html` 이 읽는 파일입니다. 지금은
 `tools/fetch_sea_now.py`가 **API 키 없이** Open-Meteo 공개 API에서 다음 값을 받아 씁니다.
 
 - 표층수온(`sst_c`), 유의파고(`wave_m`): Open-Meteo Marine API — 해양모델 예측값(관측소 실측 아님)
 - 바람(`wind_ms`, `wind_deg`, `wind_dir`): Open-Meteo Forecast API — 10m 풍속(km/h → m/s 변환)
 
-값을 못 받으면 숫자를 지어내지 않고 `null`로 둡니다. 페이지는 값이 `null`이면 숫자 대신
-"—"와 공식(NIFS·바다누리) 링크만 보여 줍니다.
+값을 못 받으면 숫자를 지어내지 않고 `null`로 둡니다. 페이지는 값이 `null`이면 `[빈칸]`으로
+표시합니다. 네 권역이 전부 실패하면 파일을 바꾸지 않고 오류로 끝냅니다.
 
 ## 갱신 방법
 
 ```bash
 python3 tools/fetch_sea_now.py   # 4권역 Open-Meteo 값 → static/data/sea-now.json
-python3 build.py                  # docs/static/data/sea-now.json 복사 + 카드 초기값 반영
+python3 build.py                  # docs/static/data/sea-now.json 복사 + 페이지 초기값 반영
 ```
 
-GitHub Actions 예시(추후 연결): `cron`으로 위 두 명령을 실행한 뒤 `docs/` 변경분을
-커밋·푸시. 주의할 점은 `build.py`가 `docs/`를 통째로 다시 만들므로 일반 게시 글 발행과
-같은 브랜치(`main`)에서 충돌 없이 돌려야 한다는 것.
+자동 갱신은 `.github/workflows/sea-live.yml` 이 6시간마다 같은 순서로 돌립니다.
+페이지 본문은 `templates/sea-live/` 의 `main.html`·`style.css`·`app.js` 를 고칩니다.
 
 ## 스키마 (schema_version 1)
 
@@ -65,3 +64,17 @@ GitHub Actions 예시(추후 연결): `cron`으로 위 두 명령을 실행한 �
 | `regions[].wind_ms` | number \| null | 10m 풍속 m/s |
 | `regions[].wind_deg` / `.wind_dir` | number \| string \| null | 풍향 도(0=북)·한글 이름 |
 | `regions[].time` | string | 수온·파고 기준 시각(ISO 8601) |
+| `regions[].daily[]` | array | 오늘부터 16일. `date`, `sst_c`(하루 평균), `wave_max_m`·`wind_max_ms`(하루 최대). 수온·파고는 8일까지 |
+| `regions[].sst_history[]` | array | 그제·어제·오늘. `date`, `sst_c`(하루 평균) |
+
+### 아직 자동으로 채우지 않는 키 (없으면 페이지에 `[빈칸]`)
+
+`fetch_sea_now.py` 는 파일을 통째로 다시 쓰므로 손으로 넣은 값은 다음 갱신 때 사라집니다.
+연동할 때는 이 스크립트에 추가하세요.
+
+| 키 | 설명 |
+| --- | --- |
+| `regions[].alert` | 발효 중인 기상특보 이름. 확인 결과 없으면 `""` |
+| `regions[].tide_no` / `.tide_name` | 물때 숫자 1~13 / 조금인 날만 `"조금"` |
+| `regions[].low_tide` | 간조 시각 배열 `["HH:MM", …]` |
+| `regions[].tide_flows` | 서해만. 들물1·썰물1·들물2·썰물2 순서로 `{ "kn", "deg", "peak" }` |

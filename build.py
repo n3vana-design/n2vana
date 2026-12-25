@@ -34,7 +34,7 @@ import shutil
 import sys
 import xml.etree.ElementTree
 from pathlib import Path
-from urllib.parse import urlencode, urlparse
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
 TEMPLATES = ROOT / "templates"
@@ -1634,47 +1634,6 @@ def build_page(page: dict, path: str, description: str | None = None) -> str:
     )
 
 
-SEA_LIVE_OVERLAYS = [
-    ("wind", "바람"),
-    ("waves", "파고"),
-    ("swell", "너울"),
-    ("sst", "수온"),
-]
-SEA_LIVE_REGIONS = [
-    ("all", "전국", 36.30, 127.80, 6),
-    ("west", "서해·영종", 37.45, 126.45, 7),
-    ("east", "동해·강릉", 37.78, 129.00, 7),
-    ("south", "남해·거제", 34.75, 128.35, 7),
-    ("jeju", "제주", 33.50, 126.53, 7),
-]
-SEA_LIVE_SPECIES = [
-    ("무늬오징어", "18~28℃", "22~25℃", "3~8물", "고수온성 · 절대 수온보다 3일 사이 수온 변화가 중요"),
-    ("갑오징어", "10~24℃", "15~20℃", "2~7물", "봄 산란기 14~18℃, 가을 16~20℃"),
-    ("주꾸미", "8~20℃", "11~16℃", "4~9물", "20℃를 넘으면 깊은 곳으로 이동"),
-    ("돌문어", "14~26℃", "18~22℃", "3~8물", "여름 고수온기에도 활발"),
-    ("피문어", "4~16℃", "7~12℃", "4~10물", "저수온성 · 16℃를 넘으면 깊은 수심으로"),
-]
-SEA_LIVE_LINKS = {
-    "nifs": "https://www.nifs.go.kr/risa/main.do",
-    "khoa": "https://www.khoa.go.kr/oceandata/main.do",
-    "jma": "https://www.data.jma.go.jp/waveinf/tile/jp/",
-    "windy": "https://www.windy.com/",
-}
-SEA_LIVE_WINDY_PRODUCT = {
-    "wind": "ecmwf",
-    "waves": "ecmwfWaves",
-    "swell": "ecmwfWaves",
-    "sst": "ecmwf",
-}
-SEA_LIVE_OVERLAY_ID = {"wind": "wind", "waves": "waves", "swell": "swell1", "sst": "sst"}
-SEA_LIVE_DEFAULT_REGIONS = [
-    {"id": "west", "name": "서해·인천/영종", "short": "서해·영종", "label_en": "WEST", "lat": 37.45, "lon": 126.45},
-    {"id": "east", "name": "동해·강릉", "short": "동해·강릉", "label_en": "EAST", "lat": 37.78, "lon": 129.00},
-    {"id": "south", "name": "남해·거제/여수", "short": "남해·거제", "label_en": "SOUTH", "lat": 34.75, "lon": 128.35},
-    {"id": "jeju", "name": "제주", "short": "제주", "label_en": "JEJU", "lat": 33.50, "lon": 126.53},
-]
-
-
 def load_sea_now() -> dict:
     path = STATIC / "data" / "sea-now.json"
     if not path.is_file():
@@ -1685,371 +1644,39 @@ def load_sea_now() -> dict:
         return {"updated_at": "", "source": {}, "regions": []}
 
 
-def sea_iso_label(iso: str, with_time: bool = True) -> str:
-    m = re.match(r"(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})", str(iso or ""))
-    if not m:
-        return ""
-    y, mo, d, hh, mm = m.groups()
-    return f"{y}.{mo}.{d} {hh}:{mm}" if with_time else f"{y}.{mo}.{d}"
-
-
-def sea_windy_url(overlay_key: str, region_id: str) -> str:
-    overlay_id = SEA_LIVE_OVERLAY_ID.get(overlay_key, "wind")
-    product = SEA_LIVE_WINDY_PRODUCT.get(overlay_key, "ecmwf")
-    row = next((r for r in SEA_LIVE_REGIONS if r[0] == region_id), SEA_LIVE_REGIONS[0])
-    _, _, lat, lon, zoom = row
-    lat_s, lon_s = f"{lat:.2f}", f"{lon:.2f}"
-    params = {
-        "lat": lat_s,
-        "lon": lon_s,
-        "detailLat": lat_s,
-        "detailLon": lon_s,
-        "width": "1200",
-        "height": "560",
-        "zoom": str(zoom),
-        "level": "surface",
-        "overlay": overlay_id,
-        "product": product,
-        "menu": "true",
-        "message": "true",
-        "marker": "true",
-        "calendar": "now",
-        "pressure": "true",
-        "type": "map",
-        "location": "coordinates",
-        "detail": "",
-        "metricWind": "m/s",
-        "metricTemp": "°C",
-        "radarRange": "-1",
-    }
-    return "https://embed.windy.com/embed2.html?" + urlencode(params)
-
-
-def sea_temp_card_html(region: dict) -> str:
-    sst = region.get("sst_c")
-    if sst is None:
-        value_html = '<strong class="is-empty">—</strong>'
-        sub = "실시간 수온 값은 아래 공식 사이트에서 확인하세요"
-    else:
-        value_html = f'<strong>{float(sst):.1f}</strong><span>℃</span>'
-        parts = []
-        if region.get("wave_m") is not None:
-            parts.append(f'파고 {float(region["wave_m"]):g}m')
-        if region.get("wind_ms") is not None:
-            wind = f'바람 {float(region["wind_ms"]):.1f}m/s'
-            if region.get("wind_dir"):
-                wind += f' {region["wind_dir"]}'
-            parts.append(wind)
-        sub = " · ".join(parts) if parts else "파고·바람 정보 없음"
-    time_label = sea_iso_label(region.get("time", ""))
-    time_html = f'<p class="sea-temp-time">{esc(time_label)} 기준</p>' if time_label else ""
-    return f"""        <article class="sea-temp-card" data-sea-region="{esc(region.get('id', ''))}">
-          <p class="sea-temp-en">{esc(region.get('label_en', ''))}</p>
-          <h3 class="sea-temp-name">{esc(region.get('name', ''))}</h3>
-          <p class="sea-temp-value">{value_html}</p>
-          <p class="sea-temp-sub">{esc(sub)}</p>
-          {time_html}
-          <div class="sea-temp-links">
-            <a class="sea-temp-link" href="{SEA_LIVE_LINKS['nifs']}" target="_blank" rel="noopener">NIFS 실시간 수온 ↗</a>
-            <a class="sea-temp-link" href="{SEA_LIVE_LINKS['khoa']}" target="_blank" rel="noopener">바다누리 해양정보 ↗</a>
-          </div>
-        </article>"""
-
-
-SEA_LIVE_JS = r"""
-(function () {
-  var OVERLAYS = __OVERLAYS__;
-  var REGIONS = __REGIONS__;
-  var PRODUCTS = __PRODUCTS__;
-  var state = { overlay: 'wind', region: 'all' };
-  var frame = document.getElementById('windy-frame');
-  var windyOpen = document.getElementById('windy-open');
-  var windyCardOpen = document.getElementById('windy-card-open');
-  var overlayLabel = document.getElementById('sea-windy-label');
-  var regionLabel = document.getElementById('sea-windy-region-label');
-
-  function embedUrl() {
-    var o = OVERLAYS[state.overlay] || OVERLAYS.wind;
-    var r = REGIONS[state.region] || REGIONS.all;
-    var params = new URLSearchParams({
-      lat: r.lat, lon: r.lon, detailLat: r.lat, detailLon: r.lon,
-      width: '1200', height: '560', zoom: String(r.zoom), level: 'surface',
-      overlay: o.id, product: PRODUCTS[state.overlay] || 'ecmwf',
-      menu: 'true', message: 'true', marker: 'true', calendar: 'now',
-      pressure: 'true', type: 'map', location: 'coordinates', detail: '',
-      metricWind: 'm/s', metricTemp: '\u00b0C', radarRange: '-1'
-    });
-    return 'https://embed.windy.com/embed2.html?' + params.toString();
-  }
-
-  function webUrl() {
-    var o = OVERLAYS[state.overlay] || OVERLAYS.wind;
-    var r = REGIONS[state.region] || REGIONS.all;
-    return 'https://www.windy.com/?' + o.id + ',' + r.lat + ',' + r.lon + ',' + r.zoom;
-  }
-
-  function syncWindy() {
-    if (frame) { frame.src = embedUrl(); }
-    if (windyOpen) { windyOpen.href = webUrl(); }
-    if (windyCardOpen) { windyCardOpen.href = webUrl(); }
-    if (overlayLabel) { overlayLabel.textContent = (OVERLAYS[state.overlay] || OVERLAYS.wind).label; }
-    if (regionLabel) { regionLabel.textContent = (REGIONS[state.region] || REGIONS.all).label; }
-    document.querySelectorAll('.sea-tab').forEach(function (btn) {
-      var on = btn.getAttribute('data-overlay') === state.overlay;
-      btn.classList.toggle('is-active', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    document.querySelectorAll('.sea-region').forEach(function (btn) {
-      var on = btn.getAttribute('data-region') === state.region;
-      btn.classList.toggle('is-active', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-
-  document.querySelectorAll('.sea-tab').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      state.overlay = btn.getAttribute('data-overlay') || 'wind';
-      syncWindy();
-    });
-  });
-  document.querySelectorAll('.sea-region').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      state.region = btn.getAttribute('data-region') || 'all';
-      syncWindy();
-    });
-  });
-  syncWindy();
-
-  function fmtKst(iso) {
-    if (!iso) { return ''; }
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) { return String(iso); }
-    var k = new Date(d.getTime() + 9 * 3600 * 1000);
-    function p(n) { return (n < 10 ? '0' : '') + n; }
-    return k.getUTCFullYear() + '.' + p(k.getUTCMonth() + 1) + '.' + p(k.getUTCDate())
-      + ' ' + p(k.getUTCHours()) + ':' + p(k.getUTCMinutes());
-  }
-  function fmtStamp(iso) {
-    var s = fmtKst(iso);
-    return s ? s + ' KST' : '';
-  }
-  function waveText(v) {
-    var n = Number(v);
-    if (!isFinite(n)) { return ''; }
-    return (Math.abs(n) < 1 ? n.toFixed(2).replace(/0$/, '') : n.toFixed(1)) + 'm';
-  }
-  function applySeaNow(data) {
-    if (!data || !Array.isArray(data.regions)) { return; }
-    data.regions.forEach(function (r) {
-      var card = document.querySelector('[data-sea-region="' + r.id + '"]');
-      if (!card) { return; }
-      var valEl = card.querySelector('.sea-temp-value');
-      var subEl = card.querySelector('.sea-temp-sub');
-      var timeEl = card.querySelector('.sea-temp-time');
-      if (valEl) {
-        if (r.sst_c === null || r.sst_c === undefined || isNaN(Number(r.sst_c))) {
-          valEl.innerHTML = '<strong class="is-empty">—</strong>';
-        } else {
-          valEl.innerHTML = '<strong>' + Number(r.sst_c).toFixed(1) + '</strong><span>℃</span>';
-        }
-      }
-      if (subEl) {
-        var parts = [];
-        if (r.wave_m !== null && r.wave_m !== undefined) { parts.push('파고 ' + waveText(r.wave_m)); }
-        if (r.wind_ms !== null && r.wind_ms !== undefined) {
-          parts.push('바람 ' + Number(r.wind_ms).toFixed(1) + 'm/s' + (r.wind_dir ? ' ' + r.wind_dir : ''));
-        }
-        subEl.textContent = parts.length ? parts.join(' · ') : '파고·바람 정보 없음';
-      }
-      if (timeEl) {
-        var tl = fmtKst(r.time);
-        timeEl.textContent = tl ? tl + ' 기준' : '';
-      }
-    });
-    var stamp = document.getElementById('sea-live-stamp');
-    if (stamp && data.updated_at) {
-      var st = fmtStamp(data.updated_at);
-      if (st) { stamp.textContent = '실시간 수온 · 바람 모델 기준 ' + st + ' 갱신 (Open-Meteo 해양·기상 모델, 관측소 실측 아님)'; }
-    }
-  }
-  if (window.fetch) {
-    fetch('static/data/sea-now.json', { cache: 'no-store' })
-      .then(function (res) { return res.ok ? res.json() : null; })
-      .then(function (data) { if (data) { applySeaNow(data); } })
-      .catch(function () {});
-  }
-})();
-"""
-
-
 def build_sea_live() -> str:
-    sea_now = load_sea_now()
-    regions = sea_now.get("regions") or SEA_LIVE_DEFAULT_REGIONS
-    by_id = {r.get("id"): r for r in regions if isinstance(r, dict)}
-    ordered_regions = []
-    for fallback in SEA_LIVE_DEFAULT_REGIONS:
-        merged = dict(fallback)
-        merged.update({k: v for k, v in (by_id.get(fallback["id"]) or {}).items() if v is not None})
-        ordered_regions.append(merged)
-    cards = "\n".join(sea_temp_card_html(r) for r in ordered_regions)
-    updated_label = sea_iso_label(sea_now.get("updated_at", ""))
-    stamp = (
-        f"실시간 수온 · 바람 모델 기준 {updated_label} KST 갱신 (Open-Meteo 해양·기상 모델, 관측소 실측 아님)"
-        if updated_label
-        else "실시간 수온 · 바람 모델 기준 — 아래 공식 사이트에서 최신 값을 확인하세요"
-    )
-    overlay_tabs = "\n".join(
-        f'            <button type="button" class="sea-tab{" is-active" if key == "wind" else ""}" data-overlay="{key}" aria-pressed="{"true" if key == "wind" else "false"}">{label}</button>'
-        for key, label in SEA_LIVE_OVERLAYS
-    )
-    region_btns = "\n".join(
-        f'            <button type="button" class="sea-region{" is-active" if rid == "all" else ""}" data-region="{rid}" aria-pressed="{"true" if rid == "all" else "false"}">{label}</button>'
-        for rid, label, *_ in SEA_LIVE_REGIONS
-    )
-    species_rows = "\n".join(
-        f"""          <div class="sea-guide-row">
-            <strong class="sea-guide-name">{name}</strong>
-            <span class="sea-guide-range"><b>최적</b> {opt}</span>
-            <span class="sea-guide-range"><b>활성</b> {act}</span>
-            <span class="sea-guide-range"><b>물때</b> {tide}</span>
-            <span class="sea-guide-desc">{desc}</span>
-          </div>"""
-        for name, act, opt, tide, desc in SEA_LIVE_SPECIES
-    )
-    initial_windy = sea_windy_url("wind", "all")
-    overlays_js = json.dumps(
-        {key: {"id": SEA_LIVE_OVERLAY_ID[key], "label": label} for key, label in SEA_LIVE_OVERLAYS},
-        ensure_ascii=False,
-    )
-    regions_js = json.dumps(
-        {rid: {"label": label, "lat": lat, "lon": lon, "zoom": zoom} for rid, label, lat, lon, zoom in SEA_LIVE_REGIONS},
-        ensure_ascii=False,
-    )
-    products_js = json.dumps(SEA_LIVE_WINDY_PRODUCT, ensure_ascii=False)
-    js = SEA_LIVE_JS.replace("__OVERLAYS__", overlays_js).replace("__REGIONS__", regions_js).replace("__PRODUCTS__", products_js)
-    body = f"""  <div class="wrap sea-live-wrap">
-    <header class="page-head sea-live-head">
-      <p class="eyebrow">SEA LIVE · 실시간 바다 상황</p>
-      <h1>바람 · 파도 · 수온,<br class="sea-live-br"> 출조 전 한 화면에</h1>
-      <p>윈디(Windy) 바다 지도와 4권역 표층수온을 한곳에 모았습니다. 출조 전날 큰 흐름은 지도로 잡고, 수온과 교차검증 링크로 한 번 더 확인하세요.</p>
-      <p class="page-head-meta" id="sea-live-stamp">{esc(stamp)}</p>
-    </header>
-
-    <noscript>
-      <div class="callout callout-note sea-live-noscript"><p class="callout-title">자바스크립트 안내</p><p>자바스크립트를 켜면 실시간 수온 갱신과 윈디 지도 탭 전환을 바로 쓸 수 있습니다. 지금 보이는 카드와 아래 공식 링크도 그대로 열립니다.</p></div>
-    </noscript>
-
-    <section class="sea-live-section" aria-labelledby="sea-temp-title">
-      <div class="sea-live-sec-head">
-        <h2 id="sea-temp-title">대한민국 수온 4권역</h2>
-        <p>표층수온과 파고·바람을 4권역 대표 좌표 기준으로 불러옵니다. 수온은 Open-Meteo 해양모델 예측값이라 관측소 실측과 다를 수 있으니, 카드 아래 NIFS·바다누리 링크로 실시간 관측값을 함께 확인하세요.</p>
-      </div>
-      <div class="sea-temp-grid">
-{cards}
-      </div>
-      <p class="sea-live-note">수온·파고는 {esc(updated_label or '—')} 기준 Open-Meteo Marine API, 바람은 Open-Meteo Forecast API(10m 풍속)입니다. 해안 바로 앞은 수심·조류에 따라 값이 달라질 수 있습니다.</p>
-    </section>
-
-    <section class="sea-live-section" aria-labelledby="sea-windy-title">
-      <div class="sea-live-sec-head">
-        <h2 id="sea-windy-title">윈디(Windy) 바다 지도</h2>
-        <p>위 레이어 버튼으로 바람 · 파고 · 너울 · 수온을 바꾸고, 지역 버튼으로 권역을 바로 넘깁니다. 지도 안에서 확대·이동할 수 있고, 상세 예보는 윈디에서 크게 보기로 이어집니다.</p>
-      </div>
-      <div class="sea-windy-card">
-        <div class="sea-windy-toolbar">
-          <div class="sea-btn-group" role="group" aria-label="윈디 레이어 선택">
-            <span class="sea-btn-group-label">레이어</span>
-            <div class="sea-tabs">
-{overlay_tabs}
-            </div>
-          </div>
-          <div class="sea-btn-group" role="group" aria-label="지역 선택">
-            <span class="sea-btn-group-label">지역</span>
-            <div class="sea-regions">
-{region_btns}
-            </div>
-          </div>
-        </div>
-        <div class="sea-windy-frame">
-          <iframe id="windy-frame" title="윈디 실시간 바다 지도 — 바람·파도·너울·수온" src="{esc(initial_windy)}" width="1200" height="560" loading="eager" allow="fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
-        <div class="sea-windy-foot">
-          <span>지금 보는 중: <b id="sea-windy-label">바람</b> · <b id="sea-windy-region-label">전국</b></span>
-          <a id="windy-open" href="{esc(SEA_LIVE_LINKS['windy'])}" target="_blank" rel="noopener">윈디에서 크게 보기 ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="sea-live-section" aria-labelledby="sea-check-title">
-      <div class="sea-live-sec-head">
-        <h2 id="sea-check-title">원터치 교차검증</h2>
-        <p>예보는 사이트마다 다를 수 있습니다. 윈디 지도에서 큰 흐름을 본 뒤 아래 공식 사이트에서 너울·실시간 관측값을 한 번 더 확인하세요.</p>
-      </div>
-      <div class="sea-check-grid">
-        <a class="sea-check-card" href="{SEA_LIVE_LINKS['jma']}" target="_blank" rel="noopener">
-          <span class="sea-check-kicker">JMA · 일본기상청</span>
-          <strong>일본기상청 연안 파고 예보</strong>
-          <span>일본 주변 53해역의 파고·주기, 72시간 전후를 3시간 간격으로 확인 ↗</span>
-        </a>
-        <a class="sea-check-card" href="{SEA_LIVE_LINKS['nifs']}" target="_blank" rel="noopener">
-          <span class="sea-check-kicker">NIFS · 국립수산과학원</span>
-          <strong>실시간 수온정보 (RISA)</strong>
-          <span>연안 관측소의 실시간 표층수온과 이상수온 특보 확인 ↗</span>
-        </a>
-        <a class="sea-check-card" href="{SEA_LIVE_LINKS['khoa']}" target="_blank" rel="noopener">
-          <span class="sea-check-kicker">KHOA · 국립해양조사원</span>
-          <strong>바다누리 해양정보</strong>
-          <span>조위·파고·수온·풍향풍속 실시간 해양관측 및 예측 확인 ↗</span>
-        </a>
-        <a class="sea-check-card" id="windy-card-open" href="{SEA_LIVE_LINKS['windy']}" target="_blank" rel="noopener">
-          <span class="sea-check-kicker">WINDY</span>
-          <strong>윈디 전체화면 / 앱</strong>
-          <span>지금 보고 있는 레이어·지역을 윈디 전체 화면으로 열기 ↗</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="sea-live-section" aria-labelledby="sea-guide-title">
-      <div class="sea-live-sec-head">
-        <h2 id="sea-guide-title">두족류 적정 수온 기준</h2>
-        <p>위 4권역 수온 카드와 아래 기준을 나란히 놓고 보세요. 수온은 활동성을, 물때는 먹이활동 시간을 결정합니다.</p>
-      </div>
-      <div class="sea-guide">
-{species_rows}
-      </div>
-      <p class="sea-live-note">기준은 사이트의 <a href="posts/2026-08-05-cephalopod-water-temp-and-tide.html">두족류 수온과 물때 총정리</a> 글 표를 그대로 옮겼습니다. 표층수온 하나로 조과를 단정하지 말고 바람·파고·조류를 함께 보세요.</p>
-    </section>
-
-    <details class="sea-live-details">
-      <summary>데이터 출처 · sea-now.json 자동 갱신 안내</summary>
-      <p>수온 카드는 <code>static/data/sea-now.json</code>(schema_version 1)을 읽어 표시합니다. 지금 값은 Open-Meteo Marine API(표층수온·파고)와 Open-Meteo Forecast API(바람)에서 키 없이 받은 모델 값이며 관측소 실측이 아닙니다.</p>
-      <pre><code>{{
-  "schema_version": 1,
-  "updated_at": "2026-12-22T23:28:44+09:00",
-  "source": {{ "name": "Open-Meteo 해양·기상 모델", "sst_note": "…", "wind_note": "…", "docs": "…" }},
-  "regions": [
-    {{ "id": "west", "name": "서해·인천/영종", "short": "서해·영종", "label_en": "WEST",
-      "lat": 37.458, "lon": 126.458, "sst_c": 6.7, "wave_m": 0.2,
-      "wind_ms": 5.6, "wind_deg": 194, "wind_dir": "남풍", "time": "2026-12-22T23:00:00+09:00" }}
-  ]
-}}</code></pre>
-      <p>갱신은 <code>python3 tools/fetch_sea_now.py</code> → <code>python3 build.py</code> 순서로 합니다. GitHub Actions 로 돌릴 때는 이 두 명령 뒤 <code>docs/</code> 변경분을 커밋·푸시하면 됩니다(값을 못 받으면 <code>null</code> 로 두고, 페이지는 숫자 대신 공식 링크만 보여 줍니다). 자세한 스키마 설명은 <code>tools/fetch_sea_now.py</code> 머리말에 있습니다.</p>
-    </details>
-  </div>
-  <script>{js}</script>"""
+    """실시간 바다 상황. 머리말·바닥글은 base.html 을 쓰고, 본문·스타일·스크립트는
+    templates/sea-live/ 의 main.html · style.css · app.js 에서 가져온다.
+    이 페이지만 static/style.css 대신 자기 스타일을 페이지 안에 넣는다."""
     title = "실시간 바다 상황 — 바람·파도·수온"
     description = (
-        "윈디(Windy) 바람·파고·너울·수온 지도와 대한민국 4권역 표층수온 카드, "
-        "일본기상청 연안 파고·국립수산과학원 실시간 수온·바다누리 교차검증 링크를 한 화면에 모았습니다."
+        "서해·동해·남해·제주 수온, 파고, 바람으로 갑오징어·주꾸미·낙지·문어·광어/우럭 출조 조건을 "
+        "신호등으로 정리했습니다. 윈디 지도와 기상청·바다누리·국립수산과학원 링크도 함께 있습니다."
     )
-    return page_shell(
+    page = page_shell(
         path="sea-live.html",
         title=f"{title} — {CONFIG['name']}",
         description=description,
-        body=body,
+        body="",
         jsonld=web_page_jsonld(title, description, "sea-live.html", "WebPage"),
         active="sea-live",
     )
+    main_html, css, js = (read_template(f"sea-live/{n}") for n in ("main.html", "style.css", "app.js"))
+    # 첫 화면과 sea-now.json 을 못 읽을 때 쓰는 값
+    snapshot = json.dumps(load_sea_now(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    scripts = (
+        f'  <script type="application/json" id="sea-now-fallback">{snapshot}</script>\n'
+        f"  <script>\n{js}  </script>\n</body>"
+    )
+    for pattern, block in (
+        (r'  <link rel="stylesheet" href="static/style\.css[^"]*">', f"  <style>\n{css}  </style>"),
+        (r'  <main id="main">.*?</main>', main_html.rstrip("\n")),
+        (r"(?<=</footer>\n)  <script>.*</body>", scripts),
+    ):
+        page, count = re.subn(pattern, lambda _m, text=block: text, page, count=1, flags=re.S)
+        if count != 1:
+            raise SystemExit(f"base.html 구조가 바뀌어 sea-live.html 을 만들 수 없습니다: {pattern}")
+    return page
 
 
 def build_404() -> str:
