@@ -1037,6 +1037,12 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
     $('mul').className = 'mul' + (pos < 0 ? ' none' : ''); $('mul-v').innerHTML = pos < 0 ? '물때 ' + BLANK : esc(label); $('mul-d').innerHTML = dots;
 
     var flows = Array.isArray(r.tide_flows) && r.tide_flows.some(function (x) { return x && num(x.kn) !== null; }) ? r.tide_flows : null;
+    // 구간(들물2·썰물2)이 없는 권역은 빈 탭을 감추고, 빈 값에 머물던 선택은 첫 유효 구간으로 옮깁니다
+    if (flows && !(flows[seg4] && num(flows[seg4].kn) !== null)) {
+      seg4 = 0;
+      for (var fi = 0; fi < flows.length; fi++) { if (flows[fi] && num(flows[fi].kn) !== null) { seg4 = fi; break; } }
+    }
+    $('tabs').querySelectorAll('button').forEach(function (b, i) { var has = !flows || (!!flows[i] && num(flows[i].kn) !== null); b.hidden = !has; b.disabled = !has; });
     var ts = stationName(r.tide_station), fs = stationName(r.flow_station);
     $('tide-basis').textContent = flows
       ? (ts || '조석') + ' 조석' + (fs ? ' · ' + fs + ' 조류 기준' : ' · 조류 기준')
