@@ -1199,8 +1199,11 @@ def home_hero_html(posts: list[dict]) -> str:
       <h1 class="hero-title">{esc(CONFIG['name'])}</h1>
       <p class="hero-sub">{esc(CONFIG['subtitle'])}</p>
       <div class="hero-actions">
-        <a class="btn-gold" href="#latest">최신 조행기 보기</a>
-        <a class="btn-gold is-line" href="category/gear.html">장비 아카이브</a>
+        <a class="btn-gold btn-sea" href="sea-live.html"><span class="btn-sea-dot" aria-hidden="true"></span>오늘 바다 상황</a>
+        <div class="hero-actions-sub">
+          <a class="btn-gold is-line" href="#latest">최신 조행기 보기</a>
+          <a class="btn-gold is-line" href="category/gear.html">장비 아카이브</a>
+        </div>
       </div>
     </div>
     <p class="hero-side" aria-hidden="true">Vol. 01 — 2026</p>

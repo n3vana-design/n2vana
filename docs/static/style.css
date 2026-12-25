@@ -487,6 +487,68 @@ input {
   border-color: var(--gold);
 }
 
+/* 홈 히어로 1순위 CTA — 오늘 바다 상황 */
+.btn-gold.btn-sea {
+  position: relative;
+  padding: 0 36px;
+  border-color: var(--gold-bright);
+  background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+  color: #0b0e15;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  box-shadow: 0 12px 34px rgba(216, 185, 121, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-gold.btn-sea:hover {
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+  color: #0b0e15;
+  box-shadow: 0 14px 40px rgba(216, 185, 121, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-sea-dot {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0b0e15;
+}
+
+.btn-sea-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(11, 14, 21, 0.55);
+  animation: sea-pulse 2.2s ease-out infinite;
+}
+
+@keyframes sea-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  70%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.hero-actions-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-sea-dot::after {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
 .hero-side {
   position: absolute;
   right: 34px;
@@ -3016,6 +3078,8 @@ a.chip:hover {
   }
 
   .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
     gap: 10px;
   }
 
@@ -3024,6 +3088,25 @@ a.chip:hover {
     padding: 0 20px;
     font-size: 13px;
     letter-spacing: 0.08em;
+  }
+
+  .btn-gold.btn-sea {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 20px;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-actions-sub {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .hero-actions-sub .btn-gold {
+    padding: 0 10px;
+    white-space: nowrap;
   }
 
   .issue-inner {
