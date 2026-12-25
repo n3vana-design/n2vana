@@ -84,6 +84,8 @@ WIND_DAYS = 16    # 바람: Open-Meteo Forecast API 의 최대 일수
 
 # 조석·조류: 공공데이터포털 국립해양조사원 오픈API (자료 출처 표시: 공공누리 제1유형)
 TIDE_API = "https://apis.data.go.kr/1192136"
+TIDE_TIMEOUT = 15  # 조석 API 응답 대기(초). 2026-12 에 GitHub 러너에서 무응답이 있어 짧게 끊는다
+TIDE_ATTEMPTS = 2  # 403/401 은 즉시, 무응답·5xx 는 이 횟수만 재시도
 TIDE_POINTS = {
     "west": {"obs_code": "DT_0093", "name": "소무의도"},
     "east": {"obs_code": "SO_0733", "name": "강릉항"},
@@ -241,9 +243,9 @@ def tide_get(service: str, op: str, params: dict, key: str) -> tuple[list[dict],
     url = f"{TIDE_API}/{service}/{op}?" + urllib.parse.urlencode(q)
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (n2vana sea-live fetch)"})
     last: Exception | None = None
-    for attempt in range(4):
+    for attempt in range(TIDE_ATTEMPTS):
         try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as res:
+            with urllib.request.urlopen(req, timeout=TIDE_TIMEOUT) as res:
                 data = json.loads(res.read().decode("utf-8"))
             break
         except urllib.error.HTTPError as exc:
@@ -256,12 +258,12 @@ def tide_get(service: str, op: str, params: dict, key: str) -> tuple[list[dict],
             except Exception:  # noqa: BLE001
                 pass
             last = exc
-            if exc.code in (400, 401, 403) or attempt == 3:
+            if exc.code in (400, 401, 403) or attempt == TIDE_ATTEMPTS - 1:
                 raise RuntimeError(f"HTTP {exc.code}{detail}") from exc
             time.sleep(2 + 3 * attempt)
         except Exception as exc:  # noqa: BLE001 — 504 Gateway Timeout 등은 잠시 뒤 다시
             last = exc
-            if attempt == 3:
+            if attempt == TIDE_ATTEMPTS - 1:
                 raise
             time.sleep(2 + 3 * attempt)
     else:  # pragma: no cover
@@ -601,8 +603,16 @@ def main() -> None:
         raise SystemExit("[error] 네 권역 값을 하나도 받지 못해 sea-now.json 을 바꾸지 않았습니다.")
     key = (os.environ.get("DATA_GO_KR_KEY") or "").strip()
     if key:
-        hex_ok = all(c in "0123456789abcdefABCDEF" for c in key)
-        print(f"[info] DATA_GO_KR_KEY 설정됨 (길이 {len(key)}자, 16진수 여부 {hex_ok})", file=sys.stderr)
+        # 키 값은 출력하지 않고 형식만 요약한다(Secret 오타·줄바꿈 진단용)
+        hexn = sum(c in "0123456789abcdefABCDEF" for c in key)
+        ws = sum(c.isspace() for c in key)
+        pct = key.count("%")
+        other = len(key) - hexn - ws - pct
+        print(f"[info] DATA_GO_KR_KEY 설정됨 (길이 {len(key)}자, 16진수 {hexn}자, 공백·줄바꿈 {ws}개, "
+              f"% {pct}개, 그 밖 {other}자)", file=sys.stderr)
+        if len(key) != 64 or hexn != len(key):
+            print("[warn] DATA_GO_KR_KEY 가 data.go.kr 일반 인증키 형식(64자 16진수)과 다릅니다. "
+                  "GitHub Secret 값을 다시 확인해 주세요.", file=sys.stderr)
         tides = collect_tides(now, key)
         # API 가 일부/전체 실패해 빈칸이 생기면 같은 날짜의 기존 조석·조류 값으로 메운다
         for rid, old in carried_tides(now.date().isoformat()).items():
