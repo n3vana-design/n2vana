@@ -981,6 +981,33 @@ def web_page_jsonld(title: str, description: str, path: str, page_type: str = "W
     return json.dumps(data, ensure_ascii=False)
 
 
+def faq_jsonld_entity(faqs) -> dict:
+    """화면에 그대로 보이는 FAQ 문구만 받아 FAQPage JSON-LD 로 만든다."""
+    return {
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": question,
+                "acceptedAnswer": {"@type": "Answer", "text": answer},
+            }
+            for question, answer in faqs
+        ],
+    }
+
+
+def faq_details_html(faqs) -> str:
+    """FAQPage JSON-LD 와 같은 문구를 <details> 로 화면에 그린다."""
+    rows = [
+        '      <details class="rule">\n'
+        f"        <summary>{esc(question)}</summary>\n"
+        f'        <p class="faq-a">{esc(answer)}</p>\n'
+        "      </details>"
+        for question, answer in faqs
+    ]
+    return "\n".join(rows)
+
+
 def article_jsonld(post: dict) -> str:
     canonical = url_for(post["path"])
     cat = CAT_BY_NAME[post["categories"][0]]
@@ -1780,24 +1807,98 @@ def load_sea_now() -> dict:
         return {"updated_at": "", "source": {}, "regions": []}
 
 
+SEA_LIVE_TITLE = "실시간 바다·물때·조류·수온·파고 (서해·동해·남해·제주)"
+SEA_LIVE_DESCRIPTION = (
+    "서해·동해·남해·제주 실시간 바다 수온·파고·바람과 국립해양조사원 물때·간조·만조·조류를 "
+    "6시간마다 갱신해 갑오징어·주꾸미·낙지·문어·무늬오징어·우럭·광어 출조 조건을 신호등으로 "
+    "정리했습니다. 윈디 바다 지도와 기상청·바다누리·국립수산과학원 링크도 함께 있습니다."
+)
+# 화면(main.html 의 <!-- SEA_LIVE_FAQ --> 자리)과 FAQPage JSON-LD 가 같은 문구를 쓴다.
+SEA_LIVE_FAQS = (
+    (
+        "수온·파고·바람은 어떤 자료인가요?",
+        "수온·파고·바람·기온은 Open-Meteo 해양·기상 모델의 예보값입니다. 관측소 실측값이 아니므로 "
+        "해안 바로 앞은 수심과 조류에 따라 다를 수 있습니다.",
+    ),
+    (
+        "물때·간조·만조·조류는 어떤 자료로 보나요?",
+        "물때·간조·만조는 국립해양조사원 조석예보(서해 소무의도 DT_0093, 동해 강릉항 SO_0733, "
+        "남해 통영 DT_0014, 제주 DT_0004)입니다. 조류 유속·유향은 국립해양조사원 조류예보 "
+        "최강창낙조 및 전류(서해 인천대교 16LTC01, 남해 비진도남측 16LTC10, 제주 제주항 02JJ-1)와 "
+        "서해 인천항 HF레이더 실측 표층 흐름(HF_0069)을 씁니다.",
+    ),
+    (
+        "동해에는 왜 조류 유속이 안 나오나요?",
+        "동해(강릉)는 국립해양조사원 조류예보 지점이 없어 유속·유향 자료를 싣지 않습니다. "
+        "동해에서는 물때와 간조·만조 시각만 보여 줍니다.",
+    ),
+    (
+        "바다 정보는 얼마나 자주 바뀌나요?",
+        "수온·파고·바람·물때·조류 자료를 6시간마다(한국 시간 05:17·11:17·17:17·23:17 예정) "
+        "자동으로 다시 받아 갱신합니다. 새 자료를 받지 못한 항목은 같은 날 직전에 받은 값을 "
+        "그대로 보여 줍니다.",
+    ),
+)
+
+
+def sea_live_jsonld() -> str:
+    canonical = url_for("sea-live.html")
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebApplication",
+                "@id": canonical + "#app",
+                "name": SEA_LIVE_TITLE,
+                "url": canonical,
+                "description": SEA_LIVE_DESCRIPTION,
+                "applicationCategory": "SportsApplication",
+                "operatingSystem": "Any",
+                "browserRequirements": "Requires JavaScript",
+                "inLanguage": "ko-KR",
+                "isAccessibleForFree": True,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+                "featureList": [
+                    "서해·동해·남해·제주 4권역 실시간 수온·파고·바람·기온",
+                    "국립해양조사원 물때·간조·만조·조류 유속·유향",
+                    "어종별 출조 신호등과 8일 전망",
+                    "윈디 바다 지도(바람·파고·너울·수온)",
+                ],
+            },
+            {
+                "@type": "WebPage",
+                "@id": canonical,
+                "url": canonical,
+                "name": SEA_LIVE_TITLE,
+                "description": SEA_LIVE_DESCRIPTION,
+                "inLanguage": "ko-KR",
+                "isPartOf": {"@type": "WebSite", "name": CONFIG["name"], "url": BASE_URL + "/"},
+                "mainEntity": {"@id": canonical + "#app"},
+            },
+            {**faq_jsonld_entity(SEA_LIVE_FAQS), "@id": canonical + "#faq"},
+        ],
+    }
+    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
 def build_sea_live() -> str:
     """실시간 바다 상황. 머리말·바닥글은 base.html 을 쓰고, 본문·스타일·스크립트는
     templates/sea-live/ 의 main.html · style.css · app.js 에서 가져온다.
     이 페이지만 static/style.css 대신 자기 스타일을 페이지 안에 넣는다."""
-    title = "실시간 바다 상황 — 바람·파도·수온"
-    description = (
-        "서해·동해·남해·제주 수온, 파고, 바람으로 갑오징어·주꾸미·낙지·문어·광어/우럭 출조 조건을 "
-        "신호등으로 정리했습니다. 윈디 지도와 기상청·바다누리·국립수산과학원 링크도 함께 있습니다."
-    )
+    title = SEA_LIVE_TITLE
+    description = SEA_LIVE_DESCRIPTION
     page = page_shell(
         path="sea-live.html",
         title=f"{title} — {CONFIG['name']}",
         description=description,
         body="",
-        jsonld=web_page_jsonld(title, description, "sea-live.html", "WebPage"),
+        jsonld=sea_live_jsonld(),
         active="sea-live",
     )
     main_html, css, js = (read_template(f"sea-live/{n}") for n in ("main.html", "style.css", "app.js"))
+    if "<!-- SEA_LIVE_FAQ -->" not in main_html:
+        raise SystemExit("templates/sea-live/main.html 에 FAQ 자리(<!-- SEA_LIVE_FAQ -->)가 없습니다.")
+    main_html = main_html.replace("<!-- SEA_LIVE_FAQ -->", faq_details_html(SEA_LIVE_FAQS))
     # 첫 화면과 sea-now.json 을 못 읽을 때 쓰는 값
     snapshot = json.dumps(load_sea_now(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     scripts = (

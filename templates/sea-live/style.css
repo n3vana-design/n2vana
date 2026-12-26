@@ -217,6 +217,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
 .rule summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:15px;color:var(--gold-bright);cursor:pointer;list-style:none}
 .rule summary::-webkit-details-marker{display:none}.rule summary::after{content:"+";font-size:20px}.rule[open] summary::after{content:"–"}
 .rule ul{padding-bottom:14px}.rule li{padding:6px 0;font-size:14px;color:var(--ink-soft)}
+/* 자주 묻는 질문 */
+.faq .rule:first-of-type{margin-top:14px}.faq .rule summary{gap:12px;line-height:1.45}
+.faq .rule .faq-a{padding:0 0 14px;font-size:14px;line-height:1.65;color:var(--ink-soft)}
 
 /* 7일 전망 */
 .wk{width:100%;margin-top:8px;border-collapse:collapse;table-layout:fixed;text-align:center}

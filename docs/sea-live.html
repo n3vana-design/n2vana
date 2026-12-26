@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>실시간 바다 상황 — 바람·파도·수온 — 뭐라도</title>
-  <meta name="description" content="서해·동해·남해·제주 수온, 파고, 바람으로 갑오징어·주꾸미·낙지·문어·광어/우럭 출조 조건을 신호등으로 정리했습니다. 윈디 지도와 기상청·바다누리·국립수산과학원 링크도 함께 있습니다.">
+  <title>실시간 바다·물때·조류·수온·파고 (서해·동해·남해·제주) — 뭐라도</title>
+  <meta name="description" content="서해·동해·남해·제주 실시간 바다 수온·파고·바람과 국립해양조사원 물때·간조·만조·조류를 6시간마다 갱신해 갑오징어·주꾸미·낙지·문어·무늬오징어·우럭·광어 출조 조건을 신호등으로 정리했습니다. 윈디 바다 지도와 기상청·바다누리·국립수산과학원 링크도 함께 있습니다.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.n2vana.com/sea-live.html">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="뭐라도">
-  <meta property="og:title" content="실시간 바다 상황 — 바람·파도·수온 — 뭐라도">
-  <meta property="og:description" content="서해·동해·남해·제주 수온, 파고, 바람으로 갑오징어·주꾸미·낙지·문어·광어/우럭 출조 조건을 신호등으로 정리했습니다. 윈디 지도와 기상청·바다누리·국립수산과학원 링크도 함께 있습니다.">
+  <meta property="og:title" content="실시간 바다·물때·조류·수온·파고 (서해·동해·남해·제주) — 뭐라도">
+  <meta property="og:description" content="서해·동해·남해·제주 실시간 바다 수온·파고·바람과 국립해양조사원 물때·간조·만조·조류를 6시간마다 갱신해 갑오징어·주꾸미·낙지·문어·무늬오징어·우럭·광어 출조 조건을 신호등으로 정리했습니다. 윈디 바다 지도와 기상청·바다누리·국립수산과학원 링크도 함께 있습니다.">
   <meta property="og:url" content="https://www.n2vana.com/sea-live.html">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://www.n2vana.com/static/og/default.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="실시간 바다 상황 — 바람·파도·수온 — 뭐라도">
+  <meta property="og:image:alt" content="실시간 바다·물때·조류·수온·파고 (서해·동해·남해·제주) — 뭐라도">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="실시간 바다 상황 — 바람·파도·수온 — 뭐라도">
-  <meta name="twitter:description" content="서해·동해·남해·제주 수온, 파고, 바람으로 갑오징어·주꾸미·낙지·문어·광어/우럭 출조 조건을 신호등으로 정리했습니다. 윈디 지도와 기상청·바다누리·국립수산과학원 링크도 함께 있습니다.">
+  <meta name="twitter:title" content="실시간 바다·물때·조류·수온·파고 (서해·동해·남해·제주) — 뭐라도">
+  <meta name="twitter:description" content="서해·동해·남해·제주 실시간 바다 수온·파고·바람과 국립해양조사원 물때·간조·만조·조류를 6시간마다 갱신해 갑오징어·주꾸미·낙지·문어·무늬오징어·우럭·광어 출조 조건을 신호등으로 정리했습니다. 윈디 바다 지도와 기상청·바다누리·국립수산과학원 링크도 함께 있습니다.">
   <meta name="twitter:image" content="https://www.n2vana.com/static/og/default.png?v=2">
   <meta name="theme-color" content="#090c12">
   <meta name="application-name" content="뭐라도 바다">
@@ -255,6 +255,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
 .rule summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:15px;color:var(--gold-bright);cursor:pointer;list-style:none}
 .rule summary::-webkit-details-marker{display:none}.rule summary::after{content:"+";font-size:20px}.rule[open] summary::after{content:"–"}
 .rule ul{padding-bottom:14px}.rule li{padding:6px 0;font-size:14px;color:var(--ink-soft)}
+/* 자주 묻는 질문 */
+.faq .rule:first-of-type{margin-top:14px}.faq .rule summary{gap:12px;line-height:1.45}
+.faq .rule .faq-a{padding:0 0 14px;font-size:14px;line-height:1.65;color:var(--ink-soft)}
 
 /* 7일 전망 */
 .wk{width:100%;margin-top:8px;border-collapse:collapse;table-layout:fixed;text-align:center}
@@ -358,7 +361,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
   </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2269115436552694" crossorigin="anonymous"></script>
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "실시간 바다 상황 — 바람·파도·수온", "url": "https://www.n2vana.com/sea-live.html", "description": "서해·동해·남해·제주 수온, 파고, 바람으로 갑오징어·주꾸미·낙지·문어·광어/우럭 출조 조건을 신호등으로 정리했습니다. 윈디 지도와 기상청·바다누리·국립수산과학원 링크도 함께 있습니다.", "inLanguage": "ko-KR", "isPartOf": {"@type": "WebSite", "name": "뭐라도", "url": "https://www.n2vana.com/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.n2vana.com/sea-live.html#app", "name": "실시간 바다·물때·조류·수온·파고 (서해·동해·남해·제주)", "url": "https://www.n2vana.com/sea-live.html", "description": "서해·동해·남해·제주 실시간 바다 수온·파고·바람과 국립해양조사원 물때·간조·만조·조류를 6시간마다 갱신해 갑오징어·주꾸미·낙지·문어·무늬오징어·우럭·광어 출조 조건을 신호등으로 정리했습니다. 윈디 바다 지도와 기상청·바다누리·국립수산과학원 링크도 함께 있습니다.", "applicationCategory": "SportsApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "ko-KR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "featureList": ["서해·동해·남해·제주 4권역 실시간 수온·파고·바람·기온", "국립해양조사원 물때·간조·만조·조류 유속·유향", "어종별 출조 신호등과 8일 전망", "윈디 바다 지도(바람·파고·너울·수온)"]}, {"@type": "WebPage", "@id": "https://www.n2vana.com/sea-live.html", "url": "https://www.n2vana.com/sea-live.html", "name": "실시간 바다·물때·조류·수온·파고 (서해·동해·남해·제주)", "description": "서해·동해·남해·제주 실시간 바다 수온·파고·바람과 국립해양조사원 물때·간조·만조·조류를 6시간마다 갱신해 갑오징어·주꾸미·낙지·문어·무늬오징어·우럭·광어 출조 조건을 신호등으로 정리했습니다. 윈디 바다 지도와 기상청·바다누리·국립수산과학원 링크도 함께 있습니다.", "inLanguage": "ko-KR", "isPartOf": {"@type": "WebSite", "name": "뭐라도", "url": "https://www.n2vana.com/"}, "mainEntity": {"@id": "https://www.n2vana.com/sea-live.html#app"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "수온·파고·바람은 어떤 자료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "수온·파고·바람·기온은 Open-Meteo 해양·기상 모델의 예보값입니다. 관측소 실측값이 아니므로 해안 바로 앞은 수심과 조류에 따라 다를 수 있습니다."}}, {"@type": "Question", "name": "물때·간조·만조·조류는 어떤 자료로 보나요?", "acceptedAnswer": {"@type": "Answer", "text": "물때·간조·만조는 국립해양조사원 조석예보(서해 소무의도 DT_0093, 동해 강릉항 SO_0733, 남해 통영 DT_0014, 제주 DT_0004)입니다. 조류 유속·유향은 국립해양조사원 조류예보 최강창낙조 및 전류(서해 인천대교 16LTC01, 남해 비진도남측 16LTC10, 제주 제주항 02JJ-1)와 서해 인천항 HF레이더 실측 표층 흐름(HF_0069)을 씁니다."}}, {"@type": "Question", "name": "동해에는 왜 조류 유속이 안 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "동해(강릉)는 국립해양조사원 조류예보 지점이 없어 유속·유향 자료를 싣지 않습니다. 동해에서는 물때와 간조·만조 시각만 보여 줍니다."}}, {"@type": "Question", "name": "바다 정보는 얼마나 자주 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "수온·파고·바람·물때·조류 자료를 6시간마다(한국 시간 05:17·11:17·17:17·23:17 예정) 자동으로 다시 받아 갱신합니다. 새 자료를 받지 못한 항목은 같은 날 직전에 받은 값을 그대로 보여 줍니다."}}], "@id": "https://www.n2vana.com/sea-live.html#faq"}]}</script>
 </head>
 <body class="lang-ko">
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -575,6 +578,26 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
       <p class="sec-lead">온도계 맨 아래 눈금이 0℃, 맨 위가 30℃입니다.</p>
       <ul class="guide" id="guide"></ul>
       <p class="note">두족류 수온과 물때는 <a href="posts/2026-08-05-cephalopod-water-temp-and-tide.html">두족류 수온과 물때 총정리</a>, 주꾸미 금어기는 <a href="posts/2026-08-28-webfoot-octopus-season-preview-2026.html">2026년 주꾸미 금어기 글</a>, 나머지 금어기·금지체장은 <a href="https://www.law.go.kr/법령/수산자원관리법시행령" target="_blank" rel="noopener">수산자원관리법 시행령</a> 별표 1·2에서 옮겼습니다. 규정은 해마다 바뀔 수 있으니 출조 전에 다시 확인하세요.</p>
+    </section>
+
+    <section class="sec faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <details class="rule">
+        <summary>수온·파고·바람은 어떤 자료인가요?</summary>
+        <p class="faq-a">수온·파고·바람·기온은 Open-Meteo 해양·기상 모델의 예보값입니다. 관측소 실측값이 아니므로 해안 바로 앞은 수심과 조류에 따라 다를 수 있습니다.</p>
+      </details>
+      <details class="rule">
+        <summary>물때·간조·만조·조류는 어떤 자료로 보나요?</summary>
+        <p class="faq-a">물때·간조·만조는 국립해양조사원 조석예보(서해 소무의도 DT_0093, 동해 강릉항 SO_0733, 남해 통영 DT_0014, 제주 DT_0004)입니다. 조류 유속·유향은 국립해양조사원 조류예보 최강창낙조 및 전류(서해 인천대교 16LTC01, 남해 비진도남측 16LTC10, 제주 제주항 02JJ-1)와 서해 인천항 HF레이더 실측 표층 흐름(HF_0069)을 씁니다.</p>
+      </details>
+      <details class="rule">
+        <summary>동해에는 왜 조류 유속이 안 나오나요?</summary>
+        <p class="faq-a">동해(강릉)는 국립해양조사원 조류예보 지점이 없어 유속·유향 자료를 싣지 않습니다. 동해에서는 물때와 간조·만조 시각만 보여 줍니다.</p>
+      </details>
+      <details class="rule">
+        <summary>바다 정보는 얼마나 자주 바뀌나요?</summary>
+        <p class="faq-a">수온·파고·바람·물때·조류 자료를 6시간마다(한국 시간 05:17·11:17·17:17·23:17 예정) 자동으로 다시 받아 갱신합니다. 새 자료를 받지 못한 항목은 같은 날 직전에 받은 값을 그대로 보여 줍니다.</p>
+      </details>
     </section>
     </div>
   </main>
