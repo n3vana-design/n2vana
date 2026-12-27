@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T09:43:13+09:00",
+  "updated_at": "2026-12-27T09:45:22+09:00",
   "source": {
     "name": "Open-Meteo 해양·기상 모델",
     "sst_note": "표층수온·파고: Open-Meteo Marine API (모델 예측값, 관측소 실측 아님)",
@@ -21,11 +21,11 @@
       "lon": 126.458,
       "sst_c": 6.0,
       "wave_m": 0.2,
-      "wind_ms": 6.1,
-      "wind_deg": 131,
+      "wind_ms": 6.3,
+      "wind_deg": 136,
       "wind_dir": "남동풍",
-      "air_temp_c": -6.7,
-      "feels_like_c": -13.1,
+      "air_temp_c": -6.4,
+      "feels_like_c": -12.9,
       "time": "2026-12-27T09:00:00+09:00",
       "alert": null,
       "daily": [
@@ -196,11 +196,11 @@
       "lon": 129.125,
       "sst_c": 9.4,
       "wave_m": 1.32,
-      "wind_ms": 5.6,
-      "wind_deg": 299,
+      "wind_ms": 5.2,
+      "wind_deg": 302,
       "wind_dir": "북서풍",
-      "air_temp_c": -3.9,
-      "feels_like_c": -10.5,
+      "air_temp_c": -3.7,
+      "feels_like_c": -10.1,
       "time": "2026-12-27T09:00:00+09:00",
       "alert": null,
       "daily": [
@@ -339,11 +339,11 @@
       "lon": 128.375,
       "sst_c": 13.5,
       "wave_m": 0.14,
-      "wind_ms": 4.8,
-      "wind_deg": 1,
+      "wind_ms": 4.4,
+      "wind_deg": 357,
       "wind_dir": "북풍",
-      "air_temp_c": -2.5,
-      "feels_like_c": -8.1,
+      "air_temp_c": -2.4,
+      "feels_like_c": -7.8,
       "time": "2026-12-27T09:00:00+09:00",
       "alert": null,
       "daily": [
@@ -465,8 +465,33 @@
       "tide_no": 11,
       "tide_name": "",
       "tide_label": "11물",
-      "low_tide": [],
-      "high_tide": []
+      "low_tide": [
+        "04:45",
+        "17:24"
+      ],
+      "high_tide": [
+        "11:25",
+        "23:33"
+      ],
+      "tide_flows": [
+        {
+          "kn": 2.2,
+          "deg": 261.8,
+          "peak": "08:43"
+        },
+        {
+          "kn": 1.2,
+          "deg": 84.1,
+          "peak": "01:06"
+        },
+        null,
+        {
+          "kn": 1.8,
+          "deg": 88.3,
+          "peak": "15:21"
+        }
+      ],
+      "flow_station": "비진도남측 (16LTC10)"
     },
     {
       "id": "jeju",
@@ -477,11 +502,11 @@
       "lon": 126.375,
       "sst_c": 17.5,
       "wave_m": 2.12,
-      "wind_ms": 9.1,
+      "wind_ms": 8.9,
       "wind_deg": 303,
       "wind_dir": "북서풍",
-      "air_temp_c": 3.3,
-      "feels_like_c": -3.8,
+      "air_temp_c": 3.4,
+      "feels_like_c": -3.7,
       "time": "2026-12-27T09:00:00+09:00",
       "alert": null,
       "daily": [
