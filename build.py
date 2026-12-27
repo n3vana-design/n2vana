@@ -2410,6 +2410,14 @@ def build() -> tuple[int, int, int, int]:
     if not posts:
         raise SystemExit("posts/*.md 가 없습니다.")
 
+    # 배포 전 품질 게이트: ERROR 가 있으면 docs/ 를 지우기 전에 빌드를 멈춘다.
+    from tools import quality_gate
+
+    gate_errors, gate_warnings = quality_gate.run_gate(posts)
+    quality_gate.report(gate_errors, gate_warnings, len(posts))
+    if gate_errors:
+        raise SystemExit(1)
+
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
