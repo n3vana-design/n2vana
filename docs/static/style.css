@@ -2656,6 +2656,8 @@ a.chip:hover {
 .table-wrap {
   margin: 1.8em 0;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -2665,7 +2667,7 @@ a.chip:hover {
 .prose table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.65;
 }
 
@@ -2675,9 +2677,9 @@ a.chip:hover {
   border-bottom: 1px solid var(--line-strong);
   background: rgba(216, 185, 121, 0.1);
   color: var(--gold-bright);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-align: left;
   white-space: nowrap;
 }
@@ -2703,6 +2705,101 @@ a.chip:hover {
 .post-body table td:first-child,
 .prose table td:first-child {
   color: var(--ink);
+}
+
+/* 막대형 차트 (주차·구간별 흐름 — 블로거 시절 HTML 차트를 다크+골드로 복원) */
+.chart {
+  margin: 1.8em 0;
+  padding: 18px 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.chart-title {
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-white);
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--gold-bright);
+}
+
+.chart-nb {
+  white-space: nowrap;
+}
+
+.chart-rows {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 18px;
+  row-gap: 15px;
+  align-items: start;
+}
+
+.chart-key {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-series {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+
+.chart-item {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.chart-track {
+  height: 10px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.chart-bar {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 2px;
+}
+
+.chart-bar.c-brown {
+  background: #c27f65;
+}
+
+.chart-bar.c-blue {
+  background: #3f95d4;
+}
+
+.chart-bar.c-green {
+  background: #42a94e;
+}
+
+.chart-bar.c-red {
+  background: #e25252;
+}
+
+.chart-bar.c-purple {
+  background: #9070c9;
+}
+
+.chart-val {
+  color: var(--body-c);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
 }
 
 /* 사진 */
@@ -3799,73 +3896,84 @@ a.chip:hover {
     padding: 16px 18px;
   }
 
-  /* 좁은 폰: 표를 카드로 접는다 (data-label 사용) */
+  /* 좁은 폰: 표를 카드로 접지 않고 표 그대로 둔다 (넓으면 표 안에서 가로 스크롤) */
   .table-wrap {
-    overflow: visible;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-  }
-
-  .post-body table,
-  .post-body table thead,
-  .post-body table tbody,
-  .post-body table tr,
-  .post-body table td,
-  .prose table,
-  .prose table thead,
-  .prose table tbody,
-  .prose table tr,
-  .prose table td {
-    display: block;
-    width: 100%;
-  }
-
-  .post-body table thead,
-  .prose table thead {
-    display: none;
-  }
-
-  .post-body table tr,
-  .prose table tr {
-    margin-bottom: 12px;
-    padding: 4px 0;
+    margin: 1.5em 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);
   }
 
+  .post-body table,
+  .prose table {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .post-body table th,
+  .prose table th {
+    padding: 11px 12px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
   .post-body table td,
   .prose table td {
-    display: flex;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 10px 16px;
-    border: 0;
-    border-bottom: 1px solid var(--line-white);
-    text-align: right;
+    padding: 12px;
   }
 
-  .post-body table tr td:last-child,
-  .prose table tr td:last-child {
-    border-bottom: 0;
+  /* 넓은 표: 첫 칸을 왼쪽에 고정하고 나머지 칸은 줄바꿈 없이 비교한다 */
+  .post-body table.is-wide,
+  .prose table.is-wide {
+    border-collapse: separate;
+    border-spacing: 0;
   }
 
-  .post-body table td::before,
-  .prose table td::before {
-    content: attr(data-label);
-    flex: 0 0 auto;
-    color: var(--gold);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-align: left;
+  .post-body table.is-wide th:first-child,
+  .post-body table.is-wide td:first-child,
+  .prose table.is-wide th:first-child,
+  .prose table.is-wide td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--surface);
     white-space: nowrap;
+    box-shadow: 1px 0 0 var(--line);
   }
 
-  .post-body table td:empty,
-  .prose table td:empty {
-    display: none;
+  .post-body table.is-wide td:not(:first-child),
+  .prose table.is-wide td:not(:first-child) {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .post-body table.is-wide th:first-child,
+  .prose table.is-wide th:first-child {
+    background: #202227;
+  }
+
+  /* 막대형 차트: 폰 폭에 맞춰 글자를 키우고 여백을 줄인다 */
+  .chart {
+    margin: 1.5em 0;
+    padding: 15px 14px 16px;
+  }
+
+  .chart-title {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    font-size: 15.5px;
+  }
+
+  .chart-rows {
+    column-gap: 12px;
+    row-gap: 14px;
+  }
+
+  .chart-key {
+    font-size: 14px;
   }
 
   .prev-next {

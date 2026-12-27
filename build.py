@@ -1646,38 +1646,24 @@ def rail_cta_html(rel: str) -> str:
         </div>"""
 
 
-def add_table_labels(html_text: str) -> str:
-    """표의 머리글을 각 칸 data-label 로 붙여, 좁은 화면에서 카드처럼 접히게 한다."""
+WIDE_TABLE_COLS = 5
+
+
+def mark_wide_tables(html_text: str) -> str:
+    """머리글 칸이 5개 이상인 표에 is-wide 클래스를 붙인다.
+
+    좁은 화면 CSS 는 is-wide 표만 첫 칸을 왼쪽에 고정한 채 표 안에서 가로로 넘겨 보게 한다.
+    """
 
     def fix_table(match: re.Match[str]) -> str:
         inner = match.group(1)
         head_m = re.search(r"<thead>.*?</thead>", inner, flags=re.S)
-        body_m = re.search(r"<tbody>.*?</tbody>", inner, flags=re.S)
-        if not head_m or not body_m:
+        if not head_m:
             return match.group(0)
-        heads = [
-            re.sub(r"<[^>]+>", "", cell).strip()
-            for cell in re.findall(r"<th[^>]*>(.*?)</th>", head_m.group(0), flags=re.S)
-        ]
-        if not heads:
+        heads = re.findall(r"<th[^>]*>(.*?)</th>", head_m.group(0), flags=re.S)
+        if len(heads) < WIDE_TABLE_COLS:
             return match.group(0)
-
-        def fix_row(row_m: re.Match[str]) -> str:
-            counter = [0]
-
-            def fix_cell(cell_m: re.Match[str]) -> str:
-                idx = counter[0]
-                counter[0] += 1
-                label = heads[idx] if idx < len(heads) else ""
-                if not label:
-                    return cell_m.group(0)
-                return f'<td data-label="{esc(label)}">'
-
-            return re.sub(r"<td[^>]*>", fix_cell, row_m.group(0))
-
-        new_body = re.sub(r"<tr>.*?</tr>", fix_row, body_m.group(0), flags=re.S)
-        table_open = '<table class="is-wide">' if len(heads) >= 5 else "<table>"
-        return table_open + head_m.group(0) + new_body + "</table>"
+        return '<table class="is-wide">' + inner + "</table>"
 
     return re.sub(r"<table>(.*?)</table>", fix_table, html_text, flags=re.S)
 
@@ -1712,7 +1698,7 @@ def build_post(post: dict, posts: list[dict]) -> str:
     body_html = post["html"]
     if post.get("faqs"):
         body_html = insert_before_sources(body_html, faq_html(post))
-    body_html = add_table_labels(body_html)
+    body_html = mark_wide_tables(body_html)
     published = f"{iso_date(post['date'])}T09:00:00+09:00"
     modified = f"{iso_date(post['updated'])}T09:00:00+09:00"
     body = f"""{post_hero_html(post, rel)}
