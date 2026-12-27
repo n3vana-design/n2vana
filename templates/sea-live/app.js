@@ -5,7 +5,7 @@
      추가 키(없거나 null 이면 [빈칸])  regions[]:
        daily        [{ "date": "YYYY-MM-DD", "sst_c": 하루 평균, "wave_max_m": 하루 최대, "wind_max_ms": 하루 최대 }]  오늘부터 16개. 9일째부터는 바람만 있음
        sst_history  [{ "date": "YYYY-MM-DD", "sst_c": 숫자|null }]  오래된 날짜부터 3개
-       alert        특보 이름, 발효 중인 특보가 없으면 ""
+       alert        특보 이름, 발효 중인 특보가 없으면 "", 확인하지 못했으면 null(기상청 확인 링크로 표시)
        tide_name    "조금" 또는 서해 7물때식의 "무시". 그 밖에는 "" 이고 tide_no(서해 1~13, 8물때식 1~14)가 있음
        tide_label   화면에 쓰는 물때 이름("8물"·"조금"·"무시")
        tide_system  "7물때식"(서해) | "8물때식"(동해·남해·제주) · lunar_day · tide_date "YYYY-MM-DD"
@@ -601,7 +601,7 @@
     else if (best === 2) { head = names.join('·') + ' 좋음'; }
     else if (best === 1) { head = '무리하지 말 것'; }
     else { head = '오늘은 보류'; }
-    var when = !k ? '자료 시각 ' + BLANK : n === 0 ? '오늘 ' + k.getUTCHours() + '시 자료' + (r.alert === '' || r.alert ? '' : ' · 특보 ' + BLANK + ' 직접 확인') : '아래는 ' + md(k) + ' ' + k.getUTCHours() + '시' + (n > 0 ? '(' + n + '일 전)' : '') + ' 자료로 본 결과입니다';
+    var when = !k ? '자료 시각 ' + BLANK : n === 0 ? '오늘 ' + k.getUTCHours() + '시 자료' + (r.alert === '' || r.alert ? '' : ' · 특보 미확인(기상청 확인)') : '아래는 ' + md(k) + ' ' + k.getUTCHours() + '시' + (n > 0 ? '(' + n + '일 전)' : '') + ' 자료로 본 결과입니다';
     $('verdict').className = 'lv-' + LV[best][0]; simLv = best;
     $('verdict').innerHTML = '<strong>' + signal(best) + '<span>' + head + '</span></strong><span class="w">' + when + '</span>';
     var dg = num(r.wind_deg);
@@ -614,7 +614,7 @@
     $('air-f').innerHTML = fl === null ? BLANK : fl.toFixed(1) + '<small>℃</small>';
     drawSea(h); drawFlag(w);
 
-    $('d-alert').innerHTML = r.alert === '' ? '없음' : r.alert ? esc(r.alert) : BLANK;
+    $('d-alert').innerHTML = r.alert === '' ? '없음' : r.alert ? esc(r.alert) : '<a class="link" href="https://www.weather.go.kr/w/wnuri-fct/weather/warning.do" target="_blank" rel="noopener">미확인 · 기상청 확인</a>';
     $('d-tide').innerHTML = r.tide_label ? esc(r.tide_label) : r.tide_name === '조금' || r.tide_name === '무시' ? esc(r.tide_name) : num(r.tide_no) === null ? BLANK : num(r.tide_no) + '물';
     $('d-low').innerHTML = Array.isArray(r.low_tide) && r.low_tide.length ? r.low_tide.map(esc).join('<br>') : BLANK;
   }

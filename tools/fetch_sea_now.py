@@ -8,6 +8,9 @@
   국립해양조사원 오픈API에서 조석예보(시계열)·조류예보 최강창낙조 및 전류·
   해수유동 관측소 실측 유향·유속을 받아 옵니다. 키가 없으면 조석·조류 항목은
   비워 두거나(같은 날 기존 값이 있으면 그대로 유지) 페이지가 [빈칸]으로 보입니다.
+■ 기상특보: 같은 DATA_GO_KR_KEY 로 기상청 기상특보 조회서비스(WthrWrnInfoService)
+  특보현황(getPwnStatus)을 받아 4개 권역 대표 해역에 발효 중인 해상 특보 이름을
+  regions[].alert 에 넣습니다. 발효 특보가 없으면 "", 조회·해석 실패·키 미설정은 null.
 
     DATA_GO_KR_KEY=... python3 tools/fetch_sea_now.py
     python3 build.py   # JSON → docs/static/data/sea-now.json 으로 복사되고 초기값에 반영
@@ -34,6 +37,7 @@
       "sst_c": 6.7, "wave_m": 0.2, "wind_ms": 5.6, "wind_deg": 194, "wind_dir": "남풍",
       "air_temp_c": -1.2, "feels_like_c": -8.5,   # 현재 기온·체감온도 (℃, 소수 1자리. 모르면 null)
       "time": "2026-12-25T18:00+09:00",
+      "alert": "풍랑주의보",         # 기상청 발효 중 해상 특보 이름("강풍주의보·풍랑주의보"). 없으면 "", 확인 못 하면 null
       "daily": [...], "sst_history": [...],
       # ── 조석·조류 (DATA_GO_KR_KEY 있을 때만. 없으면 null/빈 배열) ──
       "tide_station": "소무의도 (DT_0093)",
@@ -67,6 +71,7 @@ import datetime as dt
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -107,6 +112,45 @@ FLOW_POINTS = {
     "jeju": {"obs_code": "02JJ-1", "name": "제주항"},
 }
 HF_POINT = {"obs_code": "HF_0069", "name": "인천항 HF레이더", "ref_lat": 37.3979, "ref_lon": 126.5486}
+# 기상청 기상특보 조회서비스(공공데이터포털 15000415) 특보현황 getPwnStatus.
+# 응답 항목: tmFc(발표시각), tmSeq, tmEf(특보발효현황 시각), t6(특보발효현황 내용), t7(예비특보), other.
+KMA_WRN_API = "https://apis.data.go.kr/1360000/WthrWrnInfoService"
+KMA_WRN_TIMEOUT = 15
+KMA_WRN_ATTEMPTS = 2
+# 4개 권역 대표 해역(기상청 해상 특보구역명). t6 특보발효현황 문구의 구역 이름과 맞춰 본다.
+# t6 에서 '서해중부전해상'·'제주도전해상' 같은 '...전해상'은 그 해상 구역 전체를 뜻하고,
+# '서해중부앞바다(충남북부앞바다, 충남남부앞바다)'처럼 괄호가 붙으면 괄호 안 하위 구역만 가리킨다.
+REGION_SEA_ZONES = {
+    "west": {
+        "인천.경기남부앞바다", "인천.경기북부앞바다",
+        "서해중부앞바다", "서해중부전해상", "서해중부해상", "서해중부먼바다",
+        "서해중부남쪽안쪽먼바다", "서해중부남쪽바깥먼바다",
+        "서해중부북쪽안쪽먼바다", "서해중부북쪽바깥먼바다",
+        "서해중부안쪽먼바다", "서해중부바깥먼바다",
+    },
+    "east": {
+        "강원북부앞바다", "강원중부앞바다", "강원남부앞바다",
+        "동해중부앞바다", "동해중부전해상", "동해중부해상", "동해중부먼바다",
+        "동해중부안쪽먼바다", "동해중부바깥먼바다",
+    },
+    "south": {
+        "경남서부남해앞바다", "경남중부남해앞바다", "거제시동부앞바다",
+        "전남동부남해앞바다", "전남서부남해앞바다",
+        "남해동부앞바다", "남해동부안쪽먼바다", "남해동부바깥먼바다", "남해동부중간먼바다",
+        "남해동부먼바다", "남해동부전해상",
+        "남해서부앞바다", "남해서부동쪽먼바다", "남해서부서쪽먼바다",
+        "남해서부먼바다", "남해서부전해상", "남해전해상",
+    },
+    "jeju": {
+        "제주도북부앞바다", "제주도동부앞바다", "제주도남부앞바다", "제주도서부앞바다",
+        "제주도앞바다", "제주도전해상", "제주도해상", "제주도먼바다",
+        "제주도남쪽바깥먼바다", "제주도남쪽안쪽먼바다",
+        "제주도남동쪽안쪽먼바다", "제주도남서쪽안쪽먼바다",
+        "제주도남동쪽바깥먼바다", "제주도남서쪽바깥먼바다",
+    },
+}
+# alert 문자열 안에서 특보 종류를 늘어놓을 순서(출조에 직접 영향을 주는 해상 특보부터)
+ALERT_TYPE_ORDER = ["태풍", "폭풍해일", "지진해일", "강풍", "풍랑", "대설", "호우", "안개", "한파", "건조", "폭염", "황사"]
 CM_PER_KNOT = 51.444  # 1노트 = 51.444 cm/s
 TIDE_KEYS = ("tide_station", "tide_date", "tide_system", "lunar_day", "tide_no", "tide_name", "tide_label",
              "low_tide", "high_tide", "tide_flows", "flow_station", "obs_flow")
@@ -181,7 +225,7 @@ def fetch_region(region: dict, now: dt.datetime) -> dict:
     )
     out = dict(region)
     out.update({"sst_c": None, "wave_m": None, "wind_ms": None, "wind_deg": None, "wind_dir": "",
-                "air_temp_c": None, "feels_like_c": None, "time": ""})
+                "air_temp_c": None, "feels_like_c": None, "time": "", "alert": None})
     today = now.date()
     dates = [(today + dt.timedelta(days=i)).isoformat() for i in range(max(MARINE_DAYS, WIND_DAYS))]
     daily = {d: {"date": d, "sst_c": None, "wave_max_m": None, "wind_max_ms": None} for d in dates}
@@ -548,6 +592,160 @@ def fetch_obs_flow(point: dict, key: str) -> dict | None:
     }
 
 
+def _norm_zone(name: str) -> str:
+    """특보구역 이름 비교용: 공백을 지우고 가운뎃점 종류를 '.' 로 맞춘다."""
+    s = re.sub(r"\s+", "", name)
+    return s.translate(str.maketrans({"·": ".", "ㆍ": ".", "․": ".", "•": "."}))
+
+
+def _split_areas(seg: str) -> list[str]:
+    """괄호 안 쉼표는 구역 이름의 일부이므로 괄호 밖 쉼표로만 나눈다."""
+    out: list[str] = []
+    buf: list[str] = []
+    depth = 0
+    for ch in seg:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(0, depth - 1)
+        if ch in ",，" and depth == 0:
+            out.append("".join(buf))
+            buf = []
+        else:
+            buf.append(ch)
+    if buf:
+        out.append("".join(buf))
+    return [x.strip() for x in out if x.strip()]
+
+
+def _expand_area(token: str) -> list[str]:
+    """'상위구역(하위1, 하위2)' 토큰은 괄호 안 하위 구역들로 펼친다."""
+    t = token.strip().strip(".")
+    if not t or "..." in t or "…" in t:
+        return []
+    m = re.match(r"^(.+?)\((.+)\)$", t)
+    if m:
+        return [_norm_zone(x) for x in _split_areas(m.group(2)) if x]
+    return [_norm_zone(t)]
+
+
+def parse_wrn_status(t6: str) -> dict[str, str] | None:
+    """기상청 특보발효현황(t6) 문구에서 4개 권역별 발효 특보 이름을 뽑는다.
+    같은 종류가 주의보·경보로 섞이면 더 센 쪽(경보) 하나만 남긴다.
+    발효 특보가 없다는 문구면 모두 "", 해석할 수 없는 문구면 None(미확인)."""
+    text = (t6 or "").strip()
+    for marker in ("<특정관리해역", "<참고사항", "<예비특보"):
+        if marker in text:
+            text = text.split(marker, 1)[0].strip()
+    hits = list(re.finditer(r"([가-힣]{2,8}(?:주의보|경보))\s*:\s*", text))
+    if not hits:
+        compact = re.sub(r"\s+", "", text)
+        if not compact or "없음" in compact or not re.search(r"주의보|경보", compact):
+            return {rid: "" for rid in REGION_SEA_ZONES}
+        return None
+    zones = {rid: {_norm_zone(z) for z in zs} for rid, zs in REGION_SEA_ZONES.items()}
+    found: dict[str, dict[str, int]] = {rid: {} for rid in REGION_SEA_ZONES}
+    for i, m in enumerate(hits):
+        name = m.group(1)
+        end = hits[i + 1].start() if i + 1 < len(hits) else len(text)
+        seg = text[m.end():end].strip()
+        seg = re.sub(r"o\s*$", "", seg).strip()  # 줄바꿈 없이 붙어 온 다음 항목 머리글 'o'
+        if name.endswith("경보"):
+            kind, level = name[:-2], 2
+        elif name.endswith("주의보"):
+            kind, level = name[:-3], 1
+        else:
+            continue
+        for token in _split_areas(seg):
+            for z in _expand_area(token):
+                for rid, zset in zones.items():
+                    if z in zset:
+                        found[rid][kind] = max(found[rid].get(kind, 0), level)
+    out: dict[str, str] = {}
+    for rid, kinds in found.items():
+        ordered = sorted(kinds.items(), key=lambda kv: ALERT_TYPE_ORDER.index(kv[0]) if kv[0] in ALERT_TYPE_ORDER else 99)
+        out[rid] = "·".join(f"{k}{'경보' if lv == 2 else '주의보'}" for k, lv in ordered)
+    return out
+
+
+def fetch_wrn_status(key: str) -> dict:
+    """기상청 특보현황(getPwnStatus)의 가장 최근 항목을 돌려준다. 실패하면 RuntimeError."""
+    q = {"serviceKey": key, "dataType": "JSON", "pageNo": 1, "numOfRows": 10}
+    url = f"{KMA_WRN_API}/getPwnStatus?" + urllib.parse.urlencode(q)
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (n2vana sea-live fetch)"})
+    data = None
+    for attempt in range(KMA_WRN_ATTEMPTS):
+        try:
+            with urllib.request.urlopen(req, timeout=KMA_WRN_TIMEOUT) as res:
+                raw = res.read().decode("utf-8", "replace")
+            try:
+                data = json.loads(raw)
+            except json.JSONDecodeError:
+                # dataType=JSON 인데도 게이트웨이가 XML 오류 봉투를 돌려주는 경우가 있다
+                code = re.search(r"<returnReasonCode>([^<]+)</returnReasonCode>", raw)
+                msg = re.search(r"<returnAuthMsg>([^<]+)</returnAuthMsg>", raw) or re.search(r"<errMsg>([^<]+)</errMsg>", raw)
+                if code:
+                    raise RuntimeError(f"gateway {code.group(1).strip()} {msg.group(1).strip() if msg else ''}".strip())
+                raise RuntimeError(f"JSON 아님 ({len(raw)}자)")
+            break
+        except urllib.error.HTTPError as exc:
+            detail = ""
+            try:
+                body = json.loads(exc.read().decode("utf-8", "replace"))
+                hdr = (body.get("OpenAPI_ServiceResponse") or {}).get("cmmMsgHeader") or {}
+                detail = f" {hdr.get('returnReasonCode', '')} {hdr.get('returnAuthMsg', '') or hdr.get('errMsg', '')}".rstrip()
+            except Exception:  # noqa: BLE001
+                pass
+            if exc.code in (400, 401, 403) or attempt == KMA_WRN_ATTEMPTS - 1:
+                raise RuntimeError(f"HTTP {exc.code}{detail}") from exc
+            time.sleep(2 + 3 * attempt)
+        except RuntimeError:
+            raise
+        except Exception:  # noqa: BLE001 — 연결 끊김·시간 초과는 한 번 더
+            if attempt == KMA_WRN_ATTEMPTS - 1:
+                raise RuntimeError(f"{type(exc).__name__}") from exc
+            time.sleep(2 + 3 * attempt)
+    if not isinstance(data, dict):
+        raise RuntimeError("응답 형식 이상")
+    if data.get("OpenAPI_ServiceResponse"):  # 게이트웨이 오류 봉투(HTTP 200 으로 올 때도 있음)
+        hdr = (data["OpenAPI_ServiceResponse"] or {}).get("cmmMsgHeader") or {}
+        raise RuntimeError(f"gateway {hdr.get('returnReasonCode', '?')} {hdr.get('returnAuthMsg', '') or hdr.get('errMsg', '')}".strip())
+    resp = data.get("response") or {}
+    head = resp.get("header") or {}
+    code = str(head.get("resultCode", "")).strip()
+    if code == "03":  # NODATA → 발효 중인 특보 없음
+        return {"t6": "", "tmFc": "", "tmSeq": "", "tmEf": ""}
+    if code != "00":
+        raise RuntimeError(f"resultCode {code} {head.get('resultMsg', '')}".strip())
+    body = resp.get("body") or {}
+    items = (body.get("items") or {}).get("item") or []
+    if isinstance(items, dict):
+        items = [items]
+    items = [x for x in items if isinstance(x, dict)]
+    if not items:
+        return {"t6": "", "tmFc": "", "tmSeq": "", "tmEf": ""}
+    latest = max(items, key=lambda x: (str(x.get("tmFc") or ""), str(x.get("tmSeq") or "")))
+    return {"t6": str(latest.get("t6") or ""), "tmFc": str(latest.get("tmFc") or ""),
+            "tmSeq": str(latest.get("tmSeq") or ""), "tmEf": str(latest.get("tmEf") or "")}
+
+
+def collect_alerts(key: str) -> dict[str, str | None]:
+    """4개 권역 alert 값. 조회·해석 실패 시 모든 권역 None("" = 특보 없음과 구분)."""
+    none_all = {rid: None for rid in REGION_SEA_ZONES}
+    try:
+        st = fetch_wrn_status(key)
+        alerts = parse_wrn_status(st["t6"])
+        if alerts is None:
+            print(f"[warn] kma alert: t6 문구를 해석하지 못했습니다 (tmFc {st.get('tmFc', '')}, {len(st['t6'])}자)", file=sys.stderr)
+            return none_all
+        print(f"[info] kma alert: 발표 {st.get('tmFc') or '-'} (tmSeq {st.get('tmSeq') or '-'}) → "
+              + ", ".join(f"{rid}={'없음' if not alerts.get(rid) else alerts[rid]}" for rid in REGION_SEA_ZONES), file=sys.stderr)
+        return {rid: alerts.get(rid, "") for rid in REGION_SEA_ZONES}
+    except Exception as exc:  # noqa: BLE001
+        print(f"[warn] kma alert: {exc}", file=sys.stderr)
+        return none_all
+
+
 def collect_tides(now: dt.datetime, key: str) -> dict[str, dict]:
     """4권역 조석(물때·간조·고조)과 조류예보 지점이 있는 권역의 조류·서해 실측 유속을
     모아 region id 별 dict 로 돌려준다. 권역 하나가 실패해도 나머지는 채운다."""
@@ -651,11 +849,14 @@ def main() -> None:
             for k, v in old.items():
                 if cur.get(k) in (None, [], {}) and v not in (None, [], {}):
                     cur[k] = v
+        alerts = collect_alerts(key)
     else:
         print("[info] DATA_GO_KR_KEY 없음 → 조석·조류는 건너뛰고(오늘 날짜 기존 값 있으면 유지) 수온·파고·바람만 갱신합니다.", file=sys.stderr)
         tides = carried_tides(now.date().isoformat())
+        alerts = {r["id"]: None for r in REGIONS}
     for r in regions:
         r.update(tides.get(r["id"], {}))
+        r["alert"] = alerts.get(r["id"])
     data = {
         "schema_version": 1,
         "updated_at": now.isoformat(),
@@ -666,6 +867,8 @@ def main() -> None:
             "docs": "https://open-meteo.com/en/docs/marine-weather-api",
             "tide_note": "조석·조류: 국립해양조사원 오픈API(공공데이터포털) 조석예보(시계열)·조류예보 최강창낙조 및 전류·해수유동 관측소 실측 유향·유속",
             "tide_docs": "https://www.data.go.kr/data/15156022/openapi.do",
+            "alert_note": "기상특보: 기상청 기상특보 조회서비스(공공데이터포털) 특보현황 getPwnStatus — 권역 대표 해역에 발효 중인 해상 특보",
+            "alert_docs": "https://www.data.go.kr/data/15000415/openapi.do",
         },
         "regions": regions,
     }
@@ -675,7 +878,8 @@ def main() -> None:
     for r in regions:
         print(f"  {r['id']:5} {r['sst_c']}℃  wave {r['wave_m']}m  wind {r['wind_ms']}m/s {r['wind_dir']}"
               f"  air {r.get('air_temp_c')}℃ (체감 {r.get('feels_like_c')}℃)"
-              f"  | 물때 {r.get('tide_label', '-')} 간조 {r.get('low_tide')}")
+              f"  | 물때 {r.get('tide_label', '-')} 간조 {r.get('low_tide')}"
+              f"  | 특보 {r.get('alert')!r}")
 
 
 if __name__ == "__main__":
