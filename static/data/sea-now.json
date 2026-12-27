@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T09:45:22+09:00",
+  "updated_at": "2026-12-27T09:48:46+09:00",
   "source": {
     "name": "Open-Meteo 해양·기상 모델",
     "sst_note": "표층수온·파고: Open-Meteo Marine API (모델 예측값, 관측소 실측 아님)",
