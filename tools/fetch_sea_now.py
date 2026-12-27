@@ -701,7 +701,7 @@ def fetch_wrn_status(key: str) -> dict:
             time.sleep(2 + 3 * attempt)
         except RuntimeError:
             raise
-        except Exception:  # noqa: BLE001 — 연결 끊김·시간 초과는 한 번 더
+        except Exception as exc:  # noqa: BLE001 — 연결 끊김·시간 초과는 한 번 더
             if attempt == KMA_WRN_ATTEMPTS - 1:
                 raise RuntimeError(f"{type(exc).__name__}") from exc
             time.sleep(2 + 3 * attempt)
