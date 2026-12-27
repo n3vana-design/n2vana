@@ -32,6 +32,7 @@ button{min-height:44px;border:0;border-radius:10px;cursor:pointer;font-weight:80
 <style>
 header{background:var(--deep);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 header h1{font-size:21px;white-space:nowrap}header h1 a{color:inherit;text-decoration:none}#score{white-space:pre;font-weight:800;text-align:right;line-height:1.3;font-size:15px}
+#xgame{display:flex;align-items:center;justify-content:center;min-height:36px;background:var(--soft);border-bottom:1px solid var(--line)}#xgame a{display:flex;align-items:center;justify-content:center;width:100%;min-height:36px;padding:0 12px;color:var(--ink);font-weight:800;font-size:15px;text-decoration:none;text-align:center}#xgame:active{background:var(--line)}
 #left{display:contents}#stage{position:sticky;top:0;z-index:3;height:var(--sh);background:#1b6b68}
 canvas{display:block;width:100%;height:100%}
 #op{position:absolute;left:8px;bottom:58px;min-height:46px;padding:5px 11px;background:#08211fd9;color:#fff;border-radius:11px;text-align:left;line-height:1.25;font-size:14px;font-weight:600}#op b{display:block;font-size:16px;font-weight:800;color:#ffd23f}#op.bad{background:var(--hot);color:#1d0800}#op.bad b{color:#1d0800}
@@ -53,6 +54,7 @@ body:not([data-mode=free]) .fr,body:not([data-mode=game]) .gm,body:not([data-mod
 #nums dt{font-size:14px;color:var(--sub)}#nums dd{margin:0;font-size:23px;font-weight:800;line-height:1.2}
 </style>
 <header><h1><a href="./" aria-label="뭐라도 홈으로">선상 채비 시뮬레이터</a></h1><div id="score">주꾸미 0 · 갑오징어 0</div></header>
+<nav id="xgame" aria-label="다른 게임"><a href="haerujil.html">🦀 해루질 게임 · 선녀바위 갯벌 →</a></nav>
 <main><div id="left">
 <div id="stage"><canvas id="sea" role="img" aria-label="배와 낚싯줄, 봉돌, 바닥을 옆에서 본 바다 단면"></canvas><button id="op" aria-haspopup="dialog"><b id="op-v"></b><span id="op-n"></span></button><div id="msg" role="status">줄을 내려 보세요</div></div>
 <div id="ins"><canvas id="zoom" role="img" aria-label="봉돌 주변 바닥 확대"></canvas><canvas id="top" role="img" aria-label="5분 출조에서는 잡은 것이 담긴 살림통, 자유 연습에서는 위에서 본 조류와 바람 방향"></canvas><div id="gauge" hidden><span id="g-t">줄 텐션</span><i><b id="g-b"></b></i></div></div>
@@ -96,7 +98,7 @@ input{-webkit-user-select:text!important;user-select:text!important}
 body:not([data-mode=game]) #menu [data-go=s-pt],body[data-mode=free] #menu [data-go=s-shop],body[data-mode=free] #menu [data-go=s-day],body[data-mode=free] #menu [data-go=s-bd],body[data-mode=sea] #menu [data-go=s-shop],body[data-mode=sea] #menu [data-go=s-day],body[data-mode=sea] #menu [data-go=s-bd]{display:none}[data-mode=game] #nums{display:none}
 #ctl section{scroll-margin-top:calc(var(--sh) + 2px)}#up{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#ff5a1f;color:#1d0800;padding:0 22px;min-height:50px;font-size:17px;border-radius:25px;box-shadow:0 4px 14px #0007}#up[hidden]{display:none}body.in-faq #up{display:none}
 @media(min-width:900px){#ctl section{scroll-margin-top:0}#up{display:none}}
-:root{--ih:112px;--ah:206px;--sh:clamp(190px,calc(100svh - 442px),520px)}@media(max-height:690px) and (max-width:899px){:root{--ih:88px;--ah:176px;--sh:clamp(190px,calc(100svh - 388px),520px)}}
+:root{--ih:112px;--ah:206px;--sh:clamp(190px,calc(100svh - 478px),520px)}@media(max-height:690px) and (max-width:899px){:root{--ih:88px;--ah:176px;--sh:clamp(190px,calc(100svh - 424px),520px)}}
 @keyframes tp{50%{box-shadow:0 0 0 7px #ffd23f}}body[data-tut=drop] #free,body[data-tut=bite] #strike{animation:tp .8s infinite}body[data-tut=fight] #reel::after{animation:tf .8s infinite}@keyframes tf{50%{border-width:9px}}@media(prefers-reduced-motion:reduce){[data-tut] *{animation:none!important}}
 #modes{position:relative;padding:14px 16px 0}#modes .seg button{font-size:17px;min-height:50px}
 #pts{display:grid;gap:8px}#pts button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;padding:12px 14px;background:var(--soft);font-weight:800;font-size:17px}#pts small{font-weight:400;font-size:14px;color:var(--sub);grid-column:1/-1;line-height:1.45}
@@ -256,7 +258,7 @@ function Sim(){
 const $=i=>document.getElementById(i),KEY='rig-sim-1';
 let S={depth:20,spot:.8,wind:5,wdir:315,wave:.5,boat:'hold',dg:2,bo:0,bed:'mud',view:'cur',fish:'both',v:2,snd:true,mode:'game',pt:0,stars:[0,0,0,0,0,0],best:[0,0,0,0,0,0],dex:{},keep:{},sea:{},mon:0,gr:4.9,cls:'base',lineK:1,drg:'bell',sv:4,wnd:'tok',wv:40,tut:0,ho:20,pe:.8,egi:1,auto:true,fast:false,date:'',hour:12,ju:0,gap:0};
 const pad=n=>String(n).padStart(2,'0'),kst=()=>{const d=new Date(Date.now()+324e5);return[d.toISOString().slice(0,10),d.getUTCHours()+d.getUTCMinutes()/60]};
-[S.date,S.hour]=kst();S.mon=9;const base0=s=>(Date.parse(s+'T00:00Z')-Date.UTC(2026,0,1))/36e5;
+[S.date,S.hour]=kst();const _m=+S.date.slice(5,7);S.mon=(_m==1||_m==2||_m>=9)?_m:9;const base0=s=>(Date.parse(s+'T00:00Z')-Date.UTC(2026,0,1))/36e5;
 const shift=(s,n)=>new Date(Date.parse(s+'T00:00Z')+n*864e5).toISOString().slice(0,10);
 const lunar=s=>{try{const p=new Intl.DateTimeFormat('en-u-ca-dangi',{day:'numeric',timeZone:'UTC'}).formatToParts(new Date(s+'T03:00Z')).find(x=>x.type=='day');return +p.value||0}catch(e){return 0}};
 const mul=s=>{const d=lunar(s);if(!d)return'';const k=(d-1)%15+1;return k==8?'조금':k==9?'무시':(k<8?k+6:k-9)+'물'};
@@ -269,7 +271,7 @@ const PT=[{n:'잔잔한 안바다',d:'얕고 물이 약해요. 연습하기 좋�
 {n:'바람 터진 날',d:'배가 밀려 줄이 누워요. 배 잡기, 풍닻, 봉돌로 버티기',depth:20,spot:.8,date:'2026-11-08',w:[8,15],wind:11,wdir:315,wave:1.2,bed:'mud',fish:'both',g:[300,600,950]},
 {n:'사리 물골',d:'물이 가장 센 날. 무거운 봉돌이 필요해요',depth:25,spot:1.4,date:'2026-10-11',w:[6.4,11],wind:5,wdir:270,wave:.6,bed:'rock',fish:'both',big:.12,g:[200,450,750]},
 {n:'해 질 녘 먼바다',d:'깊고 거칠지만 큰 놈이 나와요',depth:35,spot:1.1,date:'2026-10-26',w:[17,18.8],wind:8,wdir:0,wave:1.3,bed:'rock',fish:'both',big:.25,g:[200,450,750]},
-{n:'깊은 바다 침선',d:'수심 70m 우럭·광어 대물. 전동릴로 감고 봉돌은 80호부터',depth:70,spot:.8,date:'2026-11-03',w:[8,14],wind:5,wdir:315,wave:.7,bed:'rock',fish:'deep',big:.15,g:[300,700,1200]}];
+{n:'깊은 바다 침선',d:'수심 70m 우럭·광어 대물. 전동릴로 감고, 약한 조류면 봉돌 8호부터, 거센 날은 더 무겁게',depth:70,spot:.8,date:'2026-11-03',w:[8,14],wind:5,wdir:315,wave:.7,bed:'rock',fish:'deep',big:.15,g:[300,700,1200]}];
 const DEEP={u:[400,3500],gw:[600,6000]},el=()=>e.H>=50,RSP=()=>el()?1.8:GR[gr()]*RPS; // 50m부터 전동릴
 // 월별 시즌: ju/gap [최소 g, 최대 g], n 한 번 걸었을 때 그 시간대 조과로 치는 마릿수, bite 입질 빈도, f 힘, cs 점수 보정
 const SN={9:{ju:[8,60],gap:[40,200],n:[48,4],bite:2.4,f:.75,cs:.8,pr:0.5,d:'잔 씨알이 쏟아지는 때'},10:{ju:[13,100],gap:[60,350],n:[13,4],bite:1.6,f:.88,cs:.9,pr:1,d:'마릿수와 씨알을 함께'},11:{ju:[16,130],gap:[90,550],n:[7,3],bite:1,f:1,cs:1,pr:1.5,d:'마릿수는 줄고 씨알이 굵어짐'},12:{ju:[20,160],gap:[120,667],n:[7,3],bite:.8,f:1.1,cs:1.1,pr:1.4,d:'귀하지만 굵은 겨울 씨알'},1:{ju:[25,240],gap:[120,667],n:[6,2],bite:.7,f:1.2,cs:1.2,pr:1.3,d:'몇 마리 안 나와도 큼직함'},2:{ju:[30,295],gap:[120,667],n:[5,2],bite:.6,f:1.25,cs:1.3,pr:1.4,d:'가장 귀하고 가장 큼'}};
