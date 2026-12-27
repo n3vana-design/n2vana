@@ -911,6 +911,7 @@ def footer_cols_html(rel: str) -> str:
         ("search.html", "검색"),
         ("sea-live.html", "실시간 바다 상황"),
         ("rig-sim.html", "낚시 게임 · 채비 시뮬레이터"),
+        ("haerujil.html", "해루질 게임 · 선녀바위"),
         ("index.html", "전체 글"),
         ("feed.xml", "RSS 피드"),
         ("rss.xml", "RSS 2.0"),
@@ -1360,6 +1361,7 @@ def home_hero_html(posts: list[dict]) -> str:
           <a class="btn-gold is-line" href="#latest">최신 조행기 보기</a>
           <a class="btn-gold is-line" href="category/gear.html">장비 아카이브</a>
           <a class="btn-gold is-line hero-rig" href="rig-sim.html">🎣 낚시 게임 · 채비 시뮬레이터</a>
+          <a class="btn-gold is-line hero-rig" href="haerujil.html">🦀 해루질 게임 · 선녀바위</a>
         </div>
       </div>
     </div>
@@ -2128,6 +2130,7 @@ def llms_txt(posts: list[dict]) -> str:
     ]
     lines.append(f"- [실시간 바다 상황]({BASE_URL}/sea-live.html): 윈디 바람·파고·너울·수온 지도와 4권역 표층수온, 공식 교차검증 링크")
     lines.append(f"- [낚시 게임 · 채비 시뮬레이터]({BASE_URL}/rig-sim.html): 주꾸미·갑오징어 선상 채비 시뮬레이터. 수심·바람·파도·조류·봉돌에 따라 줄이 뻗는 모양과 바닥 찍힘을 계산하고, 5분 출조 미니게임으로 기록을 겨룹니다")
+    lines.append(f"- [해루질 게임 · 선녀바위]({BASE_URL}/haerujil.html): 영종도 선녀바위 갯벌을 걸으며 23종을 잡는 3D 게임. 실제 해안선과 물때 계산을 바탕으로 밀물과 해무를 피해 돌아옵니다")
     for cat in CATEGORIES:
         count = sum(1 for p in posts if cat["name"] in p["categories"])
         lines.append(
@@ -2158,6 +2161,7 @@ def build_sitemap(posts: list[dict], pages: dict[str, dict]) -> str:
     entries.append(("index.html", latest, "daily", "1.0"))
     entries.append(("sea-live.html", today, "weekly", "0.7"))
     entries.append(("rig-sim.html", today, "monthly", "0.6"))
+    entries.append(("haerujil.html", today, "monthly", "0.6"))
     for post in posts:
         entries.append((post["path"], iso_date(post["updated"]), "monthly", "0.8"))
     for cat in CATEGORIES:
@@ -2347,7 +2351,7 @@ def verify_output() -> tuple[int, list[str]]:
                 problems.append(f"{path.relative_to(OUT)} → 없는 링크: {target}")
     for required in (
         "index.html", "about.html", "privacy.html", "contact.html", "404.html",
-        "sea-live.html", "rig-sim.html", "static/data/sea-now.json",
+        "sea-live.html", "rig-sim.html", "haerujil.html", "static/og/haerujil.png", "static/data/sea-now.json",
         "robots.txt", "ads.txt", "llms.txt", "sitemap.xml", "feed.xml", "rss.xml",
         "search.html", "search-index.json",
         "static/style.css",
@@ -2435,6 +2439,7 @@ def build() -> tuple[int, int, int, int]:
     (OUT / "404.html").write_text(build_404(), encoding="utf-8")
     (OUT / "sea-live.html").write_text(build_sea_live(), encoding="utf-8")
     shutil.copyfile(ROOT / "templates" / "rig-sim" / "index.html", OUT / "rig-sim.html")
+    shutil.copyfile(ROOT / "templates" / "haerujil" / "index.html", OUT / "haerujil.html")
     (OUT / "search.html").write_text(build_search(), encoding="utf-8")
     (OUT / "search-index.json").write_text(build_search_index(posts), encoding="utf-8")
 

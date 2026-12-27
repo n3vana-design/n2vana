@@ -447,7 +447,18 @@
   var simLv = null;
   function simLink(r, f) {
     var a = $('simgo'), q = ['sea', r.id], say = [r.short ? r.short.split('·')[0] : ''], P = function (k, v, d) { v = num(v); if (v !== null && v >= 0) { q.push(k + Math.round(v * d)); } };
-    a.hidden = mode === 'hae';
+    /* 해루질 화면에서는 지금 바람·파고·기온을 해루질 게임으로 넘깁니다. 바람 값이 없으면 버튼을 감춥니다. */
+    var hw = num(r.wind_ms), hae = mode === 'hae'; a.hidden = hae && hw === null;
+    a.querySelector('b').textContent = hae ? '이 날씨에 해루질 나가 보기' : '이 바다에 채비 내려 보기';
+    if (hae) {
+      if (hw === null) { return; }
+      var hq = new URLSearchParams({ w: hw }), hs = ['바람 ' + hw.toFixed(1) + 'm/s'];
+      [['a', r.wind_deg], ['h', r.wave_m], ['c', r.air_temp_c], ['f', r.feels_like_c]].forEach(function (x) { if (num(x[1]) !== null) { hq.set(x[0], num(x[1])); } });
+      if (r.time) { hq.set('t', String(r.time).replace(/\D/g, '').slice(0, 12)); }
+      if (num(r.wave_m) !== null) { hs.push('파고 ' + num(r.wave_m).toFixed(1) + 'm'); }
+      if (num(r.feels_like_c) !== null) { hs.push('체감 ' + Math.round(num(r.feels_like_c)) + '도'); }
+      a.href = 'haerujil.html#' + hq.toString(); $('simgo-t').textContent = hs.join(' · ') + ' 그대로 (게임)'; return;
+    }
     P('h', r.wave_m, 10); P('w', r.wind_ms, 10); P('a', r.wind_deg, 1);
     if (f && num(f.kn) !== null && num(f.deg) !== null) { P('k', f.kn, 10); P('b', f.deg, 1); q.push('s' + seg4); say.push(['들물1', '썰물1', '들물2', '썰물2'][seg4]); }
     if (r.tide_name === '조금') { q.push('m0'); } else if (r.tide_name === '무시') { q.push('m16'); } else { P('m', r.tide_no, 1); }
