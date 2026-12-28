@@ -1024,7 +1024,11 @@ def article_jsonld(post: dict) -> str:
                 "image": [post_og_image(post)],
                 "datePublished": f"{iso_date(post['date'])}T09:00:00+09:00",
                 "dateModified": f"{iso_date(post['updated'])}T09:00:00+09:00",
-                "author": {"@type": "Organization", "name": CONFIG["author"]},
+                "author": {
+                    "@type": "Organization",
+                    "name": CONFIG["author"],
+                    "url": url_for("about.html"),
+                },
                 "publisher": {
                     "@type": "Organization",
                     "name": CONFIG["name"],
@@ -1078,9 +1082,13 @@ def site_jsonld() -> str:
     organization = {
         "@type": "Organization",
         "@id": org_id,
-        "name": CONFIG["author"],
-        "alternateName": CONFIG["name"],
+        "name": CONFIG["name"],
+        "alternateName": CONFIG["author"],
         "url": BASE_URL + "/",
+        "description": (
+            "개인 낚시 블로거 '낙지의 추억' 운영자가 직접 출조한 기록과 공개 조황·기상·해양 자료를 "
+            "교차 확인해 정리하는 두족류 낚시·해루질 사이트"
+        ),
         "logo": {
             "@type": "ImageObject",
             "url": absolute_asset("/static/icon-512.png"),
@@ -1141,6 +1149,21 @@ def collection_jsonld(cat: dict, posts: list[dict]) -> str:
     return json.dumps(data, ensure_ascii=False)
 
 
+def adsense_script_html() -> str:
+    """애드센스 광고 스크립트 한 줄. no_ads=True 인 페이지에는 넣지 않는다."""
+    client = str(CONFIG.get("adsense_client", "")).strip()
+    if not client:
+        return ""
+    return (
+        '  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+        f'?client={esc(client)}" crossorigin="anonymous"></script>'
+    )
+
+
+# 검색·개인정보처리방침·문의 페이지는 광고 스크립트를 넣지 않는다.
+NO_ADS_PAGES = frozenset({"search.html", "privacy.html", "contact.html"})
+
+
 def page_shell(
     *,
     path: str,
@@ -1155,6 +1178,7 @@ def page_shell(
     article_times: tuple[str, str] | None = None,
     head_extra: str = "",
     robots: str = "",
+    no_ads: bool = False,
 ) -> str:
     rel = rel_prefix(path)
     og_image = og_cache_bust(og_image or absolute_asset(default_og_path()))
@@ -1211,6 +1235,7 @@ def page_shell(
         BODY=body,
         JSONLD=jsonld,
         HEAD_EXTRA=head_extra,
+        AD_SCRIPT="" if no_ads else adsense_script_html(),
         YEAR=str(dt.date.today().year),
         BUILD_NOTICE=esc(CONFIG.get("build_notice", "")),
     )
@@ -1782,6 +1807,7 @@ def build_page(page: dict, path: str, description: str | None = None) -> str:
         body=body,
         jsonld=web_page_jsonld(page["title"], description or page["description"], path),
         active="about" if page["slug"] == "about" else "",
+        no_ads=path in NO_ADS_PAGES,
     )
 
 
@@ -2054,6 +2080,7 @@ def build_search() -> str:
         jsonld=web_page_jsonld(title, desc, "search.html", "WebPage"),
         active="search",
         robots=NOINDEX_ROBOTS,
+        no_ads=True,
     )
 
 
@@ -2352,6 +2379,17 @@ def verify_output() -> tuple[int, list[str]]:
     for cat in CATEGORIES:
         if not (OUT / "static" / "og" / f"{cat['slug']}.png").exists():
             problems.append(f"카테고리 공유 카드 누락: static/og/{cat['slug']}.png")
+    # 애드센스 스크립트: 검색·개인정보·문의·게임 페이지는 0개, 나머지 주요 페이지는 유지
+    for no_ad in ("search.html", "privacy.html", "contact.html", "haerujil.html", "rig-sim.html"):
+        no_ad_path = OUT / no_ad
+        if no_ad_path.exists():
+            no_ad_text = no_ad_path.read_text(encoding="utf-8")
+            if "adsbygoogle" in no_ad_text or "googlesyndication" in no_ad_text:
+                problems.append(f"{no_ad}: 애드센스 스크립트가 들어가면 안 됩니다")
+    for with_ad in ("index.html", "about.html", "sea-live.html"):
+        with_ad_path = OUT / with_ad
+        if with_ad_path.exists() and "adsbygoogle" not in with_ad_path.read_text(encoding="utf-8"):
+            problems.append(f"{with_ad}: 애드센스 스크립트가 빠졌습니다")
     for xml_name in ("sitemap.xml", "feed.xml", "rss.xml"):
         target = OUT / xml_name
         if not target.exists():
