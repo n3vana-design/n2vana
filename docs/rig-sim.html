@@ -56,6 +56,7 @@ body:not([data-mode=free]) .fr,body:not([data-mode=game]) .gm,body:not([data-mod
 <header><h1><a href="./" aria-label="뭐라도 홈으로">선상 채비 시뮬레이터</a></h1><div id="score">주꾸미 0 · 갑오징어 0</div></header>
 <nav id="xgame" aria-label="다른 게임"><a href="haerujil.html">🦀 해루질 게임 · 선녀바위 갯벌 →</a></nav>
 <div id="prog"><span id="pg-t"></span><i class="bar" role="progressbar" aria-label="도감 달성률" aria-valuemin="0" aria-valuemax="100"><u></u></i><b id="pg-s" hidden></b></div>
+<div id="chb" hidden role="region" aria-label="친구 도전장"><div class="chm"><b id="ch-t"></b><span id="ch-s"></span></div><button id="chx" aria-label="도전장 닫기" title="도전장 닫기">×</button></div>
 <main><div id="left">
 <div id="stage"><canvas id="sea" role="img" aria-label="배와 낚싯줄, 봉돌, 바닥을 옆에서 본 바다 단면"></canvas><button id="op" aria-haspopup="dialog"><b id="op-v"></b><span id="op-n"></span></button><div id="msg" role="status">줄을 내려 보세요</div></div>
 <div id="ins"><canvas id="zoom" role="img" aria-label="봉돌 주변 바닥 확대"></canvas><canvas id="top" role="img" aria-label="5분 출조에서는 잡은 것이 담긴 살림통, 자유 연습에서는 위에서 본 조류와 바람 방향"></canvas><div id="gauge" hidden><span id="g-t">줄 텐션</span><i><b id="g-b"></b></i></div></div>
@@ -117,6 +118,16 @@ body:not([data-mode=game]) #menu [data-go=s-pt],body[data-mode=free] #menu [data
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:88vw;margin:0!important;padding:12px 18px;border-radius:12px;background:#ffd23f;color:#1d0800;font-weight:800;z-index:9}
 #bragbox{width:100%;height:48px;margin-top:10px;border:0;border-radius:10px;padding:0 10px;background:#fff;color:#0b3a3a;font-size:16px}
 #toast[hidden],#bragbox[hidden],#pg-s[hidden]{display:none}
+#chb{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;background:linear-gradient(90deg,#08211f,#0b4a4a);color:#fff;border-bottom:2px solid #ffd23f;box-shadow:inset 0 0 0 1px #ffd23f33}
+#chb[hidden]{display:none}#chb .chm{flex:1 1 auto;min-width:0;display:grid;gap:2px}
+#chb b{color:#ffd23f;font-size:16px;font-weight:800;line-height:1.4;overflow-wrap:anywhere;word-break:keep-all}
+#chb span{font-size:13px;font-weight:600;color:#d5ebe6;line-height:1.35;overflow-wrap:anywhere;word-break:keep-all}#chb span:empty{display:none}
+#chb #chx{flex:0 0 auto;width:44px;height:44px;min-height:44px;padding:0;border-radius:10px;background:#08211f;color:#ffd23f;font-size:24px;line-height:1;box-shadow:inset 0 0 0 1.5px #ffd23f}
+#dlg #d-ch{margin:10px 0;padding:10px 12px;border-radius:12px;background:#08211f;color:#ffd23f;font-weight:800;font-size:17px;line-height:1.45;box-shadow:inset 0 0 0 1.5px #ffd23f}
+#dlg #d-ch[hidden],#dlg #chbox[hidden]{display:none}
+#dlg #chbtn{width:100%;margin-top:8px;min-height:48px;background:#08211f;color:#ffd23f;box-shadow:inset 0 0 0 2px #ffd23f}
+#dlg #chbtn:disabled{opacity:.45;cursor:default}
+#chbox{width:100%;height:48px;margin-top:8px;border:0;border-radius:10px;padding:0 10px;background:#fff;color:#0b3a3a;font-size:15px}
 </style>
 <div id="ctl">
 <div id="modes"><div class="seg" data-k="mode"><button data-v="game">5분 출조</button><button data-v="free">자유 연습</button><button data-v="sea" id="seab" hidden>오늘 바다</button></div></div>
@@ -187,7 +198,7 @@ body:not([data-mode=game]) #menu [data-go=s-pt],body[data-mode=free] #menu [data
 </section>
 </div></main>
 <button id="up" hidden>게임으로 돌아가기</button>
-<dialog id="dlg" aria-label="출조 결과"><h2 id="d-n"></h2><div class="st" id="d-s"></div><div class="big" id="d-p"></div><p id="d-r"></p><p id="d-k" style="color:#ffd23f;font-weight:800"></p><p id="d-c"></p><p id="tip"></p><button id="brag">카톡·단톡방에 자랑하기</button><input id="bragbox" readonly hidden aria-label="복사할 자랑 문구"><div class="two"><button id="again">다시 하기</button><button id="next">다음 포인트</button></div><button id="name" hidden>별명 정하고 기록판에 올리기</button><p id="toast" role="status" hidden></p></dialog>
+<dialog id="dlg" aria-label="출조 결과"><h2 id="d-n"></h2><div class="st" id="d-s"></div><div class="big" id="d-p"></div><p id="d-r"></p><p id="d-k" style="color:#ffd23f;font-weight:800"></p><p id="d-ch" hidden></p><p id="d-c"></p><p id="tip"></p><button id="brag">카톡·단톡방에 자랑하기</button><input id="bragbox" readonly hidden aria-label="복사할 자랑 문구"><button id="chbtn">⚔️ 친구 도전장 복사</button><input id="chbox" readonly hidden aria-label="복사할 도전장 링크"><div class="two"><button id="again">다시 하기</button><button id="next">다음 포인트</button></div><button id="name" hidden>별명 정하고 기록판에 올리기</button><p id="toast" role="status" hidden></p></dialog>
 <dialog id="opd"><h2>배를 어떻게 할까요?</h2><p class="note" id="op-w"></p><div id="ops"></div><div id="op-g"><p class="lab">풍닻 크기 (클수록 덜 밀려요)</p><div class="seg" data-k="dg"><button data-v="1">작게</button><button data-v="2">보통</button><button data-v="3">크게</button></div></div><button id="op-x" style="width:100%;margin-top:12px">닫기</button></dialog>
 <dialog id="who" aria-label="별명 정하기"><form id="w-f"><h2>별명 정하기</h2><label>별명 (1~10자)<input id="w-n" maxlength="10" autocomplete="off" required></label><label>숫자 4자리<input id="w-p" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required></label><p id="w-e" role="alert"></p><p>숫자는 다음에 같은 별명으로 이어 할 때 써요. 은행이나 휴대폰 비밀번호와 다른 숫자로 정해 주세요.</p><div class="two"><button type="button" id="w-x">나중에</button><button type="submit">저장</button></div></form></dialog>
 <script id="core">
@@ -336,7 +347,7 @@ function won(k,g){ex='';prog(k in S?k:'guest',1);if(perf)prog('perf',1);prog('co
 function drawDay(){const D=today();$('day').innerHTML=D.m.map((i,j)=>{const M=MS[i],v=D.v[j],ok=v>=M[2],t=x=>M[0]=='g'?kg(x):x;return`<li class="${ok?'ok':''}"><span>${M[1]}</span><b>${ok?'완료':'+'+krw(M[3])}</b><i><u style="width:${v/M[2]*100}%"></u></i><small>${t(v)} / ${t(M[2])}</small></li>`}).join('');$('day-b').textContent=D.bonus?'오늘 첫 출조 보너스를 받았어요. 미션은 내일 새로 바뀌어요.':'오늘 첫 출조를 마치면 보너스 5,000원!'}
 function crown(g,x,y,k){g.save();g.translate(x,y);g.scale(k,k);g.fillStyle='#ffd23f';g.strokeStyle='#a86e00';g.lineWidth=.8;g.beginPath();g.moveTo(-6,3);g.lineTo(-7,-4);g.lineTo(-3,-1);g.lineTo(0,-6);g.lineTo(3,-1);g.lineTo(7,-4);g.lineTo(6,3);g.closePath();g.fill();g.stroke();g.fillStyle='#e0457b';g.beginPath();g.arc(0,.8,1.1,0,7);g.fill();g.restore()}
 const FK=['depth','spot','date','hour','wind','wdir','wave','bed','fish'],star=n=>'★'.repeat(n)+'☆'.repeat(3-n),wt=g=>g>=1000?(g/1000).toFixed(2)+'kg':Math.round(g)+'g';
-function setPt(i){const p=PT[S.pt=i];for(const k of FK)if(k in p)S[k]=p[k];S.hour=peak(p);S.fast=false;fresh()}
+function setPt(i){if(CH&&i!==CH.p)clearChallenge();const p=PT[S.pt=i];for(const k of FK)if(k in p)S[k]=p[k];S.hour=peak(p);S.fast=false;fresh()}
 const peak=p=>{let m=-1,H=0;for(let h=p.w[0];h<=p.w[1];h+=.1){const v=Math.abs(rate(base0(p.date)+h));if(v>m){m=v;H=h}}return H};
 function fresh(){playing=false;left=300;score=combo=0;fev=0;bag=[];stat=[0,0,0];bite=null;hooked=false;snag=0;sim.extra=0;sim.mode='hold';sim.reel=0;dwell=0;hist=[];touched=false;msgT=0;$('strike').hidden=$('gauge').hidden=true;$('free').classList.remove('on');calc();sim.bv=[...e.boat];sim.reset()}
 const goal=()=>{const G=PT[S.pt].g,n=G.filter(x=>score>=x).length;return star(n)+(n<3?' 다음 별 '+(G[n]-score)+'점':' 별 다 땄어요')};
@@ -345,7 +356,8 @@ const pick=k=>Math.random()>(sn().bite>2?.12:.24)?k:S.bed=='rock'?(Math.random()
 function finish(done=true){if(!done&&(tut||!bag.length)){setTut(0);fresh();ui();say('출조를 접었어요',0,2);return}playing=false;const p=PT[S.pt],n=p.g.filter(x=>score>=x).length,nb=score>S.best[S.pt];S.best[S.pt]=Math.max(S.best[S.pt],score);S.stars[S.pt]=Math.max(S.stars[S.pt],n);store();
   const a=stat[0]?stat[1]/stat[0]:0,c=stat[0]?stat[2]/stat[0]*100:0,h=recommend(S,t0);
   const tot=Math.round(bag.reduce((a,x)=>a+x[1]*x[2],0)),bg=bag.reduce((a,x)=>!a||x[2]>a[2]?x:a,null),_=(()=>{ex='';const D=today();if(!done)return;prog('trip',1);if(!D.bonus){D.bonus=true;wal().coin+=50;ex+=' · 첫 출조 보너스 +'+krw(50)}runs++})(),up=record({total_g:tot,big_g:bg?Math.round(bg[2]):0,big_kind:bg?SP[bg[0]][0]:'',season:S.mon,point:S.pt+1,score,done}),stk=streak(true);brag=bragOf(p,bg,tot);
-  $('d-n').textContent=p.n;$('d-s').textContent=star(n);$('d-p').textContent=kg(tot);$('d-r').textContent=(up?'계급 상승! '+RK[up][0]:'')+(up&&Q.me&&tot?' · ':'')+(tot?placeText():'');$('d-k').textContent=stk+'일 연속 출조';$('toast').hidden=$('bragbox').hidden=true;$('name').hidden=!!Q.me||!tot;
+  $('d-n').textContent=p.n;$('d-s').textContent=star(n);$('d-p').textContent=kg(tot);$('d-r').textContent=(up?'계급 상승! '+RK[up][0]:'')+(up&&Q.me&&tot?' · ':'')+(tot?placeText():'');$('d-k').textContent=stk+'일 연속 출조';$('toast').hidden=$('bragbox').hidden=$('chbox').hidden=true;$('name').hidden=!!Q.me||!tot;
+  lastRes={total_g:tot,big_g:bg?Math.round(bg[2]):0,big_kind:bg?SP[bg[0]][0]:'',season:S.mon,pt:S.pt};$('chbtn').disabled=!(tot>0);const chEl=$('d-ch');if(CH){chEl.hidden=false;chEl.textContent=challengeResult(tot)}else chEl.hidden=true;
   const k={};let big=null;bag.forEach(x=>{const o=k[x[0]]=k[x[0]]||[0,0];o[0]+=x[1];o[1]+=x[1]*x[2];if(!big||x[2]>big[2])big=x});$('d-c').textContent=score+'점 · 어시장에 팔아 '+krw(sell(tot))+' 벌었어요'+ex+'. '+(bag.length?'직접 '+bag.length+'번 걸어 올렸고, '+S.mon+'월 8시간 조과로 치면 '+Object.entries(k).map(([a,b])=>SP[a][0]+' '+b[0]+'마리('+wt(b[1])+')').join(', ')+'. 가장 큰 놈은 '+SP[big[0]][0]+' '+wt(big[2]):'이번엔 빈손이에요')+(nb&&score?' · 최고 기록!':n<3?' · 다음 별까지 '+(p.g[n]-score)+'점':'');
   $('tip').textContent='줄 각도 평균 '+Math.round(a)+'도, 바닥 닿은 비율 '+Math.round(c)+'%. '+(a>38?(h&&h>S.ho?'봉돌을 '+h+'호로 올리면 줄이 35도 안으로 서요.':'선장님께 배를 잡아 달라고 하거나 풍닻을 펴 보세요.'):c<25&&S.fish!='gap'?'채비가 떠 있던 시간이 길어요. 닿은 뒤 줄을 조금 더 주세요.':h&&S.ho>h*1.8?'봉돌이 넉넉해요. '+h+'호까지 가볍게 써도 돼요.':'채비 선택이 좋았어요. 텐션 초록 칸을 지키면 점수가 더 나와요.');
   if(runs&&runs%8==0)$('tip').textContent+=' 벌써 '+runs+'판째예요. 기록은 그대로 있으니 눈 좀 쉬었다 하세요.';if(up)tune(2,8);else coinS(4);$('next').disabled=S.pt>=PT.length-1||!S.stars[S.pt];fresh();ui();$('dlg').showModal();feel([60,50,60,50,220],.9);send()}
@@ -455,6 +467,60 @@ function bragOf(p,b,tot){const w=('서해 '+mul(p.date)).trim(),kn=bag.filter(x=
 function toast(t){const o=$('toast');o.textContent=t;o.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>o.hidden=true,2600)}
 async function copyBrag(){try{await navigator.clipboard.writeText(brag);return true}catch(x){}const b=$('bragbox');b.value=brag;b.hidden=false;b.focus();b.setSelectionRange(0,brag.length);let ok=false;try{ok=document.execCommand('copy')}catch(x){}b.hidden=ok;return ok}
 $('brag').onclick=async()=>{if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:brag});return}catch(x){if(x&&x.name=='AbortError')return}}toast(await copyBrag()?'복사했어요. 단톡방에 붙여 넣으세요':'위 칸을 길게 눌러 복사해 주세요')};
+// ---- 친구 도전장: 결과를 주소에 담아 건네고, 받은 사람은 같은 시즌·포인트에서 그 무게를 넘어서는 겨루기. 서버 없음, 개인정보 없음
+let CH=null,lastRes=null;const CH_SEASONS=[9,10,11,12,1,2];
+function parseChallenge(){
+  let q;try{q=new URLSearchParams(location.search)}catch(x){return null}
+  if(q.get('ch')!=='1')return null;
+  const s=parseInt(q.get('s'),10);if(!CH_SEASONS.includes(s))return null;
+  let p=parseInt(q.get('p'),10);if(!Number.isFinite(p)||p<0||p>=PT.length)p=0;
+  const gr=q.get('g'),g=Math.floor(Number(gr));if(gr===null||gr===''||!Number.isFinite(g)||g<=0)return null;
+  const br=q.get('b'),bn=br===null||br===''?NaN:Math.floor(Number(br)),b=Number.isFinite(bn)&&bn>=0?Math.min(bn,99999999):-1;
+  const clean=(v,max)=>v===null?'':[...String(v).replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim()].slice(0,max).join('');
+  return{s,p,g:Math.min(g,99999999),b,k:clean(q.get('k'),12),n:clean(q.get('n'),10)};
+}
+function renderChallenge(){
+  const box=$('chb');if(!CH){box.hidden=true;return}
+  $('ch-t').textContent='⚔️ 도전장 도착! '+(CH.n?CH.n+'님 도전 · ':'')+CH.s+'월 · '+PT[CH.p].n+'에서 '+CH.g+'g 넘기기';
+  $('ch-s').textContent=CH.k||CH.b>0?('도전자 최고 한 마리 '+(CH.k?CH.k+' ':'')+(CH.b>0?CH.b+'g':'')).trim():'';
+  box.hidden=false;
+}
+function clearChallenge(){
+  CH=null;$('chb').hidden=true;const d=$('d-ch');if(d)d.hidden=true;
+  try{if(location.search)history.replaceState(null,'',location.pathname+location.hash)}catch(x){}
+}
+function applyChallenge(){
+  const c=parseChallenge();if(!c)return;
+  S.mode='game';S.tut=0;setTut(0);S.mon=c.s;setPt(c.p);
+  CH=c;renderChallenge();
+  try{store()}catch(x){}
+}
+function challengeResult(tot){
+  const d=Math.round(tot)-CH.g,who=(CH.n?CH.n+'님 도전 ':'목표 ')+CH.g+'g';
+  const line=d>0?'⚔️ 도전장 승리! (+'+d+'g 차이로 역전!)':d===0?'⚔️ 도전장 무승부!':'⚔️ 도전장 아쉽게 패배 (-'+(-d)+'g 차이)';
+  return line+' · '+who;
+}
+function challengeLink(R){
+  const s=SN[R.season]?R.season:S.mon,p=R.pt>=0&&R.pt<PT.length?R.pt:0,g=Math.max(1,Math.round(R.total_g));
+  const a=['ch=1','s='+s,'p='+p,'g='+g];
+  if(R.big_kind)a.push('k='+encodeURIComponent(R.big_kind));
+  if(R.big_g>0)a.push('b='+Math.round(R.big_g));
+  const n=[...String(Q.me||'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim()].slice(0,10).join('');
+  if(n)a.push('n='+encodeURIComponent(n));
+  return location.origin+location.pathname+'?'+a.join('&');
+}
+async function copyText(txt,box){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);box.hidden=true;return true}}catch(x){}
+  box.value=txt;box.hidden=false;box.focus();box.setSelectionRange(0,txt.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch(x){}
+  if(ok)box.hidden=true;return ok;
+}
+$('chbtn').onclick=async()=>{
+  if(!lastRes||!(lastRes.total_g>0)){toast('이번 판에 낚은 게 없어 도전장을 만들 수 없어요');return}
+  const ok=await copyText(challengeLink(lastRes),$('chbox'));
+  toast(ok?'도전장 링크 복사됐어요!':'위 칸을 길게 눌러 복사해 주세요');
+};
+$('chx').onclick=()=>clearChallenge();
 function drawDex(){drawProg();const[g,w,h]=ctx('dex'),k0=kind;g.fillStyle='#1d6a68';g.fillRect(0,0,w,h);Object.entries(SP).forEach(([k,p],i)=>{const cw=w/3,ch=h/2,x=cw*(i%3)+cw/2,y=ch*Math.floor(i/3),d=S.dex[k];g.fillStyle=d?'#eef3e6':'#14595a';g.beginPath();g.roundRect(x-cw/2+4,y+4,cw-8,ch-8,12);g.fill();kind=k;g.save();g.translate(x+(k=='gap'?cw*.03:k=='u'||k=='gw'?-cw*.04:0),y+ch*(k=='nak'?.3:.36));if(!d)g.globalAlpha=.3;squid(g,Math.min(cw/72,1.9));g.restore();
   g.textAlign='center';g.fillStyle=d?'#0c2b2a':'#fff';g.font='800 15px "Gothic A1",sans-serif';g.fillText(p[0],x,y+ch-37);g.font='600 13px "Gothic A1",sans-serif';g.fillText(d?d[0]+'마리 · 최대 '+wt(d[1]):{ju:'바닥에 붙이면',gap:'살짝 띄우면',nak:'뻘·모래에서',gw:'뻘·모래에서',u:'여밭에서',bak:'여밭에서'}[k],x,y+ch-17)});g.textAlign='left';kind=k0}
 let sp=0,hp=0,lastL=2,rb=0;
@@ -682,7 +748,7 @@ for(const k of['reel','jig']){const b=$(k),on=ev=>{ev.preventDefault();wake();st
 $('wv').addEventListener('input',()=>{S.wv=+$('wv').value;$('wv-o').textContent=S.wv?S.wv+'%':'끔'});$('wv').addEventListener('change',()=>{store();wake();windPv()});
 for(const k of['spot','depth','wind','wave','ho'])$(k).addEventListener('input',()=>{S[k]=+$(k).value;hist=[];upd()});
 for(const k of['auto','fast','snd'])$(k).addEventListener('change',()=>{S[k]=$(k).checked;upd()});
-document.querySelectorAll('.seg[data-k]').forEach(d=>d.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const k=d.dataset.k,v=b.dataset.v;if(k=='mode'){if(v==S.mode)return;if(playing)return busy();setTut(0);if(S.mode=='free')for(const x of FK)S.keep[x]=S[x];if(v=='sea'){S.mode=v;setSea()}else if(v=='game'){S.mode=v;setPt(S.pt)}else{Object.assign(S,S.keep);S.mode=v;fresh()}return upd()}if((k=='mon'||k=='cls'||k=='gr')&&playing)return busy();S[k]=isNaN(+v)?v:+v;if(k=='boat'||k=='dg'){hist=[];if(k=='boat'){ank=0;capSay(v=='hold'?'네, 배 잡을게요!':'알겠습니다!')}if($('opd').open)drawOps()}if(k=='wnd'){wake();if(ac&&ac.state!='running')ac.resume().then(windPv);else windPv()}if(k=='drg'){wake();if(ac&&ac.state!='running')ac.resume().then(()=>dragSnd(.9,62,34,.9));else dragSnd(.9,62,34,.9)}hist=[];upd()}));
+document.querySelectorAll('.seg[data-k]').forEach(d=>d.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const k=d.dataset.k,v=b.dataset.v;if(k=='mode'){if(v==S.mode)return;if(playing)return busy();if(CH&&v!='game')clearChallenge();setTut(0);if(S.mode=='free')for(const x of FK)S.keep[x]=S[x];if(v=='sea'){S.mode=v;setSea()}else if(v=='game'){S.mode=v;setPt(S.pt)}else{Object.assign(S,S.keep);S.mode=v;fresh()}return upd()}if((k=='mon'||k=='cls'||k=='gr')&&playing)return busy();S[k]=isNaN(+v)?v:+v;if(k=='mon'&&CH&&+v!==CH.s)clearChallenge();if(k=='boat'||k=='dg'){hist=[];if(k=='boat'){ank=0;capSay(v=='hold'?'네, 배 잡을게요!':'알겠습니다!')}if($('opd').open)drawOps()}if(k=='wnd'){wake();if(ac&&ac.state!='running')ac.resume().then(windPv);else windPv()}if(k=='drg'){wake();if(ac&&ac.state!='running')ac.resume().then(()=>dragSnd(.9,62,34,.9));else dragSnd(.9,62,34,.9)}hist=[];upd()}));
 $('date').addEventListener('change',()=>{const v=$('date').value;if(v>='2026-01-01'&&v<='2027-12-31')S.date=v;upd()});
 $('time').addEventListener('change',()=>{const v=$('time').value.split(':');if(v.length>1)S.hour=+v[0]+v[1]/60;upd()});
 $('quick').addEventListener('click',ev=>{const q=ev.target.dataset.q;if(!q)return;if(q=='now')[S.date,S.hour]=kst();else{let d=S.date;for(let i=1;i<20;i++){const x=shift(S.date,i);if(x>'2027-12-31')break;if(mul(x)==(q=='7'?'7물':'조금')){d=x;break}}S.date=d}upd()});
@@ -698,7 +764,7 @@ const ask=()=>{$('w-e').textContent='';$('w-n').value=Q.me;$('w-p').value='';$('
 $('w-f').addEventListener('submit',async ev=>{ev.preventDefault();const m=await join($('w-n').value,$('w-p').value);if(m){$('w-e').textContent=m;return}$('who').close();drawRank();if($('dlg').open){$('name').hidden=true;$('d-r').textContent=placeText();send()}});
 $('again').onclick=()=>$('dlg').close();$('next').onclick=()=>{$('dlg').close();setPt(S.pt+1);upd()};
 const ro=new ResizeObserver(()=>{if(e){drawDex();if(S.mode=='free'){drawTide();drawCmp()}}});ro.observe($('dex'));ro.observe($('tide'));
-const start=d=>{let p=d&&d.S;if(!p)try{p=JSON.parse(localStorage.getItem(KEY));if(p){delete p.date;delete p.hour}}catch(x){}if(p&&p.sv!=4){p.sv=4;p.drg='bell'}if(p&&p.v!=2){p.v=2;p.fish='both'}if(p)for(const k in S)if(typeof p[k]==typeof S[k])S[k]=p[k];if(!Object.keys(S.keep).length)for(const x of FK)S.keep[x]=S[x];S.keep.date=kst()[0];while(S.stars.length<PT.length){S.stars.push(0);S.best.push(0)}if(!S.bo){S.bo=1;S.boat='hold'}if(S.fish=='deep')S.fish='both';S.keep.hour=kst()[1];if(S.keep.date>'2027-12-31')S.keep.date='2027-10-01';if(S.mode=='sea'&&!S.sea.r)S.mode='game';if(readSea());else if(S.mode=='sea')setSea();else if(S.mode=='game'){setPt(S.pt);if(!S.tut&&!S.pt&&!Object.keys(S.dex).length)setTut('drop')}else{Object.assign(S,{date:S.keep.date,hour:S.keep.hour});fresh()}upd(0);pull();requestAnimationFrame(frame)};
+const start=d=>{let p=d&&d.S;if(!p)try{p=JSON.parse(localStorage.getItem(KEY));if(p){delete p.date;delete p.hour}}catch(x){}if(p&&p.sv!=4){p.sv=4;p.drg='bell'}if(p&&p.v!=2){p.v=2;p.fish='both'}if(p)for(const k in S)if(typeof p[k]==typeof S[k])S[k]=p[k];if(!Object.keys(S.keep).length)for(const x of FK)S.keep[x]=S[x];S.keep.date=kst()[0];while(S.stars.length<PT.length){S.stars.push(0);S.best.push(0)}if(!S.bo){S.bo=1;S.boat='hold'}if(S.fish=='deep')S.fish='both';S.keep.hour=kst()[1];if(S.keep.date>'2027-12-31')S.keep.date='2027-10-01';if(S.mode=='sea'&&!S.sea.r)S.mode='game';if(readSea());else if(S.mode=='sea')setSea();else if(S.mode=='game'){setPt(S.pt);if(!S.tut&&!S.pt&&!Object.keys(S.dex).length)setTut('drop')}else{Object.assign(S,{date:S.keep.date,hour:S.keep.hour});fresh()}applyChallenge();upd(0);pull();requestAnimationFrame(frame)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(start):start(hot?.data);
 addEventListener('hashchange',()=>{if(readSea())upd()});if(/^(localhost|127\.0\.0\.1)?$/.test(location.hostname)){window.__drag=dragSnd;window.__pick=pick;window.__bag=()=>bag;window.__rk=()=>Q;window.__sn=SN;window.__g=()=>({te,slip,bite,hooked,snag,score,left,kind,set:(a)=>{if('left'in a)left=a.left;if('kind'in a){kind=a.kind;land=a.land}}});window.__s=sim;window.__S=S;}
 }</script></body></html>
