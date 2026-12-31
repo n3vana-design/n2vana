@@ -3507,6 +3507,11 @@ a.chip:hover {
     display: inline-flex;
   }
 
+  /* 모바일에서는 .nav가 fixed로 빠지므로 .header-tools가 브랜드 옆이 아니라 오른쪽 끝에 붙도록 */
+  .header-tools {
+    margin-left: auto;
+  }
+
   .nav {
     position: fixed;
     top: var(--header-h);

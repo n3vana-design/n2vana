@@ -1,7 +1,7 @@
 ---
 title: "챔질할 때 드랙이 밀리는 이유, 스피닝릴 드랙와셔 젖음 원인과 5분 자가정비"
 date: 2026-10-05
-updated: 2026-10-15
+updated: 2026-12-31
 summary: "챔질할 때 드랙이 밀리면 스풀 안 펠트 드랙와셔가 젖었을 수 있습니다. 원인을 소리로 구분하는 법부터 5분 자가정비 순서, 드랙 전용 그리스 사용법까지 정리했습니다."
 categories: [채비·노하우]
 tags: [장비 관리]
@@ -12,9 +12,9 @@ image: "/static/images/posts/2026-10-05-drag-washer-01-overview.jpg"
 
 아래 상품 모음에 필요한 것들을 넣어뒀다.
 
-<!--include:coupang-drag-carousel.html-->
+> [광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
-[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+<!--include:coupang-drag-carousel.html-->
 
 ::: note 이 글 3줄 요약
 - 챔질할 때 드랙이 "쒜에엑" 밀리면 스풀 안 드랙와셔가 젖은 것부터 의심하자.
@@ -121,6 +121,8 @@ image: "/static/images/posts/2026-10-05-drag-washer-01-overview.jpg"
 - 키친타월, 이쑤시개 또는 작은 일자 드라이버
 
 아래 상품 모음에 필요한 것들을 넣어뒀다.
+
+> [광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
 <!--include:coupang-drag-carousel.html-->
 

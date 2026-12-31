@@ -507,9 +507,10 @@
     $('steps').querySelectorAll('li').forEach(function (e, i) { var on = !!flows; e.className = on && i + 1 === st ? 'on now' : on && i + 1 < st ? 'on' : ''; if (on) { e.style.setProperty('--k', FC[Math.max(0, st - 1)]); } else { e.style.removeProperty('--k'); } if (on && i + 1 === st) { e.setAttribute('aria-current', 'true'); } else { e.removeAttribute('aria-current'); } });
     $('hf-obs').innerHTML = hv === null ? '' : esc((hf.name || 'HF레이더') + ' ' + (hf.time || '') + ' 관측') + ' · 실측 표층 흐름 ' + hv.toFixed(1) + '노트 · ' + (hd === null ? BLANK : DIR8[Math.round(((hd % 360) + 360) % 360 / 45) % 8] + '쪽');
 
-    var join = function (a) { return Array.isArray(a) && a.length ? a.map(esc).join(' · ') : BLANK; };
-    $('tt-low').innerHTML = join(r.low_tide); $('tt-high').innerHTML = join(r.high_tide);
-    $('flow-note').textContent = flows ? '' : (FLOW_NONE[id] || FLOW_NONE_GENERIC);
+    var joinTide = function (a) { return Array.isArray(a) && a.length ? a.map(esc).join(' · ') : '<span class="na" title="조석예보 자료를 불러오지 못했습니다">확인 불가</span>'; };
+    var tideNa = !(Array.isArray(r.low_tide) && r.low_tide.length) && !(Array.isArray(r.high_tide) && r.high_tide.length);
+    $('tt-low').innerHTML = joinTide(r.low_tide); $('tt-high').innerHTML = joinTide(r.high_tide);
+    $('flow-note').textContent = flows ? '' : (FLOW_NONE[id] || FLOW_NONE_GENERIC) + (tideNa ? ' 오늘은 조석예보 연결이 되지 않아 간조·만조 시각을 확인하지 못했습니다. 국립해양조사원 조석예보에서 직접 확인하세요.' : '');
     $('rule-tide-src').innerHTML = flows
       ? '자료: 물때·간조·만조는 국립해양조사원 조석예보(' + esc(stationCode(r.tide_station)) + '), 유속·유향·최강유속 시각은 조류예보 최강창낙조 및 전류(' + esc(stationCode(r.flow_station)) + ')' + (hv === null ? '' : ', 실측 표층 흐름은 ' + esc(hf.name || 'HF레이더') + ' 최신 관측') + '입니다.'
       : '자료: 물때·간조·만조는 국립해양조사원 조석예보(' + esc(stationCode(r.tide_station)) + ')입니다. ' + esc(FLOW_NONE[id] || FLOW_NONE_GENERIC);
@@ -603,7 +604,7 @@
     else if (best === 2) { head = names.join('·') + ' 좋음'; }
     else if (best === 1) { head = '무리하지 말 것'; }
     else { head = '오늘은 보류'; }
-    var when = !k ? '자료 시각 ' + BLANK : n === 0 ? '오늘 ' + k.getUTCHours() + '시 자료' + (r.alert === '' || r.alert ? '' : ' · 특보 미확인(기상청 확인)') : '아래는 ' + md(k) + ' ' + k.getUTCHours() + '시' + (n > 0 ? '(' + n + '일 전)' : '') + ' 자료로 본 결과입니다';
+    var when = !k ? '자료 시각 ' + BLANK : n === 0 ? '오늘 ' + k.getUTCHours() + '시 자료' + (r.alert === '' || r.alert ? '' : ' · 특보 미확인 (기상청 공식 확인)') : '아래는 ' + md(k) + ' ' + k.getUTCHours() + '시' + (n > 0 ? '(' + n + '일 전)' : '') + ' 자료로 본 결과입니다';
     $('verdict').className = 'lv-' + LV[best][0]; simLv = best;
     $('verdict').innerHTML = '<strong>' + signal(best) + '<span>' + head + '</span></strong><span class="w">' + when + '</span>';
     var dg = num(r.wind_deg);
@@ -616,9 +617,9 @@
     $('air-f').innerHTML = fl === null ? BLANK : fl.toFixed(1) + '<small>℃</small>';
     drawSea(h); drawFlag(w);
 
-    $('d-alert').innerHTML = r.alert === '' ? '없음' : r.alert ? esc(r.alert) : '<a class="link" href="https://www.weather.go.kr/w/wnuri-fct/weather/warning.do" target="_blank" rel="noopener">미확인 · 기상청 확인</a>';
+    $('d-alert').innerHTML = r.alert === '' ? '없음' : r.alert ? esc(r.alert) : '<span class="alert-na"><b>특보 미확인</b><a class="link" href="https://www.weather.go.kr/w/wnuri-fct/weather/warning.do" target="_blank" rel="noopener">기상청 공식 확인</a></span>';
     $('d-tide').innerHTML = r.tide_label ? esc(r.tide_label) : r.tide_name === '조금' || r.tide_name === '무시' ? esc(r.tide_name) : num(r.tide_no) === null ? BLANK : num(r.tide_no) + '물';
-    $('d-low').innerHTML = Array.isArray(r.low_tide) && r.low_tide.length ? r.low_tide.map(esc).join('<br>') : BLANK;
+    $('d-low').innerHTML = Array.isArray(r.low_tide) && r.low_tide.length ? r.low_tide.map(esc).join('<br>') : '<span class="na" title="조석예보 자료를 불러오지 못했습니다">확인 불가</span>';
   }
 
   // 8일 전망(수온·파고 예보 한계) + 9~16일째 바람: 날짜별 하루 최대 파고·바람과 평균 수온을 같은 신호등 기준에 넣습니다. 물때·특보·간조는 예보에 없어 빠집니다

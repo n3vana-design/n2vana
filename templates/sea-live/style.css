@@ -213,6 +213,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
 .today{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line)}
 .today div{padding:10px 4px;text-align:center}.today div+div{border-left:1px solid var(--line-white)}
 .today dt{font-size:14px;color:var(--muted)}.today dd{font-size:16px;font-weight:600}
+.today .alert-na{display:inline-flex;flex-direction:column;align-items:center;gap:3px;line-height:1.3}
+.today .alert-na b{display:inline-block;padding:1px 8px;border:1px solid var(--gold);border-radius:999px;font-size:12px;font-weight:600;color:var(--gold-bright);white-space:nowrap}
+.today .alert-na a{font-size:13px;font-weight:500}
+.na{color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap}
 .rule{margin-top:10px;border-bottom:1px solid var(--line)}
 .rule summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:15px;color:var(--gold-bright);cursor:pointer;list-style:none}
 .rule summary::-webkit-details-marker{display:none}.rule summary::after{content:"+";font-size:20px}.rule[open] summary::after{content:"–"}
