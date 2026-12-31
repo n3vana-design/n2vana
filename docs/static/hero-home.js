@@ -9,7 +9,7 @@
   var card = document.getElementById('hero-sea');
   if (!hero || !card) { return; }
   var $ = function (id) { return document.getElementById(id); };
-  var BLANK = '<span class="blank">[빈칸]</span>';
+  var BLANK = '<span class="blank">자료 없음</span>';
   var DATA = null, cur = 'west';
 
   function num(v) {

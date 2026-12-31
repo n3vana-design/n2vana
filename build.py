@@ -1297,7 +1297,7 @@ def _hero_air_text(r: dict) -> str:
 
 def _hero_val(v, unit: str) -> str:
     n = _hero_num(v)
-    return '<span class="blank">[빈칸]</span>' if n is None else f"{n:.1f}<small>{unit}</small>"
+    return '<span class="blank">자료 없음</span>' if n is None else f"{n:.1f}<small>{unit}</small>"
 
 
 def hero_sea_card_html(snapshot: dict) -> str:
@@ -1306,9 +1306,9 @@ def hero_sea_card_html(snapshot: dict) -> str:
     regions = [r for r in (snapshot.get("regions") or []) if isinstance(r, dict)]
     r = next((x for x in regions if x.get("id") == "west"), {})
     lv, badge = _hero_signal(r)
-    tide = esc(_hero_tide_label(r)) or '<span class="blank">[빈칸]</span>'
+    tide = esc(_hero_tide_label(r)) or '<span class="blank">자료 없음</span>'
     lows = [str(x) for x in (r.get("low_tide") or []) if x]
-    low = esc(" · ".join(lows)) if lows else '<span class="blank">[빈칸]</span>'
+    low = esc(" · ".join(lows)) if lows else '<span class="blank">자료 없음</span>'
     air = _hero_air_text(r)
     air_html = f'<span id="hs-air">{esc(air)}</span>' if air else '<span id="hs-air" hidden></span>'
     tabs = "".join(

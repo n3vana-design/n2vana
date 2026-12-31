@@ -202,7 +202,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
 .s4 .abalone .tr{--sy:.86}.s5 .abalone .tr{--sx:1.1;--sy:.62;animation:shiver .11s linear infinite alternate}
 .s3 .e1,.s4 .e1,.s5 .e1{display:none}.s3 .e3,.s4 .e4,.s5 .e5{display:inline}
 .rest .uw *{animation-play-state:paused!important}
-/* [빈칸]: 회색 실루엣, 정지 */
+/* 자료 없음: 회색 실루엣, 정지 */
 .uw.s0 *{animation:none!important}.s0 .dt{display:none}
 .s0 .water{fill:#14181b}.s0 .rock{fill:#24292d}.s0 .sand{fill:#1d2225}
 .s0 .f{fill:#59636a}.s0 .f.k0,.s0 .f.k1,.s0 .f.k2{fill:#3a4247}.s0 .l.mint,.s0 .l.gold{fill:none;stroke:#59636a}

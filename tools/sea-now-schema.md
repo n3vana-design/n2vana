@@ -7,7 +7,7 @@
 - 바람(`wind_ms`, `wind_deg`, `wind_dir`): Open-Meteo Forecast API — 10m 풍속(km/h → m/s 변환)
 - 기온(`air_temp_c`), 체감온도(`feels_like_c`): Open-Meteo Forecast API — 현재 2m 기온·체감온도(℃, 소수 1자리)
 
-값을 못 받으면 숫자를 지어내지 않고 `null`로 둡니다. 페이지는 값이 `null`이면 `[빈칸]`으로
+값을 못 받으면 숫자를 지어내지 않고 `null`로 둡니다. 페이지는 값이 `null`이면 `자료 없음`으로
 표시합니다. 네 권역이 전부 실패하면 파일을 바꾸지 않고 오류로 끝냅니다.
 
 ## 갱신 방법
@@ -72,7 +72,7 @@ python3 build.py                  # docs/static/data/sea-now.json 복사 + 페�
 | `regions[].daily[]` | array | 오늘부터 16일. `date`, `sst_c`(하루 평균), `wave_max_m`·`wind_max_ms`(하루 최대). 수온·파고는 8일까지 |
 | `regions[].sst_history[]` | array | 그제·어제·오늘. `date`, `sst_c`(하루 평균) |
 
-### 아직 자동으로 채우지 않는 키 (없으면 페이지에 `[빈칸]`)
+### 아직 자동으로 채우지 않는 키 (없으면 페이지에 `자료 없음`)
 
 `fetch_sea_now.py` 는 파일을 통째로 다시 쓰므로 손으로 넣은 값은 다음 갱신 때 사라집니다.
 연동할 때는 이 스크립트에 추가하세요.

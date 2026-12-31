@@ -241,7 +241,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
 .s4 .abalone .tr{--sy:.86}.s5 .abalone .tr{--sx:1.1;--sy:.62;animation:shiver .11s linear infinite alternate}
 .s3 .e1,.s4 .e1,.s5 .e1{display:none}.s3 .e3,.s4 .e4,.s5 .e5{display:inline}
 .rest .uw *{animation-play-state:paused!important}
-/* [빈칸]: 회색 실루엣, 정지 */
+/* 자료 없음: 회색 실루엣, 정지 */
 .uw.s0 *{animation:none!important}.s0 .dt{display:none}
 .s0 .water{fill:#14181b}.s0 .rock{fill:#24292d}.s0 .sand{fill:#1d2225}
 .s0 .f{fill:#59636a}.s0 .f.k0,.s0 .f.k1,.s0 .f.k2{fill:#3a4247}.s0 .l.mint,.s0 .l.gold{fill:none;stroke:#59636a}
@@ -463,7 +463,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
               <ul>
                 <li>물때는 하루 전체의 힘을 나타내는 이름입니다. 물때로 유속을 짐작하거나 계산하지 않습니다.</li>
                 <li class="only-west">서해 물때는 7물때식(조금 다음 날 무시)이라 같은 날 동해·남해보다 번호가 하나 작습니다. 조금·무시 전후는 물살이 가장 약한 때입니다.</li>
-                <li class="only-flow">조류는 들물·썰물 구간마다 받은 유속만 표시합니다. 자료가 없으면 <span class="blank">[빈칸]</span>이고 그림도 회색으로 멈춥니다.</li>
+                <li class="only-flow">조류는 들물·썰물 구간마다 받은 유속만 표시합니다. 자료가 없으면 수치를 비워 두고 그림도 회색으로 멈춥니다.</li>
                 <li class="only-region" hidden>이 권역은 조류 유속·유향 자료를 싣지 않아 바닷속 그림이 회색으로 멈춰 있습니다. 물때와 간조·만조 시각만 보여 줍니다.</li>
                 <li class="only-flow">단계는 0.5노트 간격으로 나눈 표시이며 공식 등급이 아닙니다. 신호등에는 쓰지 않습니다.</li>
                 <li class="only-flow">그림은 구분하기 쉽게 들물은 오른쪽, 썰물은 왼쪽으로 흐릅니다. 실제 방향은 유향을 보세요.</li>
@@ -480,7 +480,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
         <caption class="sr-only">어종별 출조 요약표</caption>
         <tbody id="sum"></tbody>
       </table>
-      <p class="key" id="key"><span><i class="k-a"></i>활성 수온</span><span><i class="k-o"></i>최적 수온</span><span><i class="k-t"></i>자료 수온</span><span><i class="k-n"></i>기준 [빈칸]</span></p>
+      <p class="key" id="key"><span><i class="k-a"></i>활성 수온</span><span><i class="k-o"></i>최적 수온</span><span><i class="k-t"></i>자료 수온</span><span><i class="k-n"></i>기준 미설정</span></p>
       </div>
       <div>
       <dl class="today">
@@ -494,11 +494,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
         <ul>
           <li>서해·인천/영종 자료로만 봅니다.</li>
           <li><span data-lamp="0" role="img" aria-label="빨간불"></span> <b>보류</b> · 특보, 금어기, 바람 8m/s 이상, 파고 1.5m 이상, 또는 바람·파고·간조 시각 자료 없음</li>
-          <li><span data-lamp="1" role="img" aria-label="노란불"></span> <b>보통</b> · 위에 걸리지 않지만 오늘 자료가 아니거나, 바람·파고가 주의 단계이거나, 권장 물때가 <span class="blank">[빈칸]</span>이거나 맞지 않음</li>
+          <li><span data-lamp="1" role="img" aria-label="노란불"></span> <b>보통</b> · 위에 걸리지 않지만 오늘 자료가 아니거나, 바람·파고가 주의 단계이거나, 권장 물때 기준이 없거나 맞지 않음</li>
           <li><span data-lamp="2" role="img" aria-label="초록불"></span> <b>좋음</b> · 바람 5m/s 이하, 파고 1m 이하이고 오늘 물때가 권장 물때에 듦</li>
           <li>바람·파고 숫자는 두족류·어류 탭의 배낚시 기준을 빌린 것으로, 갯벌 안전 기준이 아닙니다.</li>
           <li>금어기·금지체장은 <a class="link" href="https://www.law.go.kr/법령/수산자원관리법시행령" target="_blank" rel="noopener">수산자원관리법 시행령</a> 별표 1·2와 <a class="link" href="https://www.incheon.go.kr/ocean/OC020701" target="_blank" rel="noopener">인천시 안내표</a>에서 옮겼습니다. 시·도 고시로 바뀔 수 있습니다.</li>
-          <li>마을어장 출입·채취 규정 <span class="blank">[빈칸]</span> · 지역 어촌계와 해경 안내를 확인하세요.</li>
+          <li>마을어장 출입·채취 규정은 지역마다 달라 여기에 싣지 않았습니다 · 지역 어촌계와 해경 안내를 확인하세요.</li>
         </ul>
       </details>
       <details class="rule" id="rule-fish">
@@ -507,7 +507,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
           <li><span data-lamp="2" role="img" aria-label="초록불"></span> <b>좋음</b> · 수온이 최적 범위이고 바람 5m/s 이하, 파고 1m 이하</li>
           <li><span data-lamp="1" role="img" aria-label="노란불"></span> <b>보통</b> · 수온이 활성 범위이거나 바람 5~8m/s, 파고 1~1.5m</li>
           <li><span data-lamp="0" role="img" aria-label="빨간불"></span> <b>보류</b> · 수온이 활성 범위 밖이거나 바람 8m/s 이상, 파고 1.5m 이상, 또는 자료 없음</li>
-          <li>수온·바람·파고 가운데 가장 나쁜 항목을 따릅니다. 오늘 자료가 아니거나 수온 기준이 <span class="blank">[빈칸]</span>인 어종에는 <span data-lamp="2" role="img" aria-label="초록불"></span>을 주지 않습니다.</li>
+          <li>수온·바람·파고 가운데 가장 나쁜 항목을 따릅니다. 오늘 자료가 아니거나 수온 기준이 없는 어종에는 <span data-lamp="2" role="img" aria-label="초록불"></span>을 주지 않습니다.</li>
           <li>바람·파고 기준은 <a class="link" href="posts/2026-07-18-donghae-bigfin-octopus-weather.html">동해 피문어 날씨 글</a>의 값을 모든 어종에 똑같이 적용했습니다. 갯바위·해루질의 안전 기준이 아닙니다.</li>
           <li>문어는 동해에서 피문어, 나머지 권역에서 돌문어 기준으로 봅니다. 시즌과 금어기는 신호등에 들어 있지 않습니다.</li>
         </ul>
@@ -654,7 +654,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
   'use strict';
   /* 데이터: static/data/sea-now.json (schema_version 1)
      기존 키  updated_at, regions[]: id name sst_c wave_m wind_ms wind_dir air_temp_c feels_like_c time
-     추가 키(없거나 null 이면 [빈칸])  regions[]:
+     추가 키(없거나 null 이면 자료 없음으로 표시)  regions[]:
        daily        [{ "date": "YYYY-MM-DD", "sst_c": 하루 평균, "wave_max_m": 하루 최대, "wind_max_ms": 하루 최대 }]  오늘부터 16개. 9일째부터는 바람만 있음
        sst_history  [{ "date": "YYYY-MM-DD", "sst_c": 숫자|null }]  오래된 날짜부터 3개
        alert        특보 이름, 발효 중인 특보가 없으면 "", 확인하지 못했으면 null(기상청 확인 링크로 표시)
@@ -668,9 +668,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
        flow_station 조류예보 지점명(예: "인천대교 (16LTC01)")
        obs_flow     서해(west)만. HF레이더 실측 { "name", "time": "HH:MM", "dir_deg", "speed_kn", "lat", "lon" }
        tide_no      물때 숫자,  low_tide·high_tide  ["HH:MM", …] 오늘 간조·만조 시각 */
-  var SHOW_SAMPLE = false;  // 실제 서비스에서는 샘플 숫자를 보여 주지 않습니다. sst_history 가 없거나 비면 [빈칸]
+  var SHOW_SAMPLE = false;  // 실제 서비스에서는 샘플 숫자를 보여 주지 않습니다. sst_history 가 없거나 비면 자료 없음
   var SAMPLE = [{ d: '그제', v: 10.0 }, { d: '어제', v: 9.6 }, { d: '오늘', v: 9.1 }];
-  var BLANK = '<span class="blank">[빈칸]</span>';
+  var BLANK = '<span class="blank">자료 없음</span>';
+  var BLANK_S = '<span class="blank">없음</span>';
 
   // o 최적 수온, a 활성 수온, t 물때, c 금어기, z 금지체장. null 은 근거를 못 찾은 값
   // t 는 공식 수산 자료가 없어 채비·자리·지역에 따라 물때가 갈리는 어종은 null 로 둡니다
@@ -691,8 +692,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
   // 해루질(서해). ban: 신호등용 금어기 [MMDD, MMDD], c 금어기, z 금지체장, w 권장 물때 [최소, 최대], m 사리/조금, l 간조 전후
   var HAE = [
     { k: 'nak', n: '낙지', ban: [601, 720], c: '인천 6.21~7.20<br>그 밖 6.1~6.30 (시·도 고시 우선)', z: '시행령 기준 없음', w: null, m: null, l: null },
-    { k: 'sora', n: '소라', s: '참소라', ban: null, c: null, z: '소라 각고 5cm 이하 금지<br>참소라(피뿔고둥) 적용 여부 ' + BLANK, w: null, m: null, l: null },
-    { k: 'jogae', n: '조개', s: '바지락·동죽', ban: null, c: '시행령에 없음 · 지역 규정 ' + BLANK, z: '시행령에 없음 · 지역 규정 ' + BLANK, w: null, m: null, l: null },
+    { k: 'sora', n: '소라', s: '참소라', ban: null, c: '확인 필요', z: '소라 각고 5cm 이하 금지<br>참소라(피뿔고둥) 적용 여부 확인 필요', w: null, m: null, l: null },
+    { k: 'jogae', n: '조개', s: '바지락·동죽', ban: null, c: '시행령에 없음 · 지역 규정 확인 필요', z: '시행령에 없음 · 지역 규정 확인 필요', w: null, m: null, l: null },
     { k: 'haesam', n: '해삼', ban: [701, 731], c: '7.1~7.31', z: '시행령 기준 없음', w: null, m: null, l: null },
     { k: 'kkot', n: '꽃게', ban: [621, 915], c: '6.21~8.20<br>연평 7.1~8.31 · 백령·대청·소청 7.16~9.15', z: '두흉갑장 6.4cm 이하 금지', w: null, m: null, l: null }
   ];
@@ -743,7 +744,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
   // 권역 탭 바가 머리말 바로 아래에 붙도록 top(--hdr-h)을 실제 머리말 높이로 맞춥니다
   function syncHeader() { var hd = document.querySelector('.site-header'); if (hd) { var h = Math.round(hd.getBoundingClientRect().height); if (h > 0) { document.documentElement.style.setProperty('--hdr-h', h + 'px'); } } }
   syncHeader(); addEventListener('resize', syncHeader); addEventListener('orientationchange', syncHeader);
-  function rng(r, u) { return r ? r[0] + '~' + r[1] + u : BLANK; }
+  function rng(r, u) { return r ? r[0] + '~' + r[1] + u : '<span class="blank">기준 없음</span>'; }
   function within(v, r) { return v >= r[0] && v <= r[1]; }
   function kst(iso) { var d = iso ? new Date(iso) : null; return d && !isNaN(d) ? new Date(d.getTime() + 324e5) : null; }
   function p2(n) { return (n < 10 ? '0' : '') + n; }
@@ -767,7 +768,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
     }
     s += bulb(X, 97, 10, blank) + '<path d="M' + (X - 3) + ' 15V84" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity="' + (blank ? 0.18 : 0.6) + '"/>';
     if (!blank) { s += '<path d="M' + (X - 6) + ' ' + Y(t).toFixed(1) + 'h12" stroke="#fff" stroke-width="1.8"/><path d="M' + (X + 7) + ' ' + Y(t).toFixed(1) + 'l6-3.6v7.2z" fill="#fff"/>'; }
-    return '<svg viewBox="0 0 52 110" width="52" height="110" role="img" aria-label="' + (blank ? '수온 자료 빈칸' : '온도계 ' + t.toFixed(1) + '도') + '">' + s + '</svg>';
+    return '<svg viewBox="0 0 52 110" width="52" height="110" role="img" aria-label="' + (blank ? '수온 자료 없음' : '온도계 ' + t.toFixed(1) + '도') + '">' + s + '</svg>';
   }
   function therm(s, t) {
     var X = 13, Y = function (v) { return +(37 - Math.max(0, Math.min(30, v)) * 1.1).toFixed(1); }, blank = !s.a, g = tube(X, 4.5, 0, 4.2, 6.6, 45, blank), o = g[1];
@@ -1027,7 +1028,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
     paintFlag();
   }
 
-  /* 바닷속 장면(SVG). 단계는 바깥 class s1~s5 로만 바뀌고 움직임은 모두 CSS 입니다. s0 은 자료 [빈칸]: 회색 정지 */
+  /* 바닷속 장면(SVG). 단계는 바깥 class s1~s5 로만 바뀌고 움직임은 모두 CSS 입니다. s0 은 자료 없음: 회색 정지 */
   function underwater() {
     var kelp = [[7, 5, 0, 1], [21, 4, 1, .82], [172, 5, 2, 1.02], [190, 4, 1, .84], [207, 5, 0, .92], [341, 5, 2, .96], [353, 4, 1, .8]].map(function (k, n) {
       var s = '', N = 5, W = [2.6, 4.6, 5.4, 4.8, 3.2, .6];
@@ -1094,7 +1095,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
   var FLOW_NONE = {
     east: '동해(강릉)는 국립해양조사원 조류예보 지점이 없어 유속·유향 자료를 싣지 않습니다. 물때와 간조·만조 시각만 보여 줍니다.'
   };
-  var FLOW_NONE_GENERIC = '조류 관측소 미제공 · 이 권역은 오늘 조류 유속·유향 자료가 없어 [빈칸]으로 표시합니다. 물때와 간조·만조 시각만 보여 줍니다.';
+  var FLOW_NONE_GENERIC = '조류 관측소 미제공 · 이 권역은 오늘 조류 유속·유향 자료가 없어 수치를 비워 둡니다. 물때와 간조·만조 시각만 보여 줍니다.';
   function stationName(s) { return String(s || '').replace(/\s*\([^)]*\)\s*$/, '').trim(); }
   function stationCode(s) { return String(s || '').replace(/\s*\(([^)]*)\)\s*$/, ' $1').trim(); }
   /* 채비 시뮬레이터로 지금 화면 값을 넘깁니다. 받은 값만 싣고, 없는 값은 빼서 시뮬레이터가 '자료 없음'으로 보여 주게 합니다. */
@@ -1128,7 +1129,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
     if (nm === '조금') { pos = 0; } else if (nm === '무시') { pos = 1; } else if (tn !== null && tn % 1 === 0 && tn >= 1 && tn <= (sys7 ? 13 : 14)) { pos = sys7 ? tn + 1 : tn; } else { pos = -1; }
     for (var i = 0; i < 15; i++) { dots += '<u' + (i === pos ? ' class="on"' : '') + '></u>'; }
     var label = r.tide_label || (nm === '조금' || nm === '무시' ? nm : tn !== null ? tn + '물' : '');
-    $('mul').className = 'mul' + (pos < 0 ? ' none' : ''); $('mul-v').innerHTML = pos < 0 ? '물때 ' + BLANK : esc(label); $('mul-d').innerHTML = dots;
+    $('mul').className = 'mul' + (pos < 0 ? ' none' : ''); $('mul-v').innerHTML = pos < 0 ? '물때 미확인' : esc(label); $('mul-d').innerHTML = dots;
 
     var flows = Array.isArray(r.tide_flows) && r.tide_flows.some(function (x) { return x && num(x.kn) !== null; }) ? r.tide_flows : null;
     // 구간(들물2·썰물2)이 없는 권역은 빈 탭을 감추고, 빈 값에 머물던 선택은 첫 유효 구간으로 옮깁니다
@@ -1153,11 +1154,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
     var f = (flows ? flows[seg4] : null) || {}, v = num(f.kn), deg = num(f.deg), st;
     if (v !== null && v < 0) { v = null; }
     st = v === null ? 0 : Math.min(5, Math.floor(v / 0.5 + 1e-6) + 1);
-    $('fl-v').innerHTML = v === null ? BLANK : v.toFixed(1) + '노트'; $('fl-t').innerHTML = f.peak ? esc(f.peak) : BLANK;
+    $('fl-v').innerHTML = v === null ? BLANK : v.toFixed(1) + '노트'; $('fl-t').innerHTML = f.peak ? esc(f.peak) : '미확인';
     $('fl-d').innerHTML = deg === null ? BLANK : DIR8[Math.round(((deg % 360) + 360) % 360 / 45) % 8] + '쪽<svg viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(' + deg + 'deg)"><path d="M8 1l5 13-5-3-5 3z"/></svg>';
     var sv = $('uwbox').firstChild; sv.setAttribute('class', 'uw s' + st + (flows && seg4 % 2 ? ' ebb' : '')); sv.setAttribute('aria-label', st ? '조류 ' + st + '단계 바닷속 그림' : '조류 자료 없음');
     $('steps').querySelectorAll('li').forEach(function (e, i) { var on = !!flows; e.className = on && i + 1 === st ? 'on now' : on && i + 1 < st ? 'on' : ''; if (on) { e.style.setProperty('--k', FC[Math.max(0, st - 1)]); } else { e.style.removeProperty('--k'); } if (on && i + 1 === st) { e.setAttribute('aria-current', 'true'); } else { e.removeAttribute('aria-current'); } });
-    $('hf-obs').innerHTML = hv === null ? '' : esc((hf.name || 'HF레이더') + ' ' + (hf.time || '') + ' 관측') + ' · 실측 표층 흐름 ' + hv.toFixed(1) + '노트 · ' + (hd === null ? BLANK : DIR8[Math.round(((hd % 360) + 360) % 360 / 45) % 8] + '쪽');
+    $('hf-obs').innerHTML = hv === null ? '' : esc((hf.name || 'HF레이더') + ' ' + (hf.time || '') + ' 관측') + ' · 실측 표층 흐름 ' + hv.toFixed(1) + '노트 · ' + (hd === null ? '방향 미확인' : DIR8[Math.round(((hd % 360) + 360) % 360 / 45) % 8] + '쪽');
 
     var joinTide = function (a) { return Array.isArray(a) && a.length ? a.map(esc).join(' · ') : '<span class="na" title="조석예보 자료를 불러오지 못했습니다">확인 불가</span>'; };
     var tideNa = !(Array.isArray(r.low_tide) && r.low_tide.length) && !(Array.isArray(r.high_tide) && r.high_tide.length);
@@ -1196,12 +1197,12 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
     var t = num(r.sst_c), w = num(r.wind_ms), h = num(r.wave_m), n = age(r), f = [];
     function add(l, why) { f.push([l, why]); }
     if (r.alert) { add(0, '특보 발효: ' + esc(r.alert)); }
-    if (h === null) { add(0, '파고 자료 ' + BLANK); }
+    if (h === null) { add(0, '파고 자료 없음'); }
     else if (h >= 1.5) { add(0, '파고 ' + wave(h) + ', 1.5m 이상'); }
-    if (w === null) { add(0, '바람 자료 ' + BLANK); }
+    if (w === null) { add(0, '바람 자료 없음'); }
     else if (w >= 8) { add(0, '바람 ' + w.toFixed(1) + 'm/s, 8m/s 이상 강풍'); }
     if (s.a) {
-      if (t === null) { add(0, '수온 자료 ' + BLANK); }
+      if (t === null) { add(0, '수온 자료 없음'); }
       else if (!within(t, s.a)) { add(0, '수온 ' + t.toFixed(1) + '℃, 활성 ' + rng(s.a, '℃') + '보다 ' + (t < s.a[0] ? '낮음' : '높음')); }
     }
     if (h > 1 && h < 1.5) { add(1, '파고 ' + wave(h) + ', 1m 넘어 불편'); }
@@ -1211,7 +1212,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
     if (s.t && tn !== null && !within(tn, s.t)) { add(1, tn + '물, 좋은 물때 ' + rng(s.t, '물') + ' 밖'); }
     f.sort(function (a, b) { return a[0] - b[0]; });
     if (f.length && f[0][0] === 0) { return f[0]; }
-    if (!s.a) { return [1, '수온 기준 ' + BLANK + (f.length ? ' · ' + f[0][1].split(',')[0] + ' 주의' : ' · 바람·파고는 무난')]; }
+    if (!s.a) { return [1, '수온 기준 없음' + (f.length ? ' · ' + f[0][1].split(',')[0] + ' 주의' : ' · 바람·파고는 무난')]; }
     if (f.length) { return f[0]; }
     if (n !== 0) { return [1, '수온 ' + t.toFixed(1) + '℃ 최적이나 오늘 자료 아님']; }
     return [2, '수온 ' + t.toFixed(1) + '℃ 최적 · 바람·파고 무난'];
@@ -1221,14 +1222,14 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
     var w = num(r.wind_ms), h = num(r.wave_m), tn = num(r.tide_no), k = new Date(Date.now() + 324e5), d = (k.getUTCMonth() + 1) * 100 + k.getUTCDate();
     if (r.alert) { return [0, '특보 발효: ' + esc(r.alert)]; }
     if (s.ban && within(d, s.ban)) { return [0, '금어기 기간, 지역별 날짜 확인']; }
-    if (h === null || w === null) { return [0, (h === null ? '파고' : '바람') + ' 자료 ' + BLANK]; }
+    if (h === null || w === null) { return [0, (h === null ? '파고' : '바람') + ' 자료 없음']; }
     if (h >= 1.5) { return [0, '파고 ' + wave(h) + ', 1.5m 이상']; }
     if (w >= 8) { return [0, '바람 ' + w.toFixed(1) + 'm/s, 8m/s 이상 강풍']; }
-    if (!Array.isArray(r.low_tide) || !r.low_tide.length) { return [0, (s.ban ? '금어기는 아님 · ' : '') + '간조 시각 ' + BLANK]; }
+    if (!Array.isArray(r.low_tide) || !r.low_tide.length) { return [0, (s.ban ? '금어기는 아님 · ' : '') + '간조 시각 미확인']; }
     if (age(r) !== 0) { return [1, '오늘 자료가 아님']; }
     if (h > 1) { return [1, '파고 ' + wave(h) + ', 1m 넘어 주의']; }
     if (w > 5) { return [1, '바람 ' + w.toFixed(1) + 'm/s, 5m/s 넘어 주의']; }
-    if (!s.w || tn === null) { return [1, '바람·파고 무난 · ' + (s.w ? '오늘' : '권장') + ' 물때 ' + BLANK]; }
+    if (!s.w || tn === null) { return [1, '바람·파고 무난 · ' + (s.w ? '오늘 물때 미확인' : '권장 물때 기준 없음')]; }
     return within(tn, s.w) ? [2, tn + '물, 권장 물때 · 바람·파고 무난'] : [1, tn + '물, 권장 ' + rng(s.w, '물') + ' 밖'];
   }
 
@@ -1240,13 +1241,13 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
         if (j[0] > best) { best = j[0]; names = []; }
         if (j[0] === best) { names.push(s.n); }
         html += '<tr class="hr lv-' + LV[j[0]][0] + '"><th scope="row">' + pic(s.k) + '<b>' + s.n + '</b>' + (s.s ? '<small>' + s.s + '</small>' : '') + '<span class="why">' + j[1] + '</span></th><td>' + lamp(j[0]) + LV[j[0]][1] + '</td></tr>' +
-          '<tr class="hd"><td colspan="2"><dl><dt>금어기</dt><dd>' + (s.c || BLANK) + '</dd><dt>금지체장</dt><dd>' + (s.z || BLANK) + '</dd><dt>권장 물때</dt><dd>사리/조금 ' + (s.m || BLANK) + ' · 간조 전후 ' + (s.l || BLANK) + '</dd></dl></td></tr>';
+          '<tr class="hd"><td colspan="2"><dl><dt>금어기</dt><dd>' + (s.c || '확인 필요') + '</dd><dt>금지체장</dt><dd>' + (s.z || '확인 필요') + '</dd><dt>권장 물때</dt><dd>' + (s.m || s.l ? '사리/조금 ' + (s.m || '미설정') + ' · 간조 전후 ' + (s.l || '미설정') : '정해진 기준 없음') + '</dd></dl></td></tr>';
       });
     } else { (cat === 'ceph' ? ['gap', 'jju', 'nak', 'oct', 'muni'] : ['ureok', 'gwang', 'gamseong', 'bengeo', 'chamdom']).forEach(function (key) {
       var oct = key === 'oct', s = oct ? (cur === 'east' ? SP.pi : SP.dol) : SP[key], j = judge(s, r), label = oct ? '문어' : s.n;
       if (j[0] > best) { best = j[0]; names = []; }
       if (j[0] === best) { names.push(label); }
-      html += '<tr class="lv-' + LV[j[0]][0] + '"><th scope="row">' + pic(key) + '<b>' + label + '</b>' + (oct ? '<small>' + s.n + ' 기준</small>' : (cat === 'fin' || key === 'muni') ? '<small>지역 적합도 ' + BLANK + '</small>' : '') +
+      html += '<tr class="lv-' + LV[j[0]][0] + '"><th scope="row">' + pic(key) + '<b>' + label + '</b>' + (oct ? '<small>' + s.n + ' 기준</small>' : (cat === 'fin' || key === 'muni') ? '<small>지역 적합도 확인 중</small>' : '') +
         '<span class="why">' + j[1] + '</span></th><td class="fx"><span class="tl">' + therm(s, num(r.sst_c)) + '<span class="lt">' + lamp(j[0]) + '<span>' + LV[j[0]][1] + '</span></span></span></td></tr>';
     }); }
     $('sum').innerHTML = html;
@@ -1256,21 +1257,21 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
     else if (best === 2) { head = names.join('·') + ' 좋음'; }
     else if (best === 1) { head = '무리하지 말 것'; }
     else { head = '오늘은 보류'; }
-    var when = !k ? '자료 시각 ' + BLANK : n === 0 ? '오늘 ' + k.getUTCHours() + '시 자료' + (r.alert === '' || r.alert ? '' : ' · 특보 미확인 (기상청 공식 확인)') : '아래는 ' + md(k) + ' ' + k.getUTCHours() + '시' + (n > 0 ? '(' + n + '일 전)' : '') + ' 자료로 본 결과입니다';
+    var when = !k ? '자료 시각 미확인' : n === 0 ? '오늘 ' + k.getUTCHours() + '시 자료' + (r.alert === '' || r.alert ? '' : ' · 특보 미확인 (기상청 공식 확인)') : '아래는 ' + md(k) + ' ' + k.getUTCHours() + '시' + (n > 0 ? '(' + n + '일 전)' : '') + ' 자료로 본 결과입니다';
     $('verdict').className = 'lv-' + LV[best][0]; simLv = best;
     $('verdict').innerHTML = '<strong>' + signal(best) + '<span>' + head + '</span></strong><span class="w">' + when + '</span>';
     var dg = num(r.wind_deg);
     $('bigt').innerHTML = bigTherm(t);
     $('dials').innerHTML = '<div><dt>수온</dt><dd>' + (t === null ? BLANK : t.toFixed(1) + '<small>℃</small>') + '</dd></div><div><dt>파고</dt><dd>' + (h === null ? BLANK : wave(h).slice(0, -1) + '<small>m</small>') +
       '</dd></div><div><dt>바람 ' + esc(r.wind_dir || '') + (dg === null ? '' : '<svg viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(' + (dg + 180) + 'deg)"><path d="M8 1l5 13-5-3-5 3z"/></svg>') + '</dt><dd>' + (w === null ? BLANK : w.toFixed(1) + '<small>m/s</small>') + '</dd></div>';
-    // 현재 기온·체감온도 (모르는 값은 [빈칸])
+    // 현재 기온·체감온도 (모르는 값은 자료 없음)
     var at = num(r.air_temp_c), fl = num(r.feels_like_c);
     $('air-t').innerHTML = at === null ? BLANK : at.toFixed(1) + '<small>℃</small>';
     $('air-f').innerHTML = fl === null ? BLANK : fl.toFixed(1) + '<small>℃</small>';
     drawSea(h); drawFlag(w);
 
     $('d-alert').innerHTML = r.alert === '' ? '없음' : r.alert ? esc(r.alert) : '<span class="alert-na"><b>특보 미확인</b><a class="link" href="https://www.weather.go.kr/w/wnuri-fct/weather/warning.do" target="_blank" rel="noopener">기상청 공식 확인</a></span>';
-    $('d-tide').innerHTML = r.tide_label ? esc(r.tide_label) : r.tide_name === '조금' || r.tide_name === '무시' ? esc(r.tide_name) : num(r.tide_no) === null ? BLANK : num(r.tide_no) + '물';
+    $('d-tide').innerHTML = r.tide_label ? esc(r.tide_label) : r.tide_name === '조금' || r.tide_name === '무시' ? esc(r.tide_name) : num(r.tide_no) === null ? '미확인' : num(r.tide_no) + '물';
     $('d-low').innerHTML = Array.isArray(r.low_tide) && r.low_tide.length ? r.low_tide.map(esc).join('<br>') : '<span class="na" title="조석예보 자료를 불러오지 못했습니다">확인 불가</span>';
   }
 
@@ -1285,23 +1286,23 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
     var td = function (i) { return i ? '' : ' class="td"'; }, W = '일월화수목금토', good = [];
     var headRow = function (list, k0) { return '<tr><th scope="col"><span class="sr-only">항목</span></th>' + list.map(function (o, i) { i += k0; return '<th scope="col"' + td(i) + '><span class="' + (o.w === 6 ? 'sat' : o.w === 0 ? 'sun' : '') + '">' + (i ? W[o.w] : '오늘') + '</span><b>' + o.d.getUTCDate() + '</b></th>'; }).join('') + '</tr>'; };
     $('wk-h').innerHTML = headRow(days, 0); $('wk-h2').innerHTML = headRow(far, 8);
-    $('wk-b2').innerHTML = '<tr class="nm first"><th scope="row">바람 m/s</th>' + (farAny ? far.map(function (o) { return '<td' + (o.b >= 8 ? ' class="hot"' : '') + '>' + (o.b === null ? BLANK : o.b.toFixed(1)) + '</td>'; }).join('') : '<td colspan="8">' + BLANK + '</td>') + '</tr>';
+    $('wk-b2').innerHTML = '<tr class="nm first"><th scope="row">바람 m/s</th>' + (farAny ? far.map(function (o) { return '<td' + (o.b >= 8 ? ' class="hot"' : '') + '>' + (o.b === null ? BLANK_S : o.b.toFixed(1)) + '</td>'; }).join('') : '<td colspan="8">' + BLANK_S + '</td>') + '</tr>';
     var rows = hae ? '' : (cat === 'ceph' ? ['gap', 'jju', 'nak', 'oct', 'muni'] : ['ureok', 'gwang', 'gamseong', 'bengeo', 'chamdom']).map(function (key) {
       var oct = key === 'oct', s = oct ? (cur === 'east' ? SP.pi : SP.dol) : SP[key], nm = oct ? s.n : s.n;
       return '<tr><th scope="row">' + nm + '</th>' + days.map(function (o, i) {
-        if (o.h === null || o.b === null || (s.a && o.t === null)) { return '<td' + td(i) + '><i class="gone"></i><span class="sr-only">빈칸</span></td>'; }
+        if (o.h === null || o.b === null || (s.a && o.t === null)) { return '<td' + td(i) + '><i class="gone"></i><span class="sr-only">자료 없음</span></td>'; }
         var l = judge(s, { sst_c: o.t, wave_m: o.h, wind_ms: o.b, time: data.updated_at })[0];
         if (l === 2) { good.push([i, nm]); }
         return '<td' + td(i) + '>' + lamp(l) + '<span class="sr-only">' + LV[l][1] + '</span></td>';
       }).join('') + '</tr>';
     }).join('');
     [['수온 ℃', 't', function (v) { return v.toFixed(1); }], ['파고 m', 'h', function (v) { return v.toFixed(1); }], ['바람 m/s', 'b', function (v) { return v.toFixed(1); }]].forEach(function (n, k) {
-      rows += '<tr class="nm' + (k ? '' : ' first') + '"><th scope="row">' + n[0] + '</th>' + (any ? days.map(function (o, i) { return '<td class="' + (i ? '' : 'td ') + (n[1] === 'b' && o.b >= 8 ? 'hot' : '') + '">' + (o[n[1]] === null ? BLANK : n[2](o[n[1]])) + '</td>'; }).join('') : '<td colspan="8">' + BLANK + '</td>') + '</tr>';
+      rows += '<tr class="nm' + (k ? '' : ' first') + '"><th scope="row">' + n[0] + '</th>' + (any ? days.map(function (o, i) { return '<td class="' + (i ? '' : 'td ') + (n[1] === 'b' && o.b >= 8 ? 'hot' : '') + '">' + (o[n[1]] === null ? BLANK_S : n[2](o[n[1]])) + '</td>'; }).join('') : '<td colspan="8">' + BLANK_S + '</td>') + '</tr>';
     });
     $('wk-b').innerHTML = rows;
     var by = {}; good.forEach(function (g) { (by[g[0]] = by[g[0]] || []).push(g[1]); });
     var k = kst(data.updated_at), txt = Object.keys(by).map(function (i) { return days[i].d.getUTCDate() + '일(' + W[days[i].w] + ') ' + by[i].join('·'); }).join(', ');
-    $('wk-sum').innerHTML = esc(r.name) + ' · ' + (!any ? '8일 예보 ' + BLANK : hae ? '8일치 간조 시각이 ' + BLANK + '이라 어종별 전망은 비워 둡니다' : txt ? '좋음: ' + txt : '8일 안에 좋음인 어종이 없습니다');
+    $('wk-sum').innerHTML = esc(r.name) + ' · ' + (!any ? '8일 예보 없음' : hae ? '8일치 간조 시각이 없어 어종별 전망은 비워 둡니다' : txt ? '좋음: ' + txt : '8일 안에 좋음인 어종이 없습니다');
     $('wk-note').innerHTML = '예보모델 값입니다. 파고와 바람은 하루 중 가장 큰 값이라 위의 지금 판정보다 엄격합니다. 뒤로 갈수록 빗나가기 쉽고 특보·물때는 들어 있지 않습니다. 수온과 파고 예보는 8일까지만 나와서 그 뒤는 바람만 보여 줍니다. 빨간 숫자는 바람 8m/s 이상입니다.' + (any && k ? ' ' + md(k) + ' ' + p2(k.getUTCHours()) + ':' + p2(k.getUTCMinutes()) + ' 갱신.' : '');
   }
 
@@ -1313,7 +1314,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
     while (pts.length < 3) { pts.unshift({ d: '', v: null }); }
 
     $('tr-name').textContent = r.name + ' 표층수온';
-    $('tr-tag').textContent = real ? '모델값' : sample ? '[샘플]' : '[빈칸]';
+    $('tr-tag').textContent = real ? '모델값' : sample ? '[샘플]' : '자료 없음';
     $('tr-note').textContent = real ? '' : sample ? '화면 예시용 숫자입니다. 실제 수온이 아니며 신호등에도 쓰지 않습니다.' : '최근 3일 자료가 아직 없습니다.';
     $('tr-note').hidden = real;
 
@@ -1325,7 +1326,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
     pts.forEach(function (q, i) {
       var x = X(i);
       dots += '<text x="' + x + '" y="184" text-anchor="middle">' + q.d + '</text>';
-      if (q.v === null) { dots += '<text x="' + x + '" y="96" text-anchor="middle">[빈칸]</text>'; say.push(q.d + ' 빈칸'); return; }
+      if (q.v === null) { dots += '<text x="' + x + '" y="96" text-anchor="middle">자료 없음</text>'; say.push(q.d + ' 자료 없음'); return; }
       if (i && pts[i - 1].v !== null) { fill += '<path d="M' + (i === 1 ? 0 : X(i - 1)) + ' 160V' + Y(pts[i - 1].v) + 'H' + X(i - 1) + 'L' + x + ' ' + Y(q.v) + 'H' + (i === 2 ? W : x) + 'V160Z"/>'; line += '<line x1="' + X(i - 1) + '" y1="' + Y(pts[i - 1].v) + '" x2="' + x + '" y2="' + Y(q.v) + '"/>'; }
       dots += '<circle cx="' + x + '" cy="' + Y(q.v) + '" r="6" fill="#ffd36b" stroke="#090c12" stroke-width="2"/><text class="v" x="' + x + '" y="' + (Y(q.v) - 14) + '" text-anchor="middle">' + q.v.toFixed(1) + '℃</text>';
       say.push(q.d + ' ' + q.v.toFixed(1) + '도');
@@ -1341,7 +1342,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
 
   function drawRegions() {
     var k = kst(data.updated_at);
-    $('stamp').innerHTML = k ? k.getUTCFullYear() + '.' + p2(k.getUTCMonth() + 1) + '.' + p2(k.getUTCDate()) + ' ' + p2(k.getUTCHours()) + ':' + p2(k.getUTCMinutes()) + ' 갱신' : '갱신 시각 ' + BLANK;
+    $('stamp').innerHTML = k ? k.getUTCFullYear() + '.' + p2(k.getUTCMonth() + 1) + '.' + p2(k.getUTCDate()) + ' ' + p2(k.getUTCHours()) + ':' + p2(k.getUTCMinutes()) + ' 갱신' : '갱신 시각 미확인';
     $('regs').innerHTML = data.regions.map(function (r) {
       var t = num(r.sst_c), h = num(r.wave_m), w = num(r.wind_ms);
       var nm = String(r.name || '').split('·');
@@ -1356,7 +1357,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;line-height:inherit;col
 
   $('guide').innerHTML = ['gap', 'jju', 'nak', 'dol', 'pi', 'muni', 'ureok', 'gwang', 'gamseong', 'bengeo', 'chamdom'].map(function (key) {
     var s = SP[key], row = function (l, v, c) { return '<div' + (c ? ' class="w"' : '') + '><dt>' + l + '</dt><dd>' + v + '</dd></div>'; };
-    return '<li><h3>' + s.n + '</h3>' + therm(s, null) + '<dl>' + row('최적', rng(s.o, '℃')) + row('활성', rng(s.a, '℃')) + row('물때', rng(s.t, '물')) + row('금지체장', s.z || BLANK) + row('금어기', s.c || BLANK, true) + '</dl>' + (s.d ? '<p>' + s.d + '</p>' : '') + '</li>';
+    return '<li><h3>' + s.n + '</h3>' + therm(s, null) + '<dl>' + row('최적', rng(s.o, '℃')) + row('활성', rng(s.a, '℃')) + row('물때', rng(s.t, '물')) + row('금지체장', s.z || '확인 필요') + row('금어기', s.c || '확인 필요', true) + '</dl>' + (s.d ? '<p>' + s.d + '</p>' : '') + '</li>';
   }).join('');
 
   $('tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { seg4 = +b.dataset.id; drawTide(); } });
