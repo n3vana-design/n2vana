@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T11:56:40+09:00",
+  "updated_at": "2027-01-02T01:40:16+09:00",
   "source": {
     "name": "Open-Meteo 해양·기상 모델",
     "sst_note": "표층수온·파고: Open-Meteo Marine API (모델 예측값, 관측소 실측 아님)",
@@ -19,118 +19,114 @@
       "label_en": "WEST",
       "lat": 37.417,
       "lon": 126.417,
-      "sst_c": 4.5,
-      "wave_m": 0.74,
-      "wind_ms": 11.0,
-      "wind_deg": 324,
+      "sst_c": 4.0,
+      "wave_m": 0.3,
+      "wind_ms": 5.7,
+      "wind_deg": 327,
       "wind_dir": "북서풍",
-      "air_temp_c": -7.5,
-      "feels_like_c": -16.7,
-      "time": "2027-01-01T11:00:00+09:00",
+      "air_temp_c": -2.2,
+      "feels_like_c": -8.0,
+      "time": "2027-01-02T01:00:00+09:00",
       "alert": null,
       "daily": [
         {
-          "date": "2027-01-01",
-          "sst_c": 4.5,
-          "wave_max_m": 1.1,
-          "wind_max_ms": 16.2
-        },
-        {
           "date": "2027-01-02",
-          "sst_c": 3.9,
+          "sst_c": 3.8,
           "wave_max_m": 0.72,
-          "wind_max_ms": 11.6
+          "wind_max_ms": 10.6
         },
         {
           "date": "2027-01-03",
-          "sst_c": 3.3,
-          "wave_max_m": 0.56,
-          "wind_max_ms": 8.7
+          "sst_c": 3.2,
+          "wave_max_m": 0.5,
+          "wind_max_ms": 10.4
         },
         {
           "date": "2027-01-04",
           "sst_c": 3.1,
-          "wave_max_m": 0.44,
-          "wind_max_ms": 9.3
+          "wave_max_m": 0.26,
+          "wind_max_ms": 10.4
         },
         {
           "date": "2027-01-05",
-          "sst_c": 2.8,
-          "wave_max_m": 0.42,
-          "wind_max_ms": 5.9
+          "sst_c": 2.7,
+          "wave_max_m": 0.48,
+          "wind_max_ms": 6.0
         },
         {
           "date": "2027-01-06",
           "sst_c": 2.6,
-          "wave_max_m": 0.66,
-          "wind_max_ms": 9.3
+          "wave_max_m": 0.68,
+          "wind_max_ms": 9.4
         },
         {
           "date": "2027-01-07",
-          "sst_c": 2.2,
-          "wave_max_m": 0.72,
-          "wind_max_ms": 9.3
+          "sst_c": 2.6,
+          "wave_max_m": 0.82,
+          "wind_max_ms": 9.6
         },
         {
           "date": "2027-01-08",
-          "sst_c": 2.2,
+          "sst_c": 2.0,
           "wave_max_m": 0.46,
-          "wind_max_ms": 5.6
+          "wind_max_ms": 5.1
         },
         {
           "date": "2027-01-09",
-          "sst_c": null,
-          "wave_max_m": null,
-          "wind_max_ms": 5.1
+          "sst_c": 1.8,
+          "wave_max_m": 0.26,
+          "wind_max_ms": 3.8
         },
         {
           "date": "2027-01-10",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 5.2
+          "wind_max_ms": 5.1
         },
         {
           "date": "2027-01-11",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 9.8
+          "wind_max_ms": 9.3
         },
         {
           "date": "2027-01-12",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 8.4
+          "wind_max_ms": 9.1
         },
         {
           "date": "2027-01-13",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 6.9
+          "wind_max_ms": 9.4
         },
         {
           "date": "2027-01-14",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 6.7
+          "wind_max_ms": 8.8
         },
         {
           "date": "2027-01-15",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 10.1
+          "wind_max_ms": 7.7
         },
         {
           "date": "2027-01-16",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 10.8
+          "wind_max_ms": 8.1
+        },
+        {
+          "date": "2027-01-17",
+          "sst_c": null,
+          "wave_max_m": null,
+          "wind_max_ms": null
         }
       ],
       "sst_history": [
-        {
-          "date": "2026-12-30",
-          "sst_c": 5.3
-        },
         {
           "date": "2026-12-31",
           "sst_c": 5.7
@@ -138,31 +134,26 @@
         {
           "date": "2027-01-01",
           "sst_c": 4.5
+        },
+        {
+          "date": "2027-01-02",
+          "sst_c": 3.8
         }
       ],
       "tide_station": "소무의도 (DT_0093)",
-      "tide_date": "2027-01-01",
+      "tide_date": "2027-01-02",
       "tide_system": "7물때식",
-      "lunar_day": 24,
-      "tide_no": null,
-      "tide_name": "무시",
-      "tide_label": "무시",
+      "lunar_day": 25,
+      "tide_no": 1,
+      "tide_name": "",
+      "tide_label": "1물",
       "low_tide": [
-        "04:46",
-        "17:16"
+        "05:49",
+        "18:40"
       ],
       "high_tide": [
-        "11:07",
-        "23:14"
-      ],
-      "obs_flow": {
-        "name": "인천항 HF레이더",
-        "time": "08:00",
-        "dir_deg": 27.1,
-        "speed_kn": 0.4,
-        "lat": 37.395,
-        "lon": 126.548
-      }
+        "12:26"
+      ]
     },
     {
       "id": "east",
@@ -171,118 +162,114 @@
       "label_en": "EAST",
       "lat": 37.75,
       "lon": 129.083,
-      "sst_c": 11.6,
-      "wave_m": 2.62,
-      "wind_ms": 10.8,
-      "wind_deg": 310,
+      "sst_c": 11.9,
+      "wave_m": 1.84,
+      "wind_ms": 9.5,
+      "wind_deg": 300,
       "wind_dir": "북서풍",
-      "air_temp_c": -4.8,
-      "feels_like_c": -14.0,
-      "time": "2027-01-01T11:00:00+09:00",
+      "air_temp_c": -3.4,
+      "feels_like_c": -11.5,
+      "time": "2027-01-02T01:00:00+09:00",
       "alert": null,
       "daily": [
         {
-          "date": "2027-01-01",
-          "sst_c": 11.8,
-          "wave_max_m": 2.78,
-          "wind_max_ms": 17.0
-        },
-        {
           "date": "2027-01-02",
           "sst_c": 12.0,
-          "wave_max_m": 1.84,
-          "wind_max_ms": 11.6
+          "wave_max_m": 1.9,
+          "wind_max_ms": 12.0
         },
         {
           "date": "2027-01-03",
-          "sst_c": 12.2,
-          "wave_max_m": 1.62,
-          "wind_max_ms": 9.6
+          "sst_c": 12.1,
+          "wave_max_m": 1.7,
+          "wind_max_ms": 9.7
         },
         {
           "date": "2027-01-04",
           "sst_c": 12.2,
-          "wave_max_m": 1.26,
-          "wind_max_ms": 4.7
+          "wave_max_m": 1.32,
+          "wind_max_ms": 7.4
         },
         {
           "date": "2027-01-05",
           "sst_c": 12.4,
-          "wave_max_m": 1.02,
-          "wind_max_ms": 2.9
+          "wave_max_m": 1.04,
+          "wind_max_ms": 3.2
         },
         {
           "date": "2027-01-06",
           "sst_c": 12.5,
-          "wave_max_m": 1.02,
-          "wind_max_ms": 3.4
+          "wave_max_m": 1.04,
+          "wind_max_ms": 3.0
         },
         {
           "date": "2027-01-07",
-          "sst_c": 12.7,
-          "wave_max_m": 2.02,
-          "wind_max_ms": 5.0
+          "sst_c": 12.6,
+          "wave_max_m": 2.48,
+          "wind_max_ms": 5.7
         },
         {
           "date": "2027-01-08",
-          "sst_c": 12.9,
-          "wave_max_m": 1.62,
-          "wind_max_ms": 5.2
+          "sst_c": 12.7,
+          "wave_max_m": 1.74,
+          "wind_max_ms": 5.4
         },
         {
           "date": "2027-01-09",
-          "sst_c": null,
-          "wave_max_m": null,
-          "wind_max_ms": 4.5
+          "sst_c": 12.8,
+          "wave_max_m": 0.64,
+          "wind_max_ms": 4.0
         },
         {
           "date": "2027-01-10",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 4.3
+          "wind_max_ms": 3.9
         },
         {
           "date": "2027-01-11",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 9.3
+          "wind_max_ms": 5.3
         },
         {
           "date": "2027-01-12",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 4.4
+          "wind_max_ms": 5.3
         },
         {
           "date": "2027-01-13",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 4.7
+          "wind_max_ms": 5.4
         },
         {
           "date": "2027-01-14",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 4.4
+          "wind_max_ms": 2.9
         },
         {
           "date": "2027-01-15",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 5.9
+          "wind_max_ms": 3.9
         },
         {
           "date": "2027-01-16",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 3.4
+          "wind_max_ms": 3.6
+        },
+        {
+          "date": "2027-01-17",
+          "sst_c": null,
+          "wave_max_m": null,
+          "wind_max_ms": null
         }
       ],
       "sst_history": [
-        {
-          "date": "2026-12-30",
-          "sst_c": 11.0
-        },
         {
           "date": "2026-12-31",
           "sst_c": 11.8
@@ -290,15 +277,19 @@
         {
           "date": "2027-01-01",
           "sst_c": 11.8
+        },
+        {
+          "date": "2027-01-02",
+          "sst_c": 12.0
         }
       ],
       "tide_station": "강릉항 (SO_0733)",
-      "tide_date": "2027-01-01",
+      "tide_date": "2027-01-02",
       "tide_system": "8물때식",
-      "lunar_day": 24,
-      "tide_no": 1,
+      "lunar_day": 25,
+      "tide_no": 2,
       "tide_name": "",
-      "tide_label": "1물",
+      "tide_label": "2물",
       "low_tide": [],
       "high_tide": []
     },
@@ -310,117 +301,113 @@
       "lat": 34.75,
       "lon": 128.333,
       "sst_c": 12.4,
-      "wave_m": 0.46,
-      "wind_ms": 10.3,
-      "wind_deg": 321,
-      "wind_dir": "북서풍",
-      "air_temp_c": -1.0,
-      "feels_like_c": -9.7,
-      "time": "2027-01-01T11:00:00+09:00",
+      "wave_m": 0.62,
+      "wind_ms": 11.1,
+      "wind_deg": 277,
+      "wind_dir": "서풍",
+      "air_temp_c": 2.4,
+      "feels_like_c": -5.8,
+      "time": "2027-01-02T01:00:00+09:00",
       "alert": null,
       "daily": [
         {
-          "date": "2027-01-01",
-          "sst_c": 12.4,
-          "wave_max_m": 0.66,
-          "wind_max_ms": 15.5
-        },
-        {
           "date": "2027-01-02",
           "sst_c": 12.2,
-          "wave_max_m": 0.74,
-          "wind_max_ms": 14.9
+          "wave_max_m": 0.78,
+          "wind_max_ms": 14.7
         },
         {
           "date": "2027-01-03",
-          "sst_c": 12.0,
-          "wave_max_m": 0.58,
-          "wind_max_ms": 11.0
+          "sst_c": 11.9,
+          "wave_max_m": 0.54,
+          "wind_max_ms": 10.8
         },
         {
           "date": "2027-01-04",
-          "sst_c": 11.9,
-          "wave_max_m": 0.46,
-          "wind_max_ms": 5.9
+          "sst_c": 11.8,
+          "wave_max_m": 0.4,
+          "wind_max_ms": 10.7
         },
         {
           "date": "2027-01-05",
           "sst_c": 11.8,
-          "wave_max_m": 0.38,
-          "wind_max_ms": 3.9
+          "wave_max_m": 0.42,
+          "wind_max_ms": 4.3
         },
         {
           "date": "2027-01-06",
           "sst_c": 11.7,
-          "wave_max_m": 0.56,
+          "wave_max_m": 0.52,
           "wind_max_ms": 6.6
         },
         {
           "date": "2027-01-07",
           "sst_c": 11.6,
-          "wave_max_m": 0.48,
-          "wind_max_ms": 7.2
+          "wave_max_m": 0.56,
+          "wind_max_ms": 6.9
         },
         {
           "date": "2027-01-08",
           "sst_c": 11.5,
-          "wave_max_m": 0.32,
-          "wind_max_ms": 4.9
+          "wave_max_m": 0.36,
+          "wind_max_ms": 5.4
         },
         {
           "date": "2027-01-09",
-          "sst_c": null,
-          "wave_max_m": null,
-          "wind_max_ms": 3.8
+          "sst_c": 11.4,
+          "wave_max_m": 0.22,
+          "wind_max_ms": 2.6
         },
         {
           "date": "2027-01-10",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 4.2
+          "wind_max_ms": 4.1
         },
         {
           "date": "2027-01-11",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 6.7
+          "wind_max_ms": 5.3
         },
         {
           "date": "2027-01-12",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 4.6
+          "wind_max_ms": 6.1
         },
         {
           "date": "2027-01-13",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 5.0
+          "wind_max_ms": 6.6
         },
         {
           "date": "2027-01-14",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 5.0
+          "wind_max_ms": 6.4
         },
         {
           "date": "2027-01-15",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 7.3
+          "wind_max_ms": 7.2
         },
         {
           "date": "2027-01-16",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 6.6
+          "wind_max_ms": 6.0
+        },
+        {
+          "date": "2027-01-17",
+          "sst_c": null,
+          "wave_max_m": null,
+          "wind_max_ms": null
         }
       ],
       "sst_history": [
-        {
-          "date": "2026-12-30",
-          "sst_c": 12.8
-        },
         {
           "date": "2026-12-31",
           "sst_c": 12.5
@@ -428,39 +415,43 @@
         {
           "date": "2027-01-01",
           "sst_c": 12.4
+        },
+        {
+          "date": "2027-01-02",
+          "sst_c": 12.2
         }
       ],
       "tide_station": "통영 (DT_0014)",
-      "tide_date": "2027-01-01",
+      "tide_date": "2027-01-02",
       "tide_system": "8물때식",
-      "lunar_day": 24,
-      "tide_no": 1,
+      "lunar_day": 25,
+      "tide_no": 2,
       "tide_name": "",
-      "tide_label": "1물",
+      "tide_label": "2물",
       "low_tide": [
-        "09:15",
-        "21:46"
+        "10:49",
+        "22:59"
       ],
       "high_tide": [
-        "03:36",
-        "15:16"
+        "05:05",
+        "16:31"
       ],
       "tide_flows": [
         {
-          "kn": 0.3,
-          "deg": 273.2,
-          "peak": "01:01"
+          "kn": 0.4,
+          "deg": 271.6,
+          "peak": "01:51"
         },
         {
-          "kn": 0.7,
-          "deg": 112.6,
-          "peak": "07:23"
+          "kn": 0.8,
+          "deg": 109.5,
+          "peak": "08:41"
         },
         null,
         {
-          "kn": 0.9,
-          "deg": 100.0,
-          "peak": "18:15"
+          "kn": 0.8,
+          "deg": 105.9,
+          "peak": "19:34"
         }
       ],
       "flow_station": "비진도남측 (16LTC10)"
@@ -472,118 +463,114 @@
       "label_en": "JEJU",
       "lat": 33.667,
       "lon": 126.5,
-      "sst_c": 17.0,
-      "wave_m": 2.94,
-      "wind_ms": 11.4,
-      "wind_deg": 320,
+      "sst_c": 16.9,
+      "wave_m": 2.26,
+      "wind_ms": 10.8,
+      "wind_deg": 296,
       "wind_dir": "북서풍",
-      "air_temp_c": 1.4,
-      "feels_like_c": -7.1,
-      "time": "2027-01-01T11:00:00+09:00",
+      "air_temp_c": 3.7,
+      "feels_like_c": -4.2,
+      "time": "2027-01-02T01:00:00+09:00",
       "alert": null,
       "daily": [
         {
-          "date": "2027-01-01",
-          "sst_c": 17.0,
-          "wave_max_m": 3.46,
-          "wind_max_ms": 14.7
-        },
-        {
           "date": "2027-01-02",
           "sst_c": 16.8,
-          "wave_max_m": 2.66,
-          "wind_max_ms": 11.8
+          "wave_max_m": 2.52,
+          "wind_max_ms": 11.7
         },
         {
           "date": "2027-01-03",
-          "sst_c": 16.6,
-          "wave_max_m": 1.98,
-          "wind_max_ms": 9.3
+          "sst_c": 16.5,
+          "wave_max_m": 1.94,
+          "wind_max_ms": 9.4
         },
         {
           "date": "2027-01-04",
-          "sst_c": 16.5,
-          "wave_max_m": 1.02,
-          "wind_max_ms": 6.3
-        },
-        {
-          "date": "2027-01-05",
-          "sst_c": 16.7,
-          "wave_max_m": 1.34,
+          "sst_c": 16.4,
+          "wave_max_m": 0.98,
           "wind_max_ms": 7.0
         },
         {
-          "date": "2027-01-06",
+          "date": "2027-01-05",
           "sst_c": 16.6,
-          "wave_max_m": 2.16,
-          "wind_max_ms": 9.6
+          "wave_max_m": 1.34,
+          "wind_max_ms": 6.9
+        },
+        {
+          "date": "2027-01-06",
+          "sst_c": 16.7,
+          "wave_max_m": 1.54,
+          "wind_max_ms": 8.9
         },
         {
           "date": "2027-01-07",
           "sst_c": 16.5,
-          "wave_max_m": 2.26,
-          "wind_max_ms": 8.0
+          "wave_max_m": 2.24,
+          "wind_max_ms": 9.1
         },
         {
           "date": "2027-01-08",
           "sst_c": 16.4,
-          "wave_max_m": 1.36,
-          "wind_max_ms": 4.5
+          "wave_max_m": 1.66,
+          "wind_max_ms": 5.0
         },
         {
           "date": "2027-01-09",
-          "sst_c": null,
-          "wave_max_m": null,
-          "wind_max_ms": 0.9
+          "sst_c": 16.4,
+          "wave_max_m": 0.58,
+          "wind_max_ms": 1.3
         },
         {
           "date": "2027-01-10",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 3.8
+          "wind_max_ms": 2.0
         },
         {
           "date": "2027-01-11",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 6.8
+          "wind_max_ms": 5.2
         },
         {
           "date": "2027-01-12",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 4.7
+          "wind_max_ms": 7.3
         },
         {
           "date": "2027-01-13",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 4.3
+          "wind_max_ms": 6.5
         },
         {
           "date": "2027-01-14",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 5.2
+          "wind_max_ms": 6.4
         },
         {
           "date": "2027-01-15",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 4.7
+          "wind_max_ms": 5.9
         },
         {
           "date": "2027-01-16",
           "sst_c": null,
           "wave_max_m": null,
-          "wind_max_ms": 4.8
+          "wind_max_ms": 6.4
+        },
+        {
+          "date": "2027-01-17",
+          "sst_c": null,
+          "wave_max_m": null,
+          "wind_max_ms": null
         }
       ],
       "sst_history": [
-        {
-          "date": "2026-12-30",
-          "sst_c": 16.3
-        },
         {
           "date": "2026-12-31",
           "sst_c": 17.2
@@ -591,15 +578,19 @@
         {
           "date": "2027-01-01",
           "sst_c": 17.0
+        },
+        {
+          "date": "2027-01-02",
+          "sst_c": 16.8
         }
       ],
       "tide_station": "제주 (DT_0004)",
-      "tide_date": "2027-01-01",
+      "tide_date": "2027-01-02",
       "tide_system": "8물때식",
-      "lunar_day": 24,
-      "tide_no": 1,
+      "lunar_day": 25,
+      "tide_no": 2,
       "tide_name": "",
-      "tide_label": "1물",
+      "tide_label": "2물",
       "low_tide": [],
       "high_tide": []
     }
